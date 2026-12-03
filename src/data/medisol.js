@@ -15,19 +15,7 @@ export const COMPANY = {
   persianaSiteUrl: 'https://persiana.medisol.it',
 };
 
-export interface AluminumSystem {
-  slug: string;
-  code: string;
-  name: string;
-  category: string;
-  shortSpec: string;
-  summary: string;
-  highlights: string[];
-  specs: { label: string; value: string }[];
-  legacyCatalogUrl?: string;
-}
-
-export const ALUMINUM_SYSTEMS: AluminumSystem[] = [
+export const ALUMINUM_SYSTEMS = [
   {
     slug: 'allco-tec-72',
     code: '01',
