@@ -9,10 +9,18 @@ const complementaryLines = PRODUCT_LINES.filter(
 ---
 
 <BaseLayout title="medisol - Home Page">
-  <!-- Split Hero 50/50: Copy & Portale B2B left, mpb1.jpg (3:2) right -->
+  <!-- Full-Bleed Architectural Hero: mpb1.jpg background with crisp squared left panel -->
   <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-main">
+    <img
+      class="hero-bg"
+      src="/images/hero-sketch-shutter.jpg"
+      alt="Disegno architettonico e persiana in alluminio Medisol"
+      width="2000"
+      height="1333"
+      loading="eager"
+    />
+    <div class="container hero-inner">
+      <div class="hero-card">
         <h1>Sistemi in alluminio per l’involucro edilizio.</h1>
         <p class="hero-lead">
           Profili estrusi, accessori, lamiere pressopiegate, fotovoltaico, policarbonato compatto e zanzariere.
@@ -52,12 +60,9 @@ const complementaryLines = PRODUCT_LINES.filter(
               </dd>
             </div>
             <div>
-              <dt>Magazzino Sora (FR)</dt>
-              <dd>Aperto carico e scarico merci nei consueti orari</dd>
-            </div>
-            <div>
-              <dt>Ordini e info rapide</dt>
-              <dd>
+              <dt>Magazzino Sora (FR) &amp; Info rapide</dt>
+              <dd class="hero-panel__inline">
+                <span>Carico/scarico nei consueti orari ·</span>
                 <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
                   <Icon name="whatsapp" size={14} />
                   <span>WhatsApp</span>
@@ -68,16 +73,6 @@ const complementaryLines = PRODUCT_LINES.filter(
             </div>
           </dl>
         </aside>
-      </div>
-
-      <div class="hero-media">
-        <img
-          src="/images/hero-sketch-shutter.jpg"
-          alt="Disegno architettonico e persiana in alluminio Medisol"
-          width="2000"
-          height="1333"
-          loading="eager"
-        />
       </div>
     </div>
   </section>
@@ -273,20 +268,38 @@ const complementaryLines = PRODUCT_LINES.filter(
 
 <style>
   .hero {
-    background: var(--hero-bg);
+    position: relative;
+    background: var(--surface);
     border-bottom: 1px solid var(--line);
-    padding-block: clamp(2.25rem, 4.5vw, 3.75rem);
+    overflow: hidden;
   }
 
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: clamp(2rem, 4vw, 3.25rem);
-    align-items: center;
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    display: block;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    padding-block: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .hero-card {
+    max-width: 560px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--line-strong);
+    border-left: 4px solid var(--blue);
+    padding: clamp(1.5rem, 3vw, 2.15rem);
   }
 
   .hero-lead {
-    margin-top: 1.1rem;
+    margin-top: 1rem;
     font-size: var(--text-lg);
     color: var(--muted);
     max-width: 58ch;
@@ -296,15 +309,14 @@ const complementaryLines = PRODUCT_LINES.filter(
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 1.4rem;
+    margin-top: 1.35rem;
   }
 
   .hero-panel {
     margin-top: 1.35rem;
-    background: #ffffff;
-    border: 1px solid var(--line-strong);
-    border-top: 4px solid var(--blue);
-    padding: 1.15rem 1.35rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 1rem 1.15rem;
   }
 
   .hero-panel__head {
@@ -313,7 +325,7 @@ const complementaryLines = PRODUCT_LINES.filter(
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem 1rem;
-    padding-bottom: 0.65rem;
+    padding-bottom: 0.6rem;
     border-bottom: 1px solid var(--line);
   }
 
@@ -333,7 +345,7 @@ const complementaryLines = PRODUCT_LINES.filter(
   }
 
   .hero-panel__facts {
-    margin: 0.75rem 0 0;
+    margin: 0.7rem 0 0;
     display: grid;
     gap: 0.5rem;
   }
@@ -348,15 +360,11 @@ const complementaryLines = PRODUCT_LINES.filter(
     border-top: none;
   }
 
-  .hero-media {
-    border: 1px solid var(--line);
-    background: var(--surface);
-  }
-
-  .hero-media img {
-    width: 100%;
-    height: auto;
-    display: block;
+  .hero-panel__inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
   }
 
   .hero-panel__facts dt {
@@ -677,13 +685,26 @@ const complementaryLines = PRODUCT_LINES.filter(
     }
   }
 
-  @media (max-width: 1024px) {
-    .hero-grid,
-    .split-showcase {
-      grid-template-columns: 1fr;
+  @media (max-width: 900px) {
+    .hero-bg {
+      position: relative;
+      height: 240px;
+      object-position: right center;
+      border-bottom: 1px solid var(--line);
     }
 
+    .hero-inner {
+      padding-block: 1.5rem;
+    }
+
+    .hero-card {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 1024px) {
     .split-showcase {
+      grid-template-columns: 1fr;
       gap: 1.5rem;
     }
   }
