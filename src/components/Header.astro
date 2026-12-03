@@ -24,7 +24,7 @@ const isProductsActive =
 <header class="site-header">
   <div class="container nav-bar">
     <a class="brand" href="/" aria-label="Medisol Home Page">
-      <img src="/images/med-logo.svg" alt="Medisol" width="155" height="50" />
+      <img src="/images/med-logo.svg" alt="Medisol" width="180" height="58" />
     </a>
 
     <button
@@ -189,7 +189,7 @@ const isProductsActive =
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
-    min-height: 76px;
+    min-height: 84px;
   }
 
   .brand {
@@ -199,8 +199,14 @@ const isProductsActive =
   }
 
   .brand img {
-    height: 36px;
+    height: 52px;
     width: auto;
+  }
+
+  @media (max-width: 600px) {
+    .brand img {
+      height: 42px;
+    }
   }
 
   .primary-nav {
