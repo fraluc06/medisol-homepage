@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COMPANY } from '../data/medisol';
+---
+
+<BaseLayout
+  title="Azienda — Medisol S.r.l. dal 1980"
+  description="Medisol S.r.l. a Sora (FR): dal 1980 progettazione e fornitura di sistemi in alluminio per l'involucro edilizio."
+>
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Azienda</span>
+      </nav>
+      <h1>1980 – 2026: 46 anni nel mondo dei serramenti.</h1>
+      <p>
+        Progettazione e distribuzione di profili estrusi in alluminio, lamiere, policarbonato e sistemi per l’involucro edilizio a Sora (FR).
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <div class="about-copy">
+        <h2>Esperienza industriale e servizio diretto ai serramentisti</h2>
+        <p>
+          Dal 1980 <strong>Medisol S.r.l.</strong> affianca serramentisti, fabbri, installatori e progettisti
+          con un magazzino strutturato a Sora (FR) e una gamma completa di sistemi per l’involucro edilizio Made in Italy.
+        </p>
+        <p>
+          Oltre alla distribuzione dei sistemi per finestre e porte <strong>ALL.CO</strong> (TEC 72, HT80, START 550TT, ALLCO 5),
+          Medisol progetta direttamente i profili della <strong>Persiana Medisol</strong>, curando l’intero ciclo qualitativo
+          con le migliori trafilerie e impianti di verniciatura certificati <strong>QUALICOAT</strong>.
+        </p>
+      </div>
+
+      <table class="spec-table">
+        <tbody>
+          <tr>
+            <th>Ragione sociale</th>
+            <td>{COMPANY.name}</td>
+          </tr>
+          <tr>
+            <th>Sede e stabilimento</th>
+            <td>{COMPANY.address}, {COMPANY.city}</td>
+          </tr>
+          <tr>
+            <th>Partita IVA</th>
+            <td>{COMPANY.piva}</td>
+          </tr>
+          <tr>
+            <th>Anno di fondazione</th>
+            <td>1980 (46 anni di attività)</td>
+          </tr>
+          <tr>
+            <th>Portale ordini B2B</th>
+            <td>
+              <a href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+                ecommerce.medisol.it →
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .about-copy {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .about-copy p {
+    color: var(--muted);
+  }
+
+  .spec-table a {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

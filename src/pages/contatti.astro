@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COMPANY } from '../data/medisol';
+---
+
+<BaseLayout
+  title="Contatti e Magazzino — Medisol S.r.l."
+  description="Sede e stabilimento Medisol S.r.l. a Sora (FR), recapiti telefonici, WhatsApp, email e accesso Area Riservata."
+>
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Contatti</span>
+      </nav>
+      <h1>Contatti, sede e magazzino</h1>
+      <p>
+        Aperti per il carico e scarico merci per clienti e fornitori nei consueti orari di apertura.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contacts-grid">
+      <table class="spec-table">
+        <tbody>
+          <tr>
+            <th>Ragione sociale</th>
+            <td>{COMPANY.name}</td>
+          </tr>
+          <tr>
+            <th>Sede e stabilimento</th>
+            <td>{COMPANY.address}, {COMPANY.city}</td>
+          </tr>
+          <tr>
+            <th>Email</th>
+            <td>
+              <div class="email-cell">
+                <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+                <button type="button" class="copy-email-btn" data-copy-email={COMPANY.email}>
+                  <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="7" y="7" width="9" height="10"></rect>
+                    <path d="M4 13V4h9" stroke-linecap="square"></path>
+                  </svg>
+                  <span data-copy-label>Copia indirizzo email</span>
+                </button>
+              </div>
+              <span class="copy-feedback" role="status" aria-live="polite" data-copy-feedback></span>
+            </td>
+          </tr>
+          <tr>
+            <th>WhatsApp</th>
+            <td>
+              <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </td>
+          </tr>
+          <tr>
+            <th>Partita IVA</th>
+            <td>{COMPANY.piva}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <aside class="b2b-aside">
+        <h2>Area Riservata B2B</h2>
+        <p>
+          I clienti registrati possono accedere direttamente al portale ordini su
+          <strong>ecommerce.medisol.it</strong> per verificare disponibilità e inviare ordini.
+        </p>
+        <a
+          class="btn btn--primary"
+          href={COMPANY.ecommerceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Vai a ecommerce.medisol.it →
+        </a>
+        <a class="btn btn--outline" href={`mailto:${COMPANY.email}?subject=Richiesta%20informazioni%20Medisol`}>
+          Scrivi a {COMPANY.email}
+        </a>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = btn.getAttribute('data-copy-email');
+      if (!email) return;
+      const cell = btn.closest('td');
+      const feedback = cell?.querySelector('[data-copy-feedback]');
+      const label = btn.querySelector('[data-copy-label]');
+      try {
+        await navigator.clipboard.writeText(email);
+        if (label) label.textContent = 'Copiato';
+        if (feedback) feedback.textContent = `Indirizzo ${email} copiato negli appunti.`;
+        setTimeout(() => {
+          if (label) label.textContent = 'Copia indirizzo email';
+        }, 2200);
+      } catch {
+        if (feedback) feedback.textContent = `Copia manualmente: ${email}`;
+      }
+    });
+  });
+</script>
+
+<style>
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .spec-table a {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .email-cell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .copy-email-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 36px;
+    padding: 0.35rem 0.75rem;
+    font-family: var(--font);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--blue-ink);
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+    transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+  }
+
+  .copy-email-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: var(--blue-soft);
+  }
+
+  .copy-feedback {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: var(--text-xs);
+    color: var(--blue);
+    min-height: 1.1em;
+  }
+
+  .b2b-aside {
+    border: 1px solid var(--line-strong);
+    border-top: 4px solid var(--blue);
+    background: var(--surface);
+    padding: 1.75rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .b2b-aside p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 900px) {
+    .contacts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

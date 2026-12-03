@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
+---
+
+<BaseLayout
+  title="Sistemi in alluminio — Medisol S.r.l."
+  description="Profili in alluminio a taglio termico e giunto aperto: Persiana Medisol, ALL.CO TEC 72, HT80, START 550TT, ALLCO 5."
+>
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Sistemi</span>
+      </nav>
+      <h1>Sistemi in alluminio</h1>
+      <p>
+        Profilati per persiane, finestre a battente a taglio termico e serie a giunto aperto con accessori originali a magazzino.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="persiana-highlight">
+        <div>
+          <h2>Persiana Medisol — Sito dedicato</h2>
+          <p>
+            La linea di profili progettata da Medisol per persiane in alluminio su cava 25 mm, disponibile in telai fissi e ante con lamelle fisse o orientabili e classe 6 di resistenza al vento.
+          </p>
+        </div>
+        <a
+          class="btn btn--primary"
+          href={COMPANY.persianaSiteUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Vai a persiana.medisol.it →
+        </a>
+      </div>
+
+      <div class="systems-grid">
+        {
+          ALUMINUM_SYSTEMS.map((sys) => (
+            <article class="sys-card">
+              <div class="sys-card__head">
+                <span class="sys-card__code tabular">{sys.code}</span>
+                <div>
+                  <h3>{sys.name}</h3>
+                  <p class="sys-card__cat">{sys.category}</p>
+                </div>
+              </div>
+              <p class="sys-card__desc">{sys.summary}</p>
+              <ul class="sys-card__specs tabular">
+                {sys.specs.slice(0, 4).map((s) => (
+                  <li>
+                    <span>{s.label}</span>
+                    <strong>{s.value}</strong>
+                  </li>
+                ))}
+              </ul>
+              <a class="btn btn--outline" href={`/sistemi/${sys.slug}`}>
+                Scheda tecnica completa →
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .persiana-highlight {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.75rem;
+    background: var(--blue-soft);
+    border: 1px solid var(--line-strong);
+    border-left: 4px solid var(--blue);
+    margin-bottom: 2.5rem;
+  }
+
+  .persiana-highlight p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+
+  .systems-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .sys-card {
+    border: 1px solid var(--line);
+    padding: 1.75rem;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .sys-card__head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sys-card__code {
+    font-size: var(--text-xl);
+    font-weight: 800;
+    color: var(--blue);
+    padding: 0.4rem 0.7rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .sys-card__cat {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--blue);
+  }
+
+  .sys-card__desc {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .sys-card__specs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .sys-card__specs li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--text-sm);
+  }
+
+  .sys-card__specs span {
+    color: var(--muted);
+  }
+
+  .sys-card__specs strong {
+    color: var(--blue-ink);
+  }
+
+  @media (max-width: 860px) {
+    .systems-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

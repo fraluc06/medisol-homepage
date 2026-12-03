@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COMPANY } from '../data/medisol';
+---
+
+<BaseLayout
+  title="Zanzariere — Medisol S.r.l."
+  description="Sistemi e forniture per zanzariere integrate ai serramenti presso Medisol S.r.l., Sora (FR)."
+>
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Zanzariere</span>
+      </nav>
+      <h1>Zanzariere</h1>
+      <p>Sistemi per zanzariere e componenti dedicati per completare la fornitura del foro finestra.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container single-box">
+      <h2>Integrazione completa per serramentisti</h2>
+      <p>
+        Medisol fornisce sistemi e componenti per zanzariere abbinabili ai profili per finestre e persiane in alluminio,
+        consentendo al serramentista di gestire un unico approvvigionamento presso il magazzino di Sora.
+      </p>
+      <div class="actions">
+        <a class="btn btn--primary" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+          Vai all’Area Riservata →
+        </a>
+        <a class="btn btn--outline" href="/contatti">Contatta l’ufficio commerciale</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .single-box {
+    max-width: 780px;
+    border: 1px solid var(--line);
+    padding: 2.25rem;
+    background: #ffffff;
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .single-box p {
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+</style>

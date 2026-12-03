@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00.000Z",
+  "title": "Design System: Medisol S.r.l.",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-blue": {
+        "role": "primary",
+        "displayName": "Cobalt Blue",
+        "canonical": "#075da8",
+        "tonalRamp": [
+          "oklch(22% 0.08 252)",
+          "oklch(30% 0.11 252)",
+          "oklch(38% 0.14 252)",
+          "oklch(46% 0.16 252)",
+          "oklch(55% 0.15 252)",
+          "oklch(68% 0.11 252)",
+          "oklch(82% 0.06 252)",
+          "oklch(94% 0.02 252)"
+        ]
+      },
+      "cobalt-dark": {
+        "role": "primary",
+        "displayName": "Cobalt Dark",
+        "canonical": "#074b87",
+        "tonalRamp": [
+          "oklch(19% 0.07 252)",
+          "oklch(26% 0.10 252)",
+          "oklch(34% 0.12 252)",
+          "oklch(40% 0.14 252)",
+          "oklch(50% 0.13 252)",
+          "oklch(64% 0.10 252)",
+          "oklch(80% 0.05 252)",
+          "oklch(93% 0.02 252)"
+        ]
+      },
+      "abyssal-navy": {
+        "role": "primary",
+        "displayName": "Abyssal Navy",
+        "canonical": "#062e50",
+        "tonalRamp": [
+          "oklch(16% 0.05 248)",
+          "oklch(22% 0.07 248)",
+          "oklch(29% 0.09 248)",
+          "oklch(38% 0.09 248)",
+          "oklch(50% 0.08 248)",
+          "oklch(65% 0.06 248)",
+          "oklch(82% 0.03 248)",
+          "oklch(94% 0.01 248)"
+        ]
+      },
+      "midnight-ink": {
+        "role": "primary",
+        "displayName": "Midnight Ink",
+        "canonical": "#082238",
+        "tonalRamp": [
+          "oklch(14% 0.04 246)",
+          "oklch(20% 0.05 246)",
+          "oklch(26% 0.06 246)",
+          "oklch(36% 0.06 246)",
+          "oklch(48% 0.05 246)",
+          "oklch(64% 0.04 246)",
+          "oklch(81% 0.02 246)",
+          "oklch(94% 0.01 246)"
+        ]
+      },
+      "ice-tint": {
+        "role": "primary",
+        "displayName": "Ice Tint",
+        "canonical": "#eaf3fb",
+        "tonalRamp": [
+          "oklch(22% 0.04 244)",
+          "oklch(32% 0.05 244)",
+          "oklch(44% 0.05 244)",
+          "oklch(58% 0.04 244)",
+          "oklch(72% 0.03 244)",
+          "oklch(84% 0.025 244)",
+          "oklch(92% 0.02 244)",
+          "oklch(96% 0.015 244)"
+        ]
+      },
+      "signal-yellow": {
+        "role": "secondary",
+        "displayName": "Signal Yellow",
+        "canonical": "#f3f51b",
+        "tonalRamp": [
+          "oklch(25% 0.05 108)",
+          "oklch(38% 0.09 108)",
+          "oklch(52% 0.13 108)",
+          "oklch(68% 0.17 108)",
+          "oklch(82% 0.19 108)",
+          "oklch(92% 0.21 108)",
+          "oklch(96% 0.14 108)",
+          "oklch(98% 0.06 108)"
+        ]
+      },
+      "yellow-tint": {
+        "role": "secondary",
+        "displayName": "Yellow Tint",
+        "canonical": "#fdffdc",
+        "tonalRamp": [
+          "oklch(25% 0.03 108)",
+          "oklch(38% 0.04 108)",
+          "oklch(52% 0.05 108)",
+          "oklch(68% 0.06 108)",
+          "oklch(80% 0.06 108)",
+          "oklch(90% 0.05 108)",
+          "oklch(96% 0.04 108)",
+          "oklch(99% 0.03 108)"
+        ]
+      },
+      "slate-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#102638",
+        "tonalRamp": [
+          "oklch(16% 0.03 244)",
+          "oklch(26% 0.04 244)",
+          "oklch(36% 0.04 244)",
+          "oklch(48% 0.03 244)",
+          "oklch(62% 0.025 244)",
+          "oklch(76% 0.02 244)",
+          "oklch(88% 0.01 244)",
+          "oklch(96% 0.005 244)"
+        ]
+      },
+      "technical-slate": {
+        "role": "neutral",
+        "displayName": "Technical Slate",
+        "canonical": "#4a5560",
+        "tonalRamp": [
+          "oklch(18% 0.015 244)",
+          "oklch(28% 0.02 244)",
+          "oklch(38% 0.02 244)",
+          "oklch(45% 0.02 244)",
+          "oklch(58% 0.018 244)",
+          "oklch(72% 0.014 244)",
+          "oklch(85% 0.01 244)",
+          "oklch(95% 0.005 244)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline Border",
+        "canonical": "#dce5ec",
+        "tonalRamp": [
+          "oklch(22% 0.015 240)",
+          "oklch(34% 0.018 240)",
+          "oklch(48% 0.018 240)",
+          "oklch(62% 0.016 240)",
+          "oklch(75% 0.015 240)",
+          "oklch(86% 0.015 240)",
+          "oklch(91% 0.014 240)",
+          "oklch(96% 0.008 240)"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Structural Border",
+        "canonical": "#c2d1de",
+        "tonalRamp": [
+          "oklch(22% 0.02 240)",
+          "oklch(34% 0.022 240)",
+          "oklch(48% 0.022 240)",
+          "oklch(60% 0.02 240)",
+          "oklch(72% 0.02 240)",
+          "oklch(85% 0.02 240)",
+          "oklch(91% 0.015 240)",
+          "oklch(96% 0.008 240)"
+        ]
+      },
+      "aluminum-surface": {
+        "role": "neutral",
+        "displayName": "Aluminum Surface",
+        "canonical": "#f5f8fa",
+        "tonalRamp": [
+          "oklch(20% 0.01 240)",
+          "oklch(32% 0.01 240)",
+          "oklch(46% 0.01 240)",
+          "oklch(60% 0.01 240)",
+          "oklch(74% 0.008 240)",
+          "oklch(86% 0.008 240)",
+          "oklch(94% 0.006 240)",
+          "oklch(98% 0.005 240)"
+        ]
+      },
+      "pure-white": {
+        "role": "neutral",
+        "displayName": "Pure White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(56% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(94% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero H1 headlines with balanced wrapping."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2 titles and subpage banner headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card H3 headings and contact box titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Standard reading copy constrained to 68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rectangular action buttons and primary navigation labels."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "transition-standard",
+        "value": "140ms ease",
+        "purpose": "Color, background-color, and border-color transitions on buttons, links, cards, and swatches."
+      }
+    ],
+    "breakpoints": [
+      { "name": "nav-drawer", "value": "1080px" },
+      { "name": "tablet", "value": "1024px" },
+      { "name": "footer-split", "value": "960px" },
+      { "name": "mobile", "value": "680px" },
+      { "name": "mobile-sm", "value": "600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary cobalt blue squared CTA for Area Riservata and key system actions.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Accedi all’Area Riservata <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 10h10M10 5l5 5-5 5\" stroke-linecap=\"square\" /></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.85rem 1.4rem; font-family: var(--font, 'Manrope', sans-serif); font-size: 0.9375rem; font-weight: 700; line-height: 1; text-decoration: none; border: 1px solid transparent; border-radius: 0; cursor: pointer; transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; } .ds-btn-primary { background: var(--blue, #075da8); color: #ffffff; border-color: var(--blue, #075da8); } .ds-btn-primary:hover { background: var(--blue-dark, #074b87); border-color: var(--blue-dark, #074b87); } .ds-btn:focus-visible { outline: 2px solid var(--blue, #075da8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Signal Yellow CTA Button",
+      "kind": "button",
+      "refersTo": "button-yellow",
+      "description": "High-contrast yellow button reserved for the dark navy Area Riservata band.",
+      "html": "<a class=\"ds-btn ds-btn-yellow\" href=\"#\">Entra in ecommerce.medisol.it <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 10h10M10 5l5 5-5 5\" stroke-linecap=\"square\" /></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.85rem 1.4rem; font-family: var(--font, 'Manrope', sans-serif); font-size: 0.9375rem; font-weight: 700; line-height: 1; text-decoration: none; border: 1px solid transparent; border-radius: 0; cursor: pointer; transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; } .ds-btn-yellow { background: var(--yellow, #f3f51b); color: var(--blue-deep, #062e50); border-color: var(--yellow, #f3f51b); } .ds-btn-yellow:hover { background: #e2e40f; border-color: #e2e40f; } .ds-btn:focus-visible { outline: 2px solid var(--blue, #075da8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary white squared button with structural border for catalog and system exploration.",
+      "html": "<a class=\"ds-btn ds-btn-outline\" href=\"#\">Esplora i sistemi</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.85rem 1.4rem; font-family: var(--font, 'Manrope', sans-serif); font-size: 0.9375rem; font-weight: 700; line-height: 1; text-decoration: none; border: 1px solid transparent; border-radius: 0; cursor: pointer; transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; } .ds-btn-outline { background: #ffffff; color: var(--blue-ink, #082238); border-color: var(--line-strong, #c2d1de); } .ds-btn-outline:hover { border-color: var(--blue, #075da8); color: var(--blue, #075da8); } .ds-btn:focus-visible { outline: 2px solid var(--blue, #075da8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Product Line Card",
+      "kind": "card",
+      "refersTo": "card-line",
+      "description": "Flat squared card for product lines with 1px hairline border that shifts to cobalt on hover.",
+      "html": "<article class=\"ds-line-card\"><div><h3 class=\"ds-line-title\">Lamiere in Alluminio</h3><p class=\"ds-line-sub\">Pressopiegate e a fogli</p></div><p class=\"ds-line-desc\">Lavorazioni su misura per scossaline, copertine e lattoneria architettonica.</p><a class=\"ds-line-link\" href=\"#\">Scopri le lamiere <span aria-hidden=\"true\">→</span></a></article>",
+      "css": ".ds-line-card { background: #ffffff; border: 1px solid var(--line, #dce5ec); border-radius: 0; padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; transition: border-color 140ms ease; font-family: var(--font, 'Manrope', sans-serif); } .ds-line-card:hover { border-color: var(--blue, #075da8); } .ds-line-title { margin: 0; font-size: 1.2rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; color: var(--blue-ink, #082238); } .ds-line-sub { margin: 0.3rem 0 0; font-size: 0.8125rem; font-weight: 700; color: var(--blue, #075da8); } .ds-line-desc { margin: 0; color: var(--muted, #4a5560); font-size: 0.9375rem; line-height: 1.6; } .ds-line-link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; font-size: 0.9375rem; color: var(--blue-ink, #082238); text-decoration: none; padding-top: 0.75rem; border-top: 1px solid var(--line, #dce5ec); } .ds-line-link:hover { color: var(--blue, #075da8); }"
+    },
+    {
+      "name": "B2B Portal Panel",
+      "kind": "card",
+      "refersTo": "hero-panel",
+      "description": "Squared summary panel anchored by a 4px cobalt top accent bar and tabular definition list.",
+      "html": "<aside class=\"ds-hero-panel\"><div class=\"ds-hero-panel-head\"><h2 class=\"ds-hero-panel-title\">Portale B2B Serramentisti</h2></div><p class=\"ds-hero-panel-text\">Consulta disponibilità, listini riservati e ordini direttamente sull’e-commerce dedicato.</p><dl class=\"ds-hero-facts\"><div><dt>Area Riservata</dt><dd><a href=\"#\">ecommerce.medisol.it →</a></dd></div></dl></aside>",
+      "css": ".ds-hero-panel { background: #ffffff; border: 1px solid var(--line-strong, #c2d1de); border-top: 4px solid var(--blue, #075da8); border-radius: 0; padding: 1.75rem; font-family: var(--font, 'Manrope', sans-serif); } .ds-hero-panel-head { padding-bottom: 1rem; border-bottom: 1px solid var(--line, #dce5ec); } .ds-hero-panel-title { margin: 0; font-size: 1.55rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; color: var(--blue-ink, #082238); } .ds-hero-panel-text { margin: 1rem 0 0; font-size: 0.9375rem; color: var(--muted, #4a5560); line-height: 1.6; } .ds-hero-facts { margin: 1.25rem 0 0; display: grid; gap: 0.85rem; font-variant-numeric: tabular-nums; } .ds-hero-facts div { padding-top: 0.85rem; border-top: 1px solid var(--line, #dce5ec); } .ds-hero-facts dt { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted, #4a5560); } .ds-hero-facts dd { margin: 0.2rem 0 0; font-size: 0.9375rem; font-weight: 600; color: var(--blue-ink, #082238); } .ds-hero-facts a { color: var(--blue, #075da8); text-decoration: none; font-weight: 700; } .ds-hero-facts a:hover { text-decoration: underline; }"
+    },
+    {
+      "name": "Primary Navigation Bar",
+      "kind": "nav",
+      "description": "Horizontal navigation bar with 2px cobalt active/hover underlines and squared Area Riservata CTA.",
+      "html": "<nav class=\"ds-nav-bar\"><ul class=\"ds-nav-list\"><li><a class=\"ds-nav-link is-active\" href=\"#\">Azienda</a></li><li><a class=\"ds-nav-link\" href=\"#\">Sistemi</a></li><li><a class=\"ds-nav-link\" href=\"#\">Lamiere</a></li><li><a class=\"ds-nav-link\" href=\"#\">Cataloghi</a></li></ul><a class=\"ds-nav-cta\" href=\"#\">Area Riservata</a></nav>",
+      "css": ".ds-nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 72px; padding-inline: 1.25rem; background: #ffffff; border-bottom: 1px solid var(--line, #dce5ec); font-family: var(--font, 'Manrope', sans-serif); } .ds-nav-list { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; gap: 0.25rem; } .ds-nav-link { display: inline-block; padding: 0.55rem 0.7rem; font-size: 0.9375rem; font-weight: 600; color: var(--ink, #102638); text-decoration: none; border-bottom: 2px solid transparent; transition: color 140ms ease, border-color 140ms ease; } .ds-nav-link:hover, .ds-nav-link.is-active { color: var(--blue, #075da8); border-bottom-color: var(--blue, #075da8); } .ds-nav-cta { display: inline-flex; align-items: center; padding: 0.7rem 1.15rem; background: var(--blue, #075da8); color: #ffffff; font-size: 0.9375rem; font-weight: 700; text-decoration: none; border-radius: 0; } .ds-nav-cta:hover { background: var(--blue-dark, #074b87); }"
+    },
+    {
+      "name": "Technical Spec Table",
+      "kind": "custom",
+      "description": "Tabular 1px-bordered specification table with aluminum-surface header column.",
+      "html": "<table class=\"ds-spec-table\"><tbody><tr><th>Trasmittanza Uf</th><td>1.34 W/m²K</td></tr><tr><th>Tenuta all’acqua</th><td>Classe E1050</td></tr></tbody></table>",
+      "css": ".ds-spec-table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid var(--line, #dce5ec); font-variant-numeric: tabular-nums; font-family: var(--font, 'Manrope', sans-serif); font-size: 0.9375rem; } .ds-spec-table th, .ds-spec-table td { padding: 0.9rem 1.1rem; text-align: left; border-bottom: 1px solid var(--line, #dce5ec); vertical-align: top; } .ds-spec-table th { width: 38%; font-weight: 700; color: var(--blue-ink, #082238); background: var(--surface, #f5f8fa); border-right: 1px solid var(--line, #dce5ec); } .ds-spec-table td { color: var(--muted, #4a5560); } .ds-spec-table tr:last-child th, .ds-spec-table tr:last-child td { border-bottom: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Extruded Aluminum Blueprint",
+    "overview": "The Medisol design system translates forty-six years of architectural aluminum engineering into a crisp, zero-radius B2B interface. Built for window fabricators, installers, and specifiers, it rejects decorative softness in favor of structural clarity: pure white canvases (`#ffffff`), cool anodized-aluminum surface bands (`#f5f8fa`), and deep structural navy sections (`#062e50`) anchored by 1px hairline rules and 4px architectural accent bars.\n\nEvery interaction is fast, legible, and direct. Technical data—thermal transmittance values, wind-load classes, product codes, and warehouse contacts—is formatted with tabular numerals and arranged in unornamented specification tables and numbered indexes. Primary actions lead unequivocally to the external B2B e-commerce portal (`ecommerce.medisol.it`) and downloadable technical catalogs.",
+    "keyCharacteristics": [
+      "Strict `0px` squared geometry across every button, card, table, and container.",
+      "Zero drop shadows; depth is established solely through 1px borders, 4px structural accent edges, and surface alternation.",
+      "Self-hosted `Manrope` variable typography with tight display tracking (`-0.025em`) and `tabular-nums` on technical figures.",
+      "High-contrast cobalt blue (`#075da8`) for primary actions and signal yellow (`#f3f51b`) reserved for dark-band B2B portal CTAs and structural dividers."
+    ],
+    "rules": [
+      {
+        "name": "The Structural Accent Rule",
+        "body": "Signal Yellow (`#f3f51b`) is never used as a page background or decorative fill on light surfaces; it appears only as a 4px architectural border on dark bands or as the high-contrast CTA button inside dark navy sections.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hairline Separation Rule",
+        "body": "Adjacent surfaces and rows are separated by 1px borders (`#dce5ec` or `#c2d1de`), never by drop shadows or blurred dividers.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Data Rule",
+        "body": "All product codes, years (`1980 – 2026`), thermal/wind-load metrics, telephone numbers, and `P. IVA` strings must apply `.tabular` (`font-variant-numeric: tabular-nums`) so columns and specifications align vertically.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Shadow Blueprint Rule",
+        "body": "Surfaces remain completely flat at rest and on hover; interactive state changes are signaled exclusively by crisp `140ms ease` border-color, background-color, and text-color shifts.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Squared Extrusion Rule",
+        "body": "Never apply `border-radius` above `0px` to any button, card, image container, or input; sharp 90-degree corners are mandatory across all surfaces.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** enforce `0px` border-radius on every button, card, table, and container (`--radius-sm/md/lg: 0px`).",
+      "**Do** use `.tabular` (`font-variant-numeric: tabular-nums`) on all technical specifications, dates, product codes, and contact numbers.",
+      "**Do** separate surfaces and table rows with `1px solid #dce5ec` or `#c2d1de` borders rather than shadows.",
+      "**Do** direct all B2B portal / Area Riservata actions to `https://ecommerce.medisol.it` using `.btn--primary` on light surfaces or `.btn--yellow` on `.section--deep` (`#062e50`) bands."
+    ],
+    "donts": [
+      "**Don't** introduce `box-shadow` or rounded pill shapes (`border-radius > 0px`) anywhere in the interface.",
+      "**Don't** use Signal Yellow (`#f3f51b`) as a large background fill or on white backgrounds where contrast fails.",
+      "**Don't** build on-site login forms or e-commerce checkout flows; the showcase site strictly routes authenticated B2B tasks to `ecommerce.medisol.it`.",
+      "**Don't** invent placeholder prices, testimonials, or unverified certifications not present in `src/data/medisol.ts`."
+    ]
+  }
+}

@@ -1,0 +1,384 @@
+---
+import { COMPANY } from '../data/medisol';
+
+const currentPath = Astro.url.pathname;
+
+const productLinks = [
+  { label: 'Sistemi in alluminio ALL.CO', href: '/sistemi', external: false },
+  { label: 'Persiana Medisol', href: COMPANY.persianaSiteUrl, external: true },
+  { label: 'Lamiere in alluminio', href: '/lamiere', external: false },
+  { label: 'Fotovoltaico', href: '/fotovoltaico', external: false },
+  { label: 'Policarbonato compatto', href: '/policarbonato', external: false },
+  { label: 'Zanzariere', href: '/zanzariere', external: false },
+];
+
+const isProductsActive =
+  currentPath.startsWith('/sistemi') ||
+  currentPath.startsWith('/lamiere') ||
+  currentPath.startsWith('/fotovoltaico') ||
+  currentPath.startsWith('/policarbonato') ||
+  currentPath.startsWith('/zanzariere');
+---
+
+<header class="site-header">
+  <div class="container nav-bar">
+    <a class="brand" href="/" aria-label="Medisol Home Page">
+      <img src="/images/med-logo.png" alt="Medisol" width="175" height="37" />
+    </a>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Apri menu di navigazione"
+      data-nav-toggle
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="Navigazione principale" data-nav-menu>
+      <ul class="nav-list">
+        <li>
+          <a
+            href="/azienda"
+            class={currentPath.startsWith('/azienda') ? 'nav-link is-active' : 'nav-link'}
+            aria-current={currentPath.startsWith('/azienda') ? 'page' : undefined}
+          >
+            Azienda
+          </a>
+        </li>
+
+        <li class="nav-dropdown" data-dropdown>
+          <button
+            type="button"
+            class={isProductsActive ? 'nav-link nav-dropdown__trigger is-active' : 'nav-link nav-dropdown__trigger'}
+            aria-expanded="false"
+            aria-controls="products-submenu"
+            data-dropdown-trigger
+          >
+            <span>Prodotti</span>
+            <svg class="nav-chevron" aria-hidden="true" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="m5 8 5 5 5-5" stroke-linecap="square" />
+            </svg>
+          </button>
+          <ul id="products-submenu" class="nav-submenu" data-dropdown-menu>
+            {
+              productLinks.map((sub) => (
+                <li>
+                  <a
+                    href={sub.href}
+                    target={sub.external ? '_blank' : undefined}
+                    rel={sub.external ? 'noopener noreferrer' : undefined}
+                  >
+                    {sub.label}
+                    {sub.external && <span class="sr-only"> (si apre in una nuova scheda)</span>}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
+
+        <li>
+          <a
+            href="/cataloghi"
+            class={currentPath.startsWith('/cataloghi') ? 'nav-link is-active' : 'nav-link'}
+            aria-current={currentPath.startsWith('/cataloghi') ? 'page' : undefined}
+          >
+            Cataloghi
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="/contatti"
+            class={currentPath.startsWith('/contatti') ? 'nav-link is-active' : 'nav-link'}
+            aria-current={currentPath.startsWith('/contatti') ? 'page' : undefined}
+          >
+            Contatti
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a
+          class="btn btn--primary nav-cta"
+          href={COMPANY.ecommerceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Area Riservata
+          <span class="sr-only"> (si apre in una nuova scheda)</span>
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 10h10M10 5l5 5-5 5" stroke-linecap="square" />
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const menu = document.querySelector('[data-nav-menu]');
+  const dropdown = document.querySelector('[data-dropdown]');
+  const dropdownTrigger = document.querySelector('[data-dropdown-trigger]');
+
+  const closeMobileMenu = () => {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', 'false');
+    menu.classList.remove('is-open');
+  };
+
+  const closeDropdown = () => {
+    if (!dropdown || !dropdownTrigger) return;
+    dropdown.classList.remove('is-open');
+    dropdownTrigger.setAttribute('aria-expanded', 'false');
+  };
+
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      menu.classList.toggle('is-open', !open);
+    });
+  }
+
+  if (dropdown && dropdownTrigger) {
+    dropdownTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = dropdownTrigger.getAttribute('aria-expanded') === 'true';
+      dropdownTrigger.setAttribute('aria-expanded', String(!open));
+      dropdown.classList.toggle('is-open', !open);
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeDropdown();
+      closeMobileMenu();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!(target instanceof Node)) return;
+    if (dropdown && !dropdown.contains(target)) closeDropdown();
+    if (menu && toggle && !menu.contains(target) && !toggle.contains(target)) closeMobileMenu();
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 76px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .brand img {
+    height: 36px;
+    width: auto;
+  }
+
+  .primary-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 1.5rem;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.9rem;
+    font-family: var(--font);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+  }
+
+  .nav-chevron {
+    transition: transform 140ms ease;
+  }
+
+  .nav-dropdown.is-open .nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .nav-submenu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    min-width: 260px;
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem;
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    z-index: 120;
+  }
+
+  @media (min-width: 901px) {
+    .nav-dropdown:hover .nav-submenu,
+    .nav-dropdown.is-open .nav-submenu {
+      display: block;
+    }
+
+    .nav-dropdown:hover .nav-chevron {
+      transform: rotate(180deg);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .nav-dropdown.is-open .nav-submenu {
+      display: block;
+    }
+  }
+
+  .nav-submenu a {
+    display: block;
+    padding: 0.65rem 0.85rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .nav-submenu a:hover {
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .nav-cta {
+    padding: 0.72rem 1.2rem;
+    white-space: nowrap;
+  }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 9px;
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--blue-ink);
+  }
+
+  @media (max-width: 900px) {
+    .nav-toggle {
+      display: inline-flex;
+    }
+
+    .primary-nav {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: #ffffff;
+      border-bottom: 2px solid var(--blue);
+      padding: 1rem 1.25rem 1.5rem;
+    }
+
+    .primary-nav.is-open {
+      display: flex;
+    }
+
+    .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+      margin: 0 0 1rem;
+      gap: 0;
+    }
+
+    .nav-link {
+      width: 100%;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-submenu {
+      position: static;
+      border: none;
+      border-left: 2px solid var(--blue);
+      padding: 0.25rem 0 0.25rem 0.75rem;
+      background: var(--surface);
+    }
+
+    .nav-cta {
+      width: 100%;
+    }
+  }
+</style>

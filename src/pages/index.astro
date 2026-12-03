@@ -1,0 +1,661 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ALUMINUM_SYSTEMS, COMPANY, PRODUCT_LINES } from '../data/medisol';
+
+const complementaryLines = PRODUCT_LINES.filter(
+  (line) => line.title !== 'Persiana Medisol' && line.title !== 'Sistemi ALL.CO'
+);
+---
+
+<BaseLayout title="Medisol S.r.l. — Sistemi per l'involucro edilizio dal 1980">
+  <!-- Hero Section (no background image, clean squared architectural layout) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-main">
+        <h1>Sistemi in alluminio per l’involucro edilizio.</h1>
+        <p class="hero-lead">
+          Profili estrusi, accessori, lamiere pressopiegate, fotovoltaico, policarbonato compatto e zanzariere.
+          Dal 1980 al fianco di serramentisti, progettisti e imprese edili a Sora (FR).
+        </p>
+        <div class="hero-actions">
+          <a
+            class="btn btn--primary"
+            href={COMPANY.ecommerceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Accedi all’Area Riservata
+            <span class="sr-only"> (si apre in una nuova scheda)</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 10h10M10 5l5 5-5 5" stroke-linecap="square" />
+            </svg>
+          </a>
+          <a class="btn btn--outline" href="/sistemi">Esplora i sistemi</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Accesso B2B e informazioni rapide">
+        <div class="hero-panel__head">
+          <h2>Portale B2B Serramentisti</h2>
+          <span class="hero-panel__tag tabular">1980 – 2026 · 46 ANNI</span>
+        </div>
+        <p class="hero-panel__text">
+          Consulta disponibilità, listini riservati e ordini direttamente sull’e-commerce dedicato ai clienti Medisol.
+        </p>
+        <dl class="hero-panel__facts tabular">
+          <div>
+            <dt>Area Riservata</dt>
+            <dd>
+              <a href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+                ecommerce.medisol.it →
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Magazzino Sora (FR)</dt>
+            <dd>Aperto carico e scarico merci nei consueti orari</dd>
+          </div>
+          <div>
+            <dt>Ordini e info rapide</dt>
+            <dd>
+              <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Featured System: Persiana Medisol + Numbered Systems Index -->
+  <section class="section">
+    <div class="container split-showcase">
+      <article class="persiana-box">
+        <div class="persiana-box__media">
+          <img
+            src="/images/persiana/grigio-antracite.jpg"
+            alt="Persiana Medisol in alluminio finitura Grigio Antracite"
+            width="600"
+            height="600"
+            data-persiana-img
+          />
+          <div class="persiana-swatches" role="group" aria-label="Seleziona finitura Persiana Medisol">
+            <button
+              type="button"
+              class="swatch-btn is-active"
+              aria-pressed="true"
+              data-swatch-src="/images/persiana/grigio-antracite.jpg"
+              data-swatch-alt="Persiana Medisol in alluminio finitura Grigio Antracite"
+            >
+              Grigio Antracite
+            </button>
+            <button
+              type="button"
+              class="swatch-btn"
+              aria-pressed="false"
+              data-swatch-src="/images/persiana/verde-muschio.jpg"
+              data-swatch-alt="Persiana Medisol in alluminio finitura Verde Muschio"
+            >
+              Verde Muschio
+            </button>
+            <button
+              type="button"
+              class="swatch-btn"
+              aria-pressed="false"
+              data-swatch-src="/images/persiana/tinto-legno.jpg"
+              data-swatch-alt="Persiana Medisol in alluminio finitura Tinto Legno"
+            >
+              Tinto Legno
+            </button>
+          </div>
+        </div>
+
+        <div class="persiana-box__body">
+          <h2>Persiana Medisol</h2>
+          <p class="persiana-box__specs tabular">
+            Cava 25 mm · Resistenza al vento Classe 6 · Trattamento marino QUALICOAT
+          </p>
+          <p>
+            Progettata da Medisol per garantire oscuramento superiore, privacy e durata nel tempo.
+            Scopri telai, lamelle fisse o orientabili e la rete dei produttori autorizzati sul sito dedicato.
+          </p>
+          <div class="persiana-box__actions">
+            <a
+              class="btn btn--primary"
+              href={COMPANY.persianaSiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Vai a persiana.medisol.it →<span class="sr-only"> (si apre in una nuova scheda)</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <div class="systems-index">
+        <div class="systems-index__head">
+          <h2>Sistemi in alluminio ALL.CO</h2>
+          <a href="/sistemi">Vedi tutti →</a>
+        </div>
+        <ol class="systems-list">
+          {
+            ALUMINUM_SYSTEMS.map((sys) => (
+              <li>
+                <a class="systems-row" href={`/sistemi/${sys.slug}`}>
+                  <span class="systems-row__num tabular">{sys.code}</span>
+                  <div class="systems-row__info">
+                    <strong>{sys.name}</strong>
+                    <span class="tabular">{sys.shortSpec}</span>
+                  </div>
+                  <span class="systems-row__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complementary Product Lines (no duplication with featured hero/systems above) -->
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Altre linee per l’involucro edilizio</h2>
+        </div>
+        <p>
+          Lamiere lavorate, sottostrutture per fotovoltaico, policarbonato compatto e zanzariere in pronta consegna o su misura.
+        </p>
+      </div>
+
+      <div class="lines-grid">
+        {
+          complementaryLines.map((line) => (
+            <article class="line-card">
+              <div class="line-card__top">
+                <h3>{line.title}</h3>
+                <p class="line-card__sub">{line.subtitle}</p>
+              </div>
+              <p class="line-card__desc">{line.description}</p>
+              <a
+                class="line-card__link"
+                href={line.href}
+                target={line.external ? '_blank' : undefined}
+                rel={line.external ? 'noopener noreferrer' : undefined}
+              >
+                {line.cta}
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Area Riservata Section -->
+  <section class="section section--deep reserved-band" id="area-riservata">
+    <div class="container reserved-grid">
+      <div>
+        <h2>Area Riservata Clienti B2B</h2>
+        <p class="reserved-lead">
+          Sei un serramentista o un partner registrato? Accedi al portale e-commerce dedicato su
+          <strong>ecommerce.medisol.it</strong> per consultare i listini, verificare le giacenze e inviare ordini.
+        </p>
+      </div>
+      <div class="reserved-actions">
+        <a
+          class="btn btn--yellow"
+          href={COMPANY.ecommerceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Entra in ecommerce.medisol.it
+          <span class="sr-only"> (si apre in una nuova scheda)</span>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 10h10M10 5l5 5-5 5" stroke-linecap="square" />
+          </svg>
+        </a>
+        <a class="btn btn--outline-light" href="/contatti">Richiedi abilitazione</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compact Warehouse Operational Notice (avoids duplicating Footer contact boxes) -->
+  <section class="warehouse-strip">
+    <div class="container warehouse-strip__inner">
+      <div>
+        <strong>Magazzino Sora (FR) — {COMPANY.address}</strong>
+        <span> · Aperto per carico e scarico merci per clienti e fornitori nei consueti orari di apertura.</span>
+      </div>
+      <a class="btn btn--outline" href="/contatti">Sede e contatti →</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  const persianaImg = document.querySelector('[data-persiana-img]');
+  const swatchBtns = document.querySelectorAll('[data-swatch-src]');
+  if (persianaImg && swatchBtns.length) {
+    swatchBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-swatch-src');
+        const alt = btn.getAttribute('data-swatch-alt');
+        if (src) persianaImg.setAttribute('src', src);
+        if (alt) persianaImg.setAttribute('alt', alt);
+        swatchBtns.forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
+      });
+    });
+  }
+
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = btn.getAttribute('data-copy-email');
+      if (!email) return;
+      const box = btn.closest('.contact-box, .contacts-grid, td');
+      const feedback = box?.querySelector('[data-copy-feedback]');
+      const label = btn.querySelector('[data-copy-label]');
+      try {
+        await navigator.clipboard.writeText(email);
+        if (label) label.textContent = 'Copiato';
+        if (feedback) feedback.textContent = `Indirizzo ${email} copiato negli appunti.`;
+        setTimeout(() => {
+          if (label) label.textContent = 'Copia email';
+        }, 2200);
+      } catch {
+        if (feedback) feedback.textContent = `Copia manualmente: ${email}`;
+      }
+    });
+  });
+</script>
+
+<style>
+  .hero {
+    background: var(--hero-bg);
+    border-bottom: 1px solid var(--line);
+    padding-block: clamp(3.25rem, 6vw, 5.25rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.85fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .hero-lead {
+    margin-top: 1.25rem;
+    font-size: var(--text-lg);
+    color: var(--muted);
+    max-width: 58ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .hero-panel {
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    border-top: 4px solid var(--blue);
+    padding: 1.75rem;
+  }
+
+  .hero-panel__head {
+    display: grid;
+    gap: 0.4rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-panel__tag {
+    display: inline-block;
+    width: fit-content;
+    background: var(--yellow);
+    color: var(--blue-deep);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 0.25rem 0.55rem;
+  }
+
+  .hero-panel__text {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .hero-panel__facts {
+    margin: 1.25rem 0 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .hero-panel__facts div {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero-panel__facts dt {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .hero-panel__facts dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--blue-ink);
+  }
+
+  .hero-panel__facts a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .hero-panel__facts a:hover {
+    text-decoration: underline;
+  }
+
+  /* Split Showcase */
+  .split-showcase {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .persiana-box {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    border: 1px solid var(--line);
+    background: #ffffff;
+  }
+
+  .persiana-box__media {
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+  }
+
+  .persiana-box__media img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #ffffff;
+    border: 1px solid var(--line);
+  }
+
+  .persiana-swatches {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+  }
+
+  .swatch-btn {
+    min-height: 44px;
+    padding: 0.55rem 0.4rem;
+    font-family: var(--font);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .swatch-btn:hover {
+    border-color: var(--blue);
+  }
+
+  .swatch-btn.is-active {
+    background: var(--blue);
+    color: #ffffff;
+    border-color: var(--blue);
+  }
+
+  .persiana-box__body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .persiana-box__specs {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  .persiana-box__body p:last-of-type {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .systems-index {
+    border: 1px solid var(--line);
+    background: #ffffff;
+    padding: 1.75rem;
+  }
+
+  .systems-index__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .systems-index__head a {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .systems-index__head a:hover {
+    text-decoration: underline;
+  }
+
+  .systems-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .systems-row {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: background-color 140ms ease;
+  }
+
+  .systems-list li:last-child .systems-row {
+    border-bottom: none;
+    padding-bottom: 0.25rem;
+  }
+
+  .systems-row:hover strong,
+  .systems-row:hover .systems-row__arrow {
+    color: var(--blue);
+  }
+
+  .systems-row__num {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--blue);
+    border-right: 2px solid var(--line-strong);
+    padding-right: 0.75rem;
+  }
+
+  .systems-row__info {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .systems-row__info strong {
+    font-size: 1rem;
+    color: var(--blue-ink);
+  }
+
+  .systems-row__info span {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .systems-row__arrow {
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* Product Lines Grid */
+  .lines-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  .line-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: border-color 140ms ease;
+  }
+
+  .line-card:hover {
+    border-color: var(--blue);
+  }
+
+  .line-card__sub {
+    margin-top: 0.3rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  .line-card__desc {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .line-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--blue-ink);
+    text-decoration: none;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .line-card__link:hover {
+    color: var(--blue);
+  }
+
+  /* Area Riservata Band */
+  .reserved-band {
+    border-top: 4px solid var(--yellow);
+  }
+
+  .reserved-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .reserved-lead {
+    margin-top: 0.75rem;
+    color: #d6e4f0;
+    max-width: 58ch;
+  }
+
+  .reserved-lead strong {
+    color: var(--yellow);
+  }
+
+  .reserved-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* Warehouse Strip */
+  .warehouse-strip {
+    background: #ffffff;
+    padding-block: 1.75rem;
+  }
+
+  .warehouse-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    background: var(--surface);
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .warehouse-strip__inner strong {
+    color: var(--blue-ink);
+  }
+
+  @media (max-width: 1100px) {
+    .lines-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .hero-grid,
+    .split-showcase {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .persiana-box,
+    .lines-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .persiana-box__media {
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+</style>

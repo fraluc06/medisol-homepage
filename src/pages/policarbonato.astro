@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COMPANY } from '../data/medisol';
+---
+
+<BaseLayout
+  title="Policarbonato compatto LEXAN EXELL-D™ — Medisol S.r.l."
+  description="Fogli di policarbonato compatto LEXAN EXELL-D™ con protezione UV su entrambi i lati, spessore 4 mm, in pronta consegna o tagliati a misura."
+>
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Policarbonato compatto</span>
+      </nav>
+      <h1>Policarbonato compatto LEXAN EXELL-D™</h1>
+      <p>
+        Lastre a protezione UV bilaterale con elevata trasparenza nel tempo, disponibili a magazzino in pronta consegna o tagliate e pressopiegate a misura.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container poly-grid">
+      <div class="poly-main">
+        <h2>Caratteristiche e applicazioni</h2>
+        <p>
+          Presso il magazzino di Sora è disponibile in pronta consegna il policarbonato compatto
+          <strong>LEXAN EXELL-D™</strong> nello spessore da 4 mm (lastre 3050×2050 mm), con possibilità di
+          fornitura di pezzi a misura e/o con pressopiegatura.
+        </p>
+
+        <div class="poly-lists">
+          <div>
+            <h3>Possibili utilizzi</h3>
+            <ul>
+              <li>Vetrature verticali</li>
+              <li>Coperture e pensiline</li>
+              <li>Volte e cupole</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Principali vantaggi</h3>
+            <ul>
+              <li>Trasparenza cristallina</li>
+              <li>Resistenza ai raggi UV su entrambi i lati</li>
+              <li>Resistenza agli agenti atmosferici</li>
+              <li>Leggerezza e formabilità anche a freddo</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <a class="btn btn--primary" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+            Ordina su Area Riservata →
+          </a>
+        </div>
+      </div>
+
+      <div class="poly-tables">
+        <h3>Formati a magazzino (pronta consegna)</h3>
+        <table class="spec-table">
+          <tbody>
+            <tr>
+              <th>3050 × 2050 mm · Sp. 4 mm</th>
+              <td>Trasparente</td>
+            </tr>
+            <tr>
+              <th>3050 × 2050 mm · Sp. 4 mm</th>
+              <td>Bronzato</td>
+            </tr>
+            <tr>
+              <th>3050 × 2050 mm · Sp. 4 mm</th>
+              <td>Bianco opalino</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top: 1.75rem;">Formati su ordinazione</h3>
+        <table class="spec-table">
+          <tbody>
+            <tr>
+              <th>6100 × 2050 mm · Sp. 4 mm</th>
+              <td>Trasparente</td>
+            </tr>
+            <tr>
+              <th>6100 × 2050 mm · Sp. 4 mm</th>
+              <td>Bronzato</td>
+            </tr>
+            <tr>
+              <th>6100 × 2050 mm · Sp. 4 mm</th>
+              <td>Bianco opalino</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .poly-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .poly-main {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .poly-main p {
+    color: var(--muted);
+  }
+
+  .poly-lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .poly-lists h3 {
+    margin-bottom: 0.65rem;
+    font-size: 1rem;
+  }
+
+  .poly-lists ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .poly-tables h3 {
+    margin-bottom: 0.75rem;
+  }
+
+  @media (max-width: 900px) {
+    .poly-grid,
+    .poly-lists {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

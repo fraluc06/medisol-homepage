@@ -1,0 +1,13 @@
+.git/
+.github/
+.vscode/
+.idea/
+.DS_Store
+node_modules/
+dist/
+.astro/
+.impeccable/
+assets/
+*.md
+.env
+.env.*

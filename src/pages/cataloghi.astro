@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CATALOGS, COMPANY } from '../data/medisol';
+---
+
+<BaseLayout
+  title="Cataloghi e schede tecniche — Medisol S.r.l."
+  description="Documentazione tecnica, brochure e cataloghi PDF dei sistemi in alluminio distribuiti da Medisol S.r.l."
+>
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Cataloghi</span>
+      </nav>
+      <h1>Cataloghi e schede tecniche</h1>
+      <p>Brochure, capitolati e documentazione tecnica dei sistemi per l’involucro edilizio.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="catalogs-grid">
+        {
+          CATALOGS.map((cat) => (
+            <article class="cat-card">
+              <h2>{cat.title}</h2>
+              <span class="cat-card__type">{cat.category}</span>
+              <p>{cat.detail}</p>
+              <a
+                class="btn btn--outline"
+                href={cat.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Apri documento →
+              </a>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="catalog-note">
+        <p>
+          Per listini riservati e documentazione completa per clienti registrati accedi all’
+          <a href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+            Area Riservata su ecommerce.medisol.it
+          </a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .catalogs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .cat-card {
+    border: 1px solid var(--line);
+    padding: 1.75rem;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .cat-card__type {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--blue);
+  }
+
+  .cat-card h2 {
+    font-size: var(--text-xl);
+  }
+
+  .cat-card p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .cat-card .btn {
+    margin-top: auto;
+    width: fit-content;
+  }
+
+  .catalog-note {
+    margin-top: 2rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .catalog-note a {
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  @media (max-width: 820px) {
+    .catalogs-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

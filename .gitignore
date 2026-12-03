@@ -1,0 +1,19 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# Environment & OS
+.env
+.env.*
+.DS_Store
+
+# Impeccable local/runtime artifacts (keep PRODUCT.md, DESIGN.md, .impeccable/config.json, .impeccable/design.json, .impeccable/surfaces/)
+.impeccable/config.local.json
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/reference/
+.impeccable/critique/
+assets/

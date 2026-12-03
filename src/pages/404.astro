@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COMPANY } from '../data/medisol';
+---
+
+<BaseLayout title="Pagina non trovata — Medisol S.r.l.">
+  <section class="section">
+    <div class="container not-found">
+      <h1 class="tabular">404 — Pagina non trovata</h1>
+      <p>La pagina richiesta non è disponibile. Puoi tornare alla home page o accedere all’Area Riservata B2B.</p>
+      <div class="not-found__actions">
+        <a class="btn btn--primary" href="/">Torna alla Home</a>
+        <a class="btn btn--outline" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+          Area Riservata →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 640px;
+    border: 1px solid var(--line);
+    padding: 2.5rem;
+    background: var(--surface);
+    display: grid;
+    gap: 1rem;
+  }
+
+  .not-found p {
+    color: var(--muted);
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+</style>
