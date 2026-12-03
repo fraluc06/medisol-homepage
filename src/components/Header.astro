@@ -256,7 +256,7 @@ const isProductsActive =
   .nav-submenu {
     display: none;
     position: absolute;
-    top: calc(100% + 0.5rem);
+    top: 100%;
     left: 0;
     min-width: 260px;
     list-style: none;
@@ -265,6 +265,15 @@ const isProductsActive =
     background: #ffffff;
     border: 1px solid var(--line-strong);
     z-index: 120;
+  }
+
+  .nav-submenu::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 0;
+    right: 0;
+    height: 12px;
   }
 
   @media (min-width: 901px) {
