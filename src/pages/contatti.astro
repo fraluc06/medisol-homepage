@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import { COMPANY } from '../data/medisol';
 ---
 
@@ -39,10 +40,7 @@ import { COMPANY } from '../data/medisol';
               <div class="email-cell">
                 <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
                 <button type="button" class="copy-email-btn" data-copy-email={COMPANY.email}>
-                  <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <rect x="7" y="7" width="9" height="10"></rect>
-                    <path d="M4 13V4h9" stroke-linecap="square"></path>
-                  </svg>
+                  <Icon name="copy" size={14} />
                   <span data-copy-label>Copia indirizzo email</span>
                 </button>
               </div>

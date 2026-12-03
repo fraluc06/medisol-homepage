@@ -1,5 +1,6 @@
 ---
 import { COMPANY } from '../data/medisol';
+import Icon from './Icon.astro';
 
 const currentPath = Astro.url.pathname;
 
@@ -60,9 +61,7 @@ const isProductsActive =
             data-dropdown-trigger
           >
             <span>Prodotti</span>
-            <svg class="nav-chevron" aria-hidden="true" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="m5 8 5 5 5-5" stroke-linecap="square" />
-            </svg>
+            <Icon name="chevron-down" size={14} class="nav-chevron" />
           </button>
           <ul id="products-submenu" class="nav-submenu" data-dropdown-menu>
             {
@@ -112,9 +111,7 @@ const isProductsActive =
         >
           Area Riservata
           <span class="sr-only"> (si apre in una nuova scheda)</span>
-          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 10h10M10 5l5 5-5 5" stroke-linecap="square" />
-          </svg>
+          <Icon name="external-link" size={15} />
         </a>
       </div>
     </nav>

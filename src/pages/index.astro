@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import { ALUMINUM_SYSTEMS, COMPANY, PRODUCT_LINES } from '../data/medisol';
 
 const complementaryLines = PRODUCT_LINES.filter(
@@ -39,9 +40,7 @@ const complementaryLines = PRODUCT_LINES.filter(
           >
             Accedi all’Area Riservata
             <span class="sr-only"> (si apre in una nuova scheda)</span>
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 10h10M10 5l5 5-5 5" stroke-linecap="square" />
-            </svg>
+            <Icon name="external-link" size={16} />
           </a>
           <a class="btn btn--outline" href="/sistemi">Esplora i sistemi</a>
         </div>
@@ -59,8 +58,10 @@ const complementaryLines = PRODUCT_LINES.filter(
           <div>
             <dt>Area Riservata</dt>
             <dd>
-              <a href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
-                ecommerce.medisol.it ↗<span class="sr-only"> (si apre in una nuova scheda)</span>
+              <a class="inline-link" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+                ecommerce.medisol.it
+                <Icon name="external-link" size={13} />
+                <span class="sr-only"> (si apre in una nuova scheda)</span>
               </a>
               <span class="hero-panel__sublink">
                 · <a href="/contatti">Richiedi abilitazione →</a>
@@ -74,8 +75,10 @@ const complementaryLines = PRODUCT_LINES.filter(
           <div>
             <dt>Ordini e info rapide</dt>
             <dd>
-              <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
-                WhatsApp ↗<span class="sr-only"> (si apre in una nuova scheda)</span>
+              <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
+                WhatsApp
+                <Icon name="external-link" size={13} />
+                <span class="sr-only"> (si apre in una nuova scheda)</span>
               </a>
             </dd>
           </div>
@@ -144,7 +147,9 @@ const complementaryLines = PRODUCT_LINES.filter(
               target="_blank"
               rel="noopener noreferrer"
             >
-              Vai a persiana.medisol.it ↗<span class="sr-only"> (si apre in una nuova scheda)</span>
+              Vai a persiana.medisol.it
+              <Icon name="external-link" size={15} />
+              <span class="sr-only"> (si apre in una nuova scheda)</span>
             </a>
           </div>
         </div>
@@ -231,9 +236,7 @@ const complementaryLines = PRODUCT_LINES.filter(
         >
           Entra in ecommerce.medisol.it
           <span class="sr-only"> (si apre in una nuova scheda)</span>
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 10h10M10 5l5 5-5 5" stroke-linecap="square" />
-          </svg>
+          <Icon name="external-link" size={16} />
         </a>
         <a class="btn btn--outline-light" href="/contatti">Richiedi abilitazione</a>
       </div>

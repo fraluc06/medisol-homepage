@@ -290,6 +290,18 @@ p {
   border-color: #ffffff;
 }
 
+.lucide-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
 /* Technical specification tables */
 .spec-table {
   width: 100%;

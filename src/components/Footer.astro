@@ -1,5 +1,6 @@
 ---
 import { COMPANY } from '../data/medisol';
+import Icon from './Icon.astro';
 ---
 
 <footer class="site-footer">
@@ -23,8 +24,10 @@ import { COMPANY } from '../data/medisol';
         <h3>Sistemi e Prodotti</h3>
         <ul>
           <li>
-            <a href={COMPANY.persianaSiteUrl} target="_blank" rel="noopener noreferrer">
-              Persiana Medisol ↗<span class="sr-only"> (si apre in una nuova scheda)</span>
+            <a class="inline-link" href={COMPANY.persianaSiteUrl} target="_blank" rel="noopener noreferrer">
+              Persiana Medisol
+              <Icon name="external-link" size={13} />
+              <span class="sr-only"> (si apre in una nuova scheda)</span>
             </a>
           </li>
           <li><a href="/sistemi">Sistemi in alluminio ALL.CO</a></li>
@@ -42,8 +45,10 @@ import { COMPANY } from '../data/medisol';
           <li><a href="/cataloghi">Cataloghi e schede tecniche</a></li>
           <li><a href="/contatti">Sede, magazzino e contatti</a></li>
           <li>
-            <a class="footer-reserved" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
-              Area Riservata · ecommerce.medisol.it ↗<span class="sr-only"> (si apre in una nuova scheda)</span>
+            <a class="footer-reserved inline-link" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+              Area Riservata · ecommerce.medisol.it
+              <Icon name="external-link" size={13} />
+              <span class="sr-only"> (si apre in una nuova scheda)</span>
             </a>
           </li>
         </ul>
@@ -55,17 +60,16 @@ import { COMPANY } from '../data/medisol';
           <li class="footer-email-row">
             <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
             <button type="button" class="footer-copy-btn" data-footer-copy={COMPANY.email}>
-              <svg aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
-                <rect x="7" y="7" width="9" height="10"></rect>
-                <path d="M4 13V4h9" stroke-linecap="square"></path>
-              </svg>
+              <Icon name="copy" size={13} />
               <span data-footer-copy-label>Copia email</span>
             </button>
             <span class="footer-copy-feedback" role="status" aria-live="polite" data-footer-copy-feedback></span>
           </li>
           <li>
-            <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
-              WhatsApp ↗<span class="sr-only"> (si apre in una nuova scheda)</span>
+            <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
+              WhatsApp
+              <Icon name="external-link" size={13} />
+              <span class="sr-only"> (si apre in una nuova scheda)</span>
             </a>
           </li>
         </ul>
