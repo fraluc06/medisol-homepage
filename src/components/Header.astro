@@ -139,14 +139,27 @@ const isProductsActive =
       toggle.setAttribute('aria-expanded', String(!open));
       menu.classList.toggle('is-open', !open);
     });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        closeDropdown();
+        closeMobileMenu();
+        if (dropdown) dropdown.classList.add('is-dismissed');
+      });
+    });
   }
 
   if (dropdown && dropdownTrigger) {
     dropdownTrigger.addEventListener('click', (e) => {
       e.stopPropagation();
+      dropdown.classList.remove('is-dismissed');
       const open = dropdownTrigger.getAttribute('aria-expanded') === 'true';
       dropdownTrigger.setAttribute('aria-expanded', String(!open));
       dropdown.classList.toggle('is-open', !open);
+    });
+
+    dropdown.addEventListener('mouseleave', () => {
+      dropdown.classList.remove('is-dismissed');
     });
 
     dropdown.addEventListener('focusout', (e) => {
@@ -290,7 +303,7 @@ const isProductsActive =
   }
 
   @media (min-width: 901px) {
-    .nav-dropdown:hover .nav-submenu,
+    .nav-dropdown:not(.is-dismissed):hover .nav-submenu,
     .nav-dropdown.is-open .nav-submenu {
       visibility: visible;
       opacity: 1;
@@ -301,7 +314,7 @@ const isProductsActive =
         visibility 0ms;
     }
 
-    .nav-dropdown:hover .nav-dropdown__trigger :global(.nav-chevron) {
+    .nav-dropdown:not(.is-dismissed):hover .nav-dropdown__trigger :global(.nav-chevron) {
       transform: rotate(180deg);
     }
   }
