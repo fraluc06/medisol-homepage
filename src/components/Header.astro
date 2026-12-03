@@ -154,6 +154,13 @@ const isProductsActive =
       dropdownTrigger.setAttribute('aria-expanded', String(!open));
       dropdown.classList.toggle('is-open', !open);
     });
+
+    dropdown.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget;
+      if (!(next instanceof Node) || !dropdown.contains(next)) {
+        closeDropdown();
+      }
+    });
   }
 
   document.addEventListener('keydown', (e) => {
@@ -176,8 +183,7 @@ const isProductsActive =
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
+    background: #ffffff;
     border-bottom: 1px solid var(--line);
   }
 

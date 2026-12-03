@@ -60,8 +60,11 @@ const complementaryLines = PRODUCT_LINES.filter(
             <dt>Area Riservata</dt>
             <dd>
               <a href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
-                ecommerce.medisol.it →
+                ecommerce.medisol.it ↗<span class="sr-only"> (si apre in una nuova scheda)</span>
               </a>
+              <span class="hero-panel__sublink">
+                · <a href="/contatti">Richiedi abilitazione →</a>
+              </span>
             </dd>
           </div>
           <div>
@@ -71,7 +74,9 @@ const complementaryLines = PRODUCT_LINES.filter(
           <div>
             <dt>Ordini e info rapide</dt>
             <dd>
-              <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
+                WhatsApp ↗<span class="sr-only"> (si apre in una nuova scheda)</span>
+              </a>
             </dd>
           </div>
         </dl>
@@ -89,6 +94,7 @@ const complementaryLines = PRODUCT_LINES.filter(
             alt="Persiana Medisol in alluminio finitura Grigio Antracite"
             width="600"
             height="600"
+            loading="lazy"
             data-persiana-img
           />
           <div class="persiana-swatches" role="group" aria-label="Seleziona finitura Persiana Medisol">
@@ -138,7 +144,7 @@ const complementaryLines = PRODUCT_LINES.filter(
               target="_blank"
               rel="noopener noreferrer"
             >
-              Vai a persiana.medisol.it →<span class="sr-only"> (si apre in una nuova scheda)</span>
+              Vai a persiana.medisol.it ↗<span class="sr-only"> (si apre in una nuova scheda)</span>
             </a>
           </div>
         </div>
@@ -265,33 +271,13 @@ const complementaryLines = PRODUCT_LINES.filter(
       });
     });
   }
-
-  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const email = btn.getAttribute('data-copy-email');
-      if (!email) return;
-      const box = btn.closest('.contact-box, .contacts-grid, td');
-      const feedback = box?.querySelector('[data-copy-feedback]');
-      const label = btn.querySelector('[data-copy-label]');
-      try {
-        await navigator.clipboard.writeText(email);
-        if (label) label.textContent = 'Copiato';
-        if (feedback) feedback.textContent = `Indirizzo ${email} copiato negli appunti.`;
-        setTimeout(() => {
-          if (label) label.textContent = 'Copia email';
-        }, 2200);
-      } catch {
-        if (feedback) feedback.textContent = `Copia manualmente: ${email}`;
-      }
-    });
-  });
 </script>
 
 <style>
   .hero {
     background: var(--hero-bg);
     border-bottom: 1px solid var(--line);
-    padding-block: clamp(3.25rem, 6vw, 5.25rem);
+    padding-block: clamp(2rem, 4vw, 3.5rem);
   }
 
   .hero-grid {
@@ -380,6 +366,11 @@ const complementaryLines = PRODUCT_LINES.filter(
 
   .hero-panel__facts a:hover {
     text-decoration: underline;
+  }
+
+  .hero-panel__sublink {
+    font-weight: 600;
+    color: var(--muted);
   }
 
   /* Visual Transition Strip */
@@ -686,6 +677,12 @@ const complementaryLines = PRODUCT_LINES.filter(
     .persiana-box__media {
       border-right: none;
       border-bottom: 1px solid var(--line);
+    }
+  }
+
+  @media (max-width: 420px) {
+    .persiana-swatches {
+      grid-template-columns: 1fr;
     }
   }
 </style>

@@ -22,7 +22,11 @@ import { COMPANY } from '../data/medisol';
       <div class="footer-col">
         <h3>Sistemi e Prodotti</h3>
         <ul>
-          <li><a href={COMPANY.persianaSiteUrl} target="_blank" rel="noopener noreferrer">Persiana Medisol</a></li>
+          <li>
+            <a href={COMPANY.persianaSiteUrl} target="_blank" rel="noopener noreferrer">
+              Persiana Medisol ↗<span class="sr-only"> (si apre in una nuova scheda)</span>
+            </a>
+          </li>
           <li><a href="/sistemi">Sistemi in alluminio ALL.CO</a></li>
           <li><a href="/lamiere">Lamiere lavorate e a fogli</a></li>
           <li><a href="/fotovoltaico">Profili e accessori Fotovoltaico</a></li>
@@ -39,7 +43,7 @@ import { COMPANY } from '../data/medisol';
           <li><a href="/contatti">Sede, magazzino e contatti</a></li>
           <li>
             <a class="footer-reserved" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
-              Area Riservata · ecommerce.medisol.it →
+              Area Riservata · ecommerce.medisol.it ↗<span class="sr-only"> (si apre in una nuova scheda)</span>
             </a>
           </li>
         </ul>
@@ -60,7 +64,9 @@ import { COMPANY } from '../data/medisol';
             <span class="footer-copy-feedback" role="status" aria-live="polite" data-footer-copy-feedback></span>
           </li>
           <li>
-            <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
+              WhatsApp ↗<span class="sr-only"> (si apre in una nuova scheda)</span>
+            </a>
           </li>
         </ul>
       </div>
@@ -180,8 +186,8 @@ import { COMPANY } from '../data/medisol';
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    min-height: 30px;
-    padding: 0.25rem 0.6rem;
+    min-height: 40px;
+    padding: 0.4rem 0.75rem;
     font-family: var(--font);
     font-size: var(--text-xs);
     font-weight: 700;
@@ -190,6 +196,12 @@ import { COMPANY } from '../data/medisol';
     border: 1px solid var(--line-strong);
     cursor: pointer;
     transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+  }
+
+  @media (pointer: coarse) {
+    .footer-copy-btn {
+      min-height: 44px;
+    }
   }
 
   .footer-copy-btn:hover {
