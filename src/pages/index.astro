@@ -9,20 +9,7 @@ const complementaryLines = PRODUCT_LINES.filter(
 ---
 
 <BaseLayout title="medisol - Home Page">
-  <!-- Visual Transition Strip above Hero (architectural sketch to real Medisol shutter) -->
-  <section class="visual-band" aria-label="Dal progetto architettonico al serramento finito">
-    <div class="container">
-      <img
-        src="/images/hero-sketch-shutter.jpg"
-        alt="Disegno architettonico e persiana in alluminio Medisol"
-        width="2000"
-        height="1333"
-        loading="eager"
-      />
-    </div>
-  </section>
-
-  <!-- Hero Section (no background image, clean squared architectural layout) -->
+  <!-- Split Hero 50/50: Copy & Portale B2B left, mpb1.jpg (3:2) right -->
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-main">
@@ -44,47 +31,54 @@ const complementaryLines = PRODUCT_LINES.filter(
           </a>
           <a class="btn btn--outline" href="/sistemi">Esplora i sistemi</a>
         </div>
+
+        <aside class="hero-panel" aria-label="Accesso B2B e informazioni rapide">
+          <div class="hero-panel__head">
+            <h2>Portale B2B Serramentisti</h2>
+            <span class="hero-panel__tag tabular">1980 – 2026 · 46 ANNI</span>
+          </div>
+          <dl class="hero-panel__facts tabular">
+            <div>
+              <dt>Area Riservata</dt>
+              <dd>
+                <a class="inline-link" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+                  ecommerce.medisol.it
+                  <Icon name="external-link" size={13} />
+                  <span class="sr-only"> (si apre in una nuova scheda)</span>
+                </a>
+                <span class="hero-panel__sublink">
+                  · <a href="/contatti">Richiedi abilitazione →</a>
+                </span>
+              </dd>
+            </div>
+            <div>
+              <dt>Magazzino Sora (FR)</dt>
+              <dd>Aperto carico e scarico merci nei consueti orari</dd>
+            </div>
+            <div>
+              <dt>Ordini e info rapide</dt>
+              <dd>
+                <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
+                  <Icon name="whatsapp" size={14} />
+                  <span>WhatsApp</span>
+                  <Icon name="external-link" size={13} />
+                  <span class="sr-only"> (si apre in una nuova scheda)</span>
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </aside>
       </div>
 
-      <aside class="hero-panel" aria-label="Accesso B2B e informazioni rapide">
-        <div class="hero-panel__head">
-          <h2>Portale B2B Serramentisti</h2>
-          <span class="hero-panel__tag tabular">1980 – 2026 · 46 ANNI</span>
-        </div>
-        <p class="hero-panel__text">
-          Consulta disponibilità, listini riservati e ordini direttamente sull’e-commerce dedicato ai clienti Medisol.
-        </p>
-        <dl class="hero-panel__facts tabular">
-          <div>
-            <dt>Area Riservata</dt>
-            <dd>
-              <a class="inline-link" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
-                ecommerce.medisol.it
-                <Icon name="external-link" size={13} />
-                <span class="sr-only"> (si apre in una nuova scheda)</span>
-              </a>
-              <span class="hero-panel__sublink">
-                · <a href="/contatti">Richiedi abilitazione →</a>
-              </span>
-            </dd>
-          </div>
-          <div>
-            <dt>Magazzino Sora (FR)</dt>
-            <dd>Aperto carico e scarico merci nei consueti orari</dd>
-          </div>
-          <div>
-            <dt>Ordini e info rapide</dt>
-            <dd>
-              <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
-                <Icon name="whatsapp" size={14} />
-                <span>WhatsApp</span>
-                <Icon name="external-link" size={13} />
-                <span class="sr-only"> (si apre in una nuova scheda)</span>
-              </a>
-            </dd>
-          </div>
-        </dl>
-      </aside>
+      <div class="hero-media">
+        <img
+          src="/images/hero-sketch-shutter.jpg"
+          alt="Disegno architettonico e persiana in alluminio Medisol"
+          width="2000"
+          height="1333"
+          loading="eager"
+        />
+      </div>
     </div>
   </section>
 
