@@ -80,10 +80,57 @@ import { COMPANY } from '../data/medisol';
           target="_blank"
           rel="noopener noreferrer"
         >
-          Vai a ecommerce.medisol.it →
+          Vai a ecommerce.medisol.it
+          <Icon name="external-link" size={15} />
+          <span class="sr-only"> (si apre in una nuova scheda)</span>
         </a>
         <a class="btn btn--outline" href={`mailto:${COMPANY.email}?subject=Richiesta%20informazioni%20Medisol`}>
           Scrivi a {COMPANY.email}
+        </a>
+      </aside>
+    </div>
+
+    <div class="container map-hours-grid">
+      <div class="map-card">
+        <div class="map-card__head">
+          <h2>Dove siamo</h2>
+          <a
+            class="inline-link"
+            href="https://www.google.com/maps/search/?api=1&query=Medisol+S.r.l.+Via+dell%27Industria+Sora+FR"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Apri su Google Maps
+            <Icon name="external-link" size={14} />
+            <span class="sr-only"> (si apre in una nuova scheda)</span>
+          </a>
+        </div>
+        <div class="map-frame">
+          <iframe
+            title="Mappa sede Medisol S.r.l. — Via dell'Industria, Sora (FR)"
+            src="https://maps.google.com/maps?q=Medisol%20S.r.l.%20Via%20dell%27Industria%20Sora%20FR&t=&z=15&ie=UTF8&iwloc=B&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <aside class="hours-card" aria-label="Orari di apertura e chiusure su Google">
+        <h2>Orari di apertura e chiusure</h2>
+        <p>
+          Gli orari di apertura del magazzino e le eventuali giornate di chiusura straordinaria o festività
+          sono aggiornati direttamente sulla nostra scheda ufficiale Google.
+        </p>
+        <a
+          class="btn btn--primary"
+          href="https://www.google.com/maps/search/?api=1&query=Medisol+S.r.l.+Via+dell%27Industria+Sora+FR"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Vedi orari e chiusure su Google
+          <Icon name="external-link" size={15} />
+          <span class="sr-only"> (si apre in una nuova scheda)</span>
         </a>
       </aside>
     </div>
@@ -177,8 +224,65 @@ import { COMPANY } from '../data/medisol';
     font-size: 0.9375rem;
   }
 
+  .map-hours-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 2rem;
+    margin-top: 2.25rem;
+    align-items: start;
+  }
+
+  .map-card {
+    border: 1px solid var(--line);
+    background: #ffffff;
+  }
+
+  .map-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding: 1.15rem 1.4rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .map-card__head a {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .map-card__head a:hover {
+    text-decoration: underline;
+  }
+
+  .map-frame iframe {
+    display: block;
+    width: 100%;
+    height: 360px;
+    border: 0;
+  }
+
+  .hours-card {
+    border: 1px solid var(--line-strong);
+    border-top: 4px solid var(--blue);
+    background: var(--surface);
+    padding: 1.65rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .hours-card p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
   @media (max-width: 900px) {
-    .contacts-grid {
+    .contacts-grid,
+    .map-hours-grid {
       grid-template-columns: 1fr;
     }
   }
