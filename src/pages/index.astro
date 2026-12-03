@@ -66,6 +66,17 @@ const complementaryLines = PRODUCT_LINES.filter(
     </div>
   </section>
 
+  <!-- Visual Transition Strip (architectural sketch to finished shutter) -->
+  <section class="visual-band" aria-label="Dal progetto architettonico al serramento finito">
+    <img
+      src="/images/hero-sketch-shutter.jpg"
+      alt="Transizione visiva da schizzo architettonico a persiana in alluminio Medisol"
+      width="1536"
+      height="576"
+      loading="eager"
+    />
+  </section>
+
   <!-- Featured System: Persiana Medisol + Numbered Systems Index -->
   <section class="section">
     <div class="container split-showcase">
@@ -367,6 +378,21 @@ const complementaryLines = PRODUCT_LINES.filter(
 
   .hero-panel__facts a:hover {
     text-decoration: underline;
+  }
+
+  /* Visual Transition Strip */
+  .visual-band {
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .visual-band img {
+    width: 100%;
+    height: clamp(190px, 24vw, 310px);
+    object-fit: cover;
+    object-position: center;
+    display: block;
   }
 
   /* Split Showcase */
