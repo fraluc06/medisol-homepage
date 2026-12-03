@@ -68,44 +68,6 @@ import { COMPANY } from '../data/medisol';
         </tbody>
       </table>
 
-      <aside class="b2b-aside">
-        <h2>Area Riservata B2B</h2>
-        <p>
-          I clienti registrati possono accedere direttamente al portale ordini su
-          <strong>ecommerce.medisol.it</strong> per verificare disponibilità e inviare ordini.
-        </p>
-        <a
-          class="btn btn--primary"
-          href={COMPANY.ecommerceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Vai a ecommerce.medisol.it
-          <Icon name="external-link" size={15} />
-          <span class="sr-only"> (si apre in una nuova scheda)</span>
-        </a>
-        <a class="btn btn--outline" href={`mailto:${COMPANY.email}?subject=Richiesta%20informazioni%20Medisol`}>
-          Scrivi a {COMPANY.email}
-        </a>
-      </aside>
-    </div>
-
-    <div class="container map-hours-grid">
-      <div class="map-card">
-        <div class="map-card__head">
-          <h2>Dove siamo</h2>
-        </div>
-        <div class="map-frame">
-          <iframe
-            title="Mappa sede Medisol S.r.l. — Via dell'Industria, Sora (FR)"
-            src="https://maps.google.com/maps?q=Medisol%20S.r.l.%20Via%20dell%27Industria%20Sora%20FR&t=&z=15&ie=UTF8&iwloc=B&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
-        </div>
-      </div>
-
       <aside class="hours-card" aria-label="Orari di apertura e chiusure su Google">
         <h2>Orari di apertura e chiusure</h2>
         <p>
@@ -123,6 +85,23 @@ import { COMPANY } from '../data/medisol';
           <span class="sr-only"> (si apre in una nuova scheda)</span>
         </a>
       </aside>
+    </div>
+
+    <div class="container map-section">
+      <div class="map-card">
+        <div class="map-card__head">
+          <h2>Dove siamo</h2>
+        </div>
+        <div class="map-frame">
+          <iframe
+            title="Mappa sede Medisol S.r.l. — Via dell'Industria, Sora (FR)"
+            src="https://maps.google.com/maps?q=Medisol%20S.r.l.%20Via%20dell%27Industria%20Sora%20FR&t=&z=15&ie=UTF8&iwloc=B&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -200,26 +179,8 @@ import { COMPANY } from '../data/medisol';
     min-height: 1.1em;
   }
 
-  .b2b-aside {
-    border: 1px solid var(--line-strong);
-    border-top: 4px solid var(--blue);
-    background: var(--surface);
-    padding: 1.75rem;
-    display: grid;
-    gap: 1rem;
-  }
-
-  .b2b-aside p {
-    color: var(--muted);
-    font-size: 0.9375rem;
-  }
-
-  .map-hours-grid {
-    display: grid;
-    grid-template-columns: 1.35fr 0.65fr;
-    gap: 2rem;
+  .map-section {
     margin-top: 2.25rem;
-    align-items: start;
   }
 
   .map-card {
@@ -228,31 +189,15 @@ import { COMPANY } from '../data/medisol';
   }
 
   .map-card__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1rem;
     padding: 1.15rem 1.4rem;
     border-bottom: 1px solid var(--line);
     background: var(--surface);
   }
 
-  .map-card__head a {
-    font-size: var(--text-sm);
-    font-weight: 700;
-    color: var(--blue);
-    text-decoration: none;
-  }
-
-  .map-card__head a:hover {
-    text-decoration: underline;
-  }
-
   .map-frame iframe {
     display: block;
     width: 100%;
-    height: 360px;
+    height: 380px;
     border: 0;
   }
 
@@ -271,8 +216,7 @@ import { COMPANY } from '../data/medisol';
   }
 
   @media (max-width: 900px) {
-    .contacts-grid,
-    .map-hours-grid {
+    .contacts-grid {
       grid-template-columns: 1fr;
     }
   }
