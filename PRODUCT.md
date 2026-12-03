@@ -38,7 +38,6 @@ Rinnovare completamente il sito vetrina istituzionale e di prodotto di **medisol
     - Persiana Medisol (con rimando anche a `https://persiana.medisol.it`)
     - ALL.CO TEC 72 (taglio termico 72/78 mm, Uf 1.66 W/m²K, Classe 4 / E1050 / C5)
     - ALL.CO HT80 (taglio termico 80/86 mm, poliammide 41 mm, Uf 1.34 W/m²K, Classe 4 / E1050 / C5)
-    - START 550TT
     - ALLCO 5 (giunto aperto e battente, lega 6060 T5, Classe A3 / E4 / V3)
   - Lamiere in Alluminio (`/lamiere`): lamiere lavorate/pressopiegate e lamiere a fogli.
   - Fotovoltaico (`/fotovoltaico`): profili e accessori per impianti fotovoltaici.

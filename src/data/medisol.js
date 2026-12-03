@@ -72,34 +72,8 @@ export const ALUMINUM_SYSTEMS = [
     manufacturerName: 'ALL.CO S.p.A.',
   },
   {
-    slug: 'start-550tt',
-    code: '03',
-    name: 'START 550TT',
-    category: 'Sistemi a taglio termico (ETA S.p.A.)',
-    shortSpec: 'Telaio 56 mm · Poliammide 24 mm · Vetro 50 mm',
-    summary:
-      'Sistema ETA S.p.A. a battente con taglio termico e tenuta a giunto aperto. Progettato per finestre e portefinestre ad alta versatilità di apertura con accessori a Camera Europea.',
-    highlights: [
-      'Lega EN AW-6060 T5 (UNI 12020-2)',
-      'Barrette isolanti PA66+FG25% da 24 mm',
-      'Trattamenti QUALANOD / QUALICOAT e giunto aperto EPDM',
-    ],
-    specs: [
-      { label: 'Sezione telaio fisso', value: '56 mm (56/61 mm)' },
-      { label: 'Sezione anta apribile', value: '64 mm' },
-      { label: 'Taglio termico (PA66+FG25%)', value: '24 mm' },
-      { label: 'Larghezza max vetro/pannello', value: '50 mm' },
-      { label: 'Lega e stato', value: 'EN AW-6060 T5' },
-      { label: 'Camera accessori', value: 'Camera Europea' },
-      { label: 'Disponibilità', value: 'Pronta consegna a magazzino Sora (FR)' },
-    ],
-    legacyCatalogUrl: 'https://irp.cdn-website.com/d8d8e6b3/files/uploaded/CATALOGO_GENERALE_2024_7.pdf',
-    manufacturerUrl: 'https://www.etaspa-alluminio.com/cataloghi-new',
-    manufacturerName: 'ETA S.p.A.',
-  },
-  {
     slug: 'allco-5',
-    code: '04',
+    code: '03',
     name: 'ALLCO 5',
     category: 'Giunto aperto e battente (freddo)',
     shortSpec: 'Lega 6060 T5 · A3 / E4 / V3',
@@ -137,7 +111,7 @@ export const PRODUCT_LINES = [
   },
   {
     title: 'Sistemi ALL.CO',
-    subtitle: 'TEC 72 · HT80 · START 550TT · ALLCO 5',
+    subtitle: 'TEC 72 · HT80 · ALLCO 5',
     description:
       'Profili estrusi a taglio termico e giunto aperto per finestre, portefinestre e facciate, con accessori originali a magazzino.',
     href: '/sistemi',
@@ -206,12 +180,6 @@ export const CATALOGS = [
     category: 'Sito produttore allco.it',
     detail: 'Catalogo sfogliabile ufficiale e schede tecniche aggiornate sul sito ALL.CO S.p.A.',
     url: 'https://www.allco.it/catalogo-sfogliabile/',
-  },
-  {
-    title: 'START 550TT — Catalogo Generale Sistemi ETA',
-    category: 'Sito produttore ETA S.p.A.',
-    detail: 'Catalogo ufficiale PDF dei sistemi a taglio termico ETA S.p.A. (include serie START 550TT).',
-    url: 'https://irp.cdn-website.com/d8d8e6b3/files/uploaded/CATALOGO_GENERALE_2024_7.pdf',
   },
   {
     title: 'Portale Cataloghi B2B completo',
