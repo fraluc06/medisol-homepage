@@ -123,7 +123,7 @@ export const PRODUCT_LINES = [
     subtitle: 'Lavorate pressopiegate e a fogli',
     description:
       'Fornitura di lamiere piane in fogli e lavorazioni pressopiegate su misura per imbotte, scossaline, rivestimenti e lattoneria.',
-    href: '/lamiere',
+    href: '/prodotti#lamiere',
     external: false,
     cta: 'Vedi lamiere',
   },
@@ -132,7 +132,7 @@ export const PRODUCT_LINES = [
     subtitle: 'Profili ed accessori di fissaggio',
     description:
       'Barre, staffe, morsetti e minuteria in alluminio e acciaio per il montaggio strutturale di impianti fotovoltaici su copertura.',
-    href: '/fotovoltaico',
+    href: '/prodotti#fotovoltaico',
     external: false,
     cta: 'Vedi fotovoltaico',
   },
@@ -141,7 +141,7 @@ export const PRODUCT_LINES = [
     subtitle: 'Lastre LEXAN EXELL-D™ UV',
     description:
       'Fogli in policarbonato compatto spessore 4 mm con protezione UV bilaterale, pronti a magazzino o tagliati/piegati a misura.',
-    href: '/policarbonato',
+    href: '/prodotti#policarbonato',
     external: false,
     cta: 'Vedi policarbonato',
   },
@@ -150,7 +150,7 @@ export const PRODUCT_LINES = [
     subtitle: 'Sistemi e componenti',
     description:
       'Soluzioni complete e componenti per zanzariere integrate ai sistemi per l’involucro edilizio.',
-    href: '/zanzariere',
+    href: '/prodotti#zanzariere',
     external: false,
     cta: 'Vedi zanzariere',
   },

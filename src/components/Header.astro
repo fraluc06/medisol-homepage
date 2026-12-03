@@ -7,18 +7,15 @@ const currentPath = Astro.url.pathname;
 const productLinks = [
   { label: 'Sistemi in alluminio ALL.CO', href: '/sistemi', external: false },
   { label: 'Persiana Medisol', href: COMPANY.persianaSiteUrl, external: true },
-  { label: 'Lamiere in alluminio', href: '/lamiere', external: false },
-  { label: 'Fotovoltaico', href: '/fotovoltaico', external: false },
-  { label: 'Policarbonato compatto', href: '/policarbonato', external: false },
-  { label: 'Zanzariere', href: '/zanzariere', external: false },
+  { label: 'Lamiere in alluminio', href: '/prodotti#lamiere', external: false },
+  { label: 'Fotovoltaico', href: '/prodotti#fotovoltaico', external: false },
+  { label: 'Policarbonato compatto', href: '/prodotti#policarbonato', external: false },
+  { label: 'Zanzariere', href: '/prodotti#zanzariere', external: false },
 ];
 
 const isProductsActive =
   currentPath.startsWith('/sistemi') ||
-  currentPath.startsWith('/lamiere') ||
-  currentPath.startsWith('/fotovoltaico') ||
-  currentPath.startsWith('/policarbonato') ||
-  currentPath.startsWith('/zanzariere');
+  currentPath.startsWith('/prodotti');
 ---
 
 <header class="site-header">
