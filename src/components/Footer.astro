@@ -58,7 +58,10 @@ import Icon from './Icon.astro';
         <h3>Recapiti diretti</h3>
         <ul class="tabular">
           <li class="footer-email-row">
-            <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+            <a class="inline-link" href={`mailto:${COMPANY.email}`}>
+              <Icon name="mail" size={14} />
+              <span>{COMPANY.email}</span>
+            </a>
             <button type="button" class="footer-copy-btn" data-footer-copy={COMPANY.email}>
               <Icon name="copy" size={13} />
               <span data-footer-copy-label>Copia email</span>
@@ -67,7 +70,8 @@ import Icon from './Icon.astro';
           </li>
           <li>
             <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
-              WhatsApp
+              <Icon name="whatsapp" size={14} />
+              <span>WhatsApp</span>
               <Icon name="external-link" size={13} />
               <span class="sr-only"> (si apre in una nuova scheda)</span>
             </a>

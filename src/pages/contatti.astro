@@ -38,7 +38,10 @@ import { COMPANY } from '../data/medisol';
             <th>Email</th>
             <td>
               <div class="email-cell">
-                <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+                <a class="inline-link" href={`mailto:${COMPANY.email}`}>
+                  <Icon name="mail" size={15} />
+                  <span>{COMPANY.email}</span>
+                </a>
                 <button type="button" class="copy-email-btn" data-copy-email={COMPANY.email}>
                   <Icon name="copy" size={14} />
                   <span data-copy-label>Copia indirizzo email</span>
@@ -50,7 +53,12 @@ import { COMPANY } from '../data/medisol';
           <tr>
             <th>WhatsApp</th>
             <td>
-              <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
+                <Icon name="whatsapp" size={15} />
+                <span>WhatsApp</span>
+                <Icon name="external-link" size={13} />
+                <span class="sr-only"> (si apre in una nuova scheda)</span>
+              </a>
             </td>
           </tr>
           <tr>
