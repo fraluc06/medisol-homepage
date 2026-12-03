@@ -198,7 +198,7 @@ const complementaryLines = PRODUCT_LINES.filter(
                 rel={line.external ? 'noopener noreferrer' : undefined}
               >
                 {line.cta}
-                <span aria-hidden="true">→</span>
+                <span class="line-card__arrow" aria-hidden="true">→</span>
               </a>
             </article>
           ))
@@ -248,19 +248,62 @@ const complementaryLines = PRODUCT_LINES.filter(
 <script is:inline>
   const persianaImg = document.querySelector('[data-persiana-img]');
   const swatchBtns = document.querySelectorAll('[data-swatch-src]');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let swapTimer = null;
+  let switchSeq = 0;
+
   if (persianaImg && swatchBtns.length) {
     swatchBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const src = btn.getAttribute('data-swatch-src');
         const alt = btn.getAttribute('data-swatch-alt');
-        if (src) persianaImg.setAttribute('src', src);
-        if (alt) persianaImg.setAttribute('alt', alt);
         swatchBtns.forEach((b) => {
           b.classList.remove('is-active');
           b.setAttribute('aria-pressed', 'false');
         });
         btn.classList.add('is-active');
         btn.setAttribute('aria-pressed', 'true');
+
+        if (!src || persianaImg.getAttribute('src') === src) return;
+
+        if (swapTimer) {
+          clearTimeout(swapTimer);
+          swapTimer = null;
+        }
+        const seq = ++switchSeq;
+
+        if (prefersReduced) {
+          persianaImg.setAttribute('src', src);
+          if (alt) persianaImg.setAttribute('alt', alt);
+          persianaImg.style.opacity = '1';
+          return;
+        }
+
+        persianaImg.style.opacity = '0.35';
+        const preload = new Image();
+        const readyPromise = new Promise((resolve) => {
+          preload.onload = () => {
+            if (typeof preload.decode === 'function') {
+              preload.decode().then(resolve, resolve);
+            } else {
+              resolve();
+            }
+          };
+          preload.onerror = resolve;
+          preload.src = src;
+        });
+        const fadeTimer = new Promise((resolve) => {
+          swapTimer = setTimeout(resolve, 110);
+        });
+
+        Promise.all([readyPromise, fadeTimer]).then(() => {
+          if (seq !== switchSeq) return;
+          persianaImg.setAttribute('src', src);
+          if (alt) persianaImg.setAttribute('alt', alt);
+          requestAnimationFrame(() => {
+            if (seq === switchSeq) persianaImg.style.opacity = '1';
+          });
+        });
       });
     });
   }
@@ -296,6 +339,24 @@ const complementaryLines = PRODUCT_LINES.filter(
     border: 1px solid var(--line-strong);
     border-left: 4px solid var(--blue);
     padding: clamp(1.5rem, 3vw, 2.15rem);
+    animation: hero-card-enter 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes hero-card-enter {
+    from {
+      opacity: 0.92;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-card {
+      animation: none;
+    }
   }
 
   .hero-lead {
@@ -444,6 +505,7 @@ const complementaryLines = PRODUCT_LINES.filter(
     object-fit: contain;
     background: #ffffff;
     border: 1px solid var(--line);
+    transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .persiana-swatches {
@@ -573,9 +635,24 @@ const complementaryLines = PRODUCT_LINES.filter(
     color: var(--muted);
   }
 
-  .systems-row__arrow {
+  .systems-row__arrow,
+  .line-card__arrow {
     font-weight: 700;
     color: var(--muted);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), color 140ms ease;
+  }
+
+  .systems-row:hover .systems-row__arrow,
+  .line-card__link:hover .line-card__arrow {
+    transform: translateX(4px);
+    color: var(--blue);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .systems-row:hover .systems-row__arrow,
+    .line-card__link:hover .line-card__arrow {
+      transform: none;
+    }
   }
 
   /* Product Lines Grid */
