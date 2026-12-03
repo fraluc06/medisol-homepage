@@ -8,6 +8,19 @@ const complementaryLines = PRODUCT_LINES.filter(
 ---
 
 <BaseLayout title="medisol - Home Page">
+  <!-- Visual Transition Strip above Hero (architectural sketch to real Medisol shutter) -->
+  <section class="visual-band" aria-label="Dal progetto architettonico al serramento finito">
+    <div class="container">
+      <img
+        src="/images/hero-sketch-shutter.jpg"
+        alt="Disegno architettonico e persiana in alluminio Medisol"
+        width="1792"
+        height="592"
+        loading="eager"
+      />
+    </div>
+  </section>
+
   <!-- Hero Section (no background image, clean squared architectural layout) -->
   <section class="hero">
     <div class="container hero-grid">
@@ -64,17 +77,6 @@ const complementaryLines = PRODUCT_LINES.filter(
         </dl>
       </aside>
     </div>
-  </section>
-
-  <!-- Visual Transition Strip (architectural sketch to finished shutter) -->
-  <section class="visual-band" aria-label="Dal progetto architettonico al serramento finito">
-    <img
-      src="/images/hero-sketch-shutter.jpg"
-      alt="Benvenuti in Medisol — La persiana in alluminio"
-      width="1001"
-      height="366"
-      loading="eager"
-    />
   </section>
 
   <!-- Featured System: Persiana Medisol + Numbered Systems Index -->
@@ -382,16 +384,18 @@ const complementaryLines = PRODUCT_LINES.filter(
 
   /* Visual Transition Strip */
   .visual-band {
+    background: #ffffff;
     border-bottom: 1px solid var(--line);
-    background: var(--surface);
-    overflow: hidden;
+    padding-top: 1.25rem;
   }
 
   .visual-band img {
     width: 100%;
-    height: clamp(190px, 24vw, 310px);
+    height: auto;
+    max-height: 320px;
     object-fit: cover;
     object-position: center;
+    border: 1px solid var(--line);
     display: block;
   }
 
