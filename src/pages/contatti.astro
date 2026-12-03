@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Copy, ExternalLink, Mail } from '@lucide/astro';
 import Icon from '../components/Icon.astro';
 import { COMPANY } from '../data/medisol';
 ---
@@ -39,11 +40,11 @@ import { COMPANY } from '../data/medisol';
             <td>
               <div class="email-cell">
                 <a class="inline-link" href={`mailto:${COMPANY.email}`}>
-                  <Icon name="mail" size={15} />
+                  <Mail size={15} aria-hidden="true" />
                   <span>{COMPANY.email}</span>
                 </a>
                 <button type="button" class="copy-email-btn" data-copy-email={COMPANY.email}>
-                  <Icon name="copy" size={14} />
+                  <Copy size={14} aria-hidden="true" />
                   <span data-copy-label>Copia indirizzo email</span>
                 </button>
               </div>
@@ -56,7 +57,7 @@ import { COMPANY } from '../data/medisol';
               <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
                 <Icon name="whatsapp" size={15} />
                 <span>WhatsApp</span>
-                <Icon name="external-link" size={13} />
+                <ExternalLink size={13} aria-hidden="true" />
                 <span class="sr-only"> (si apre in una nuova scheda)</span>
               </a>
             </td>
@@ -81,7 +82,7 @@ import { COMPANY } from '../data/medisol';
           rel="noopener noreferrer"
         >
           Vedi orari e chiusure su Google
-          <Icon name="external-link" size={15} />
+          <ExternalLink size={15} aria-hidden="true" />
           <span class="sr-only"> (si apre in una nuova scheda)</span>
         </a>
       </aside>

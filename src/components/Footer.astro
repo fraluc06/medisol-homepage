@@ -1,5 +1,6 @@
 ---
 import { COMPANY } from '../data/medisol';
+import { Copy, ExternalLink, Mail } from '@lucide/astro';
 import Icon from './Icon.astro';
 ---
 
@@ -26,7 +27,7 @@ import Icon from './Icon.astro';
           <li>
             <a class="inline-link" href={COMPANY.persianaSiteUrl} target="_blank" rel="noopener noreferrer">
               Persiana Medisol
-              <Icon name="external-link" size={13} />
+              <ExternalLink size={13} aria-hidden="true" />
               <span class="sr-only"> (si apre in una nuova scheda)</span>
             </a>
           </li>
@@ -47,7 +48,7 @@ import Icon from './Icon.astro';
           <li>
             <a class="footer-reserved inline-link" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
               Area Riservata · ecommerce.medisol.it
-              <Icon name="external-link" size={13} />
+              <ExternalLink size={13} aria-hidden="true" />
               <span class="sr-only"> (si apre in una nuova scheda)</span>
             </a>
           </li>
@@ -59,11 +60,11 @@ import Icon from './Icon.astro';
         <ul class="tabular">
           <li class="footer-email-row">
             <a class="inline-link" href={`mailto:${COMPANY.email}`}>
-              <Icon name="mail" size={14} />
+              <Mail size={14} aria-hidden="true" />
               <span>{COMPANY.email}</span>
             </a>
             <button type="button" class="footer-copy-btn" data-footer-copy={COMPANY.email}>
-              <Icon name="copy" size={13} />
+              <Copy size={13} aria-hidden="true" />
               <span data-footer-copy-label>Copia email</span>
             </button>
             <span class="footer-copy-feedback" role="status" aria-live="polite" data-footer-copy-feedback></span>
@@ -72,7 +73,7 @@ import Icon from './Icon.astro';
             <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
               <Icon name="whatsapp" size={14} />
               <span>WhatsApp</span>
-              <Icon name="external-link" size={13} />
+              <ExternalLink size={13} aria-hidden="true" />
               <span class="sr-only"> (si apre in una nuova scheda)</span>
             </a>
           </li>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ExternalLink } from '@lucide/astro';
 import Icon from '../components/Icon.astro';
 import { ALUMINUM_SYSTEMS, COMPANY, PRODUCT_LINES } from '../data/medisol';
 
@@ -34,7 +35,7 @@ const complementaryLines = PRODUCT_LINES.filter(
           >
             Accedi all’Area Riservata
             <span class="sr-only"> (si apre in una nuova scheda)</span>
-            <Icon name="external-link" size={16} />
+            <ExternalLink size={16} aria-hidden="true" />
           </a>
           <a class="btn btn--outline" href="/sistemi">Esplora i sistemi</a>
         </div>
@@ -58,7 +59,7 @@ const complementaryLines = PRODUCT_LINES.filter(
                 <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
                   <Icon name="whatsapp" size={14} />
                   <span>WhatsApp</span>
-                  <Icon name="external-link" size={13} />
+                  <ExternalLink size={13} aria-hidden="true" />
                   <span class="sr-only"> (si apre in una nuova scheda)</span>
                 </a>
               </dd>
@@ -130,7 +131,7 @@ const complementaryLines = PRODUCT_LINES.filter(
               rel="noopener noreferrer"
             >
               Vai a persiana.medisol.it
-              <Icon name="external-link" size={15} />
+              <ExternalLink size={15} aria-hidden="true" />
               <span class="sr-only"> (si apre in una nuova scheda)</span>
             </a>
           </div>
@@ -218,7 +219,7 @@ const complementaryLines = PRODUCT_LINES.filter(
         >
           Entra in ecommerce.medisol.it
           <span class="sr-only"> (si apre in una nuova scheda)</span>
-          <Icon name="external-link" size={16} />
+          <ExternalLink size={16} aria-hidden="true" />
         </a>
         <a class="btn btn--outline-light" href="/contatti">Richiedi abilitazione</a>
       </div>

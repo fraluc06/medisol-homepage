@@ -1,6 +1,6 @@
 ---
 import { COMPANY } from '../data/medisol';
-import Icon from './Icon.astro';
+import { ChevronDown, ExternalLink } from '@lucide/astro';
 
 const currentPath = Astro.url.pathname;
 
@@ -58,7 +58,7 @@ const isProductsActive =
             data-dropdown-trigger
           >
             <span>Prodotti</span>
-            <Icon name="chevron-down" size={14} class="nav-chevron" />
+            <ChevronDown size={14} class="nav-chevron" aria-hidden="true" />
           </button>
           <ul id="products-submenu" class="nav-submenu" data-dropdown-menu>
             {
@@ -108,7 +108,7 @@ const isProductsActive =
         >
           Area Riservata
           <span class="sr-only"> (si apre in una nuova scheda)</span>
-          <Icon name="external-link" size={15} />
+          <ExternalLink size={15} aria-hidden="true" />
         </a>
       </div>
     </nav>
