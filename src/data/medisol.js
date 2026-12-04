@@ -264,12 +264,6 @@ export const CATALOGS = [
     url: '/pdf/EXPORT60S_MEDISOL.pdf',
   },
   {
-    title: 'ALL.CO — Catalogo Architettura & Profilario',
-    category: 'Sito produttore allco.it',
-    detail: 'Catalogo sfogliabile ufficiale e schede tecniche aggiornate sul sito ALL.CO S.p.A.',
-    url: 'https://www.allco.it/catalogo-sfogliabile/',
-  },
-  {
     title: 'Portale Cataloghi B2B completo',
     category: 'Archivio Medisol',
     detail: 'Tutti i cataloghi prodotti, listini e documentazione tecnica su ecommerce.medisol.it.',
