@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { COMPANY } from '../data/medisol';
 ---
 
 <BaseLayout
@@ -174,12 +173,6 @@ import { COMPANY } from '../data/medisol';
             Sistemi a barre e componenti per zanzariere, prodotti finiti su misura. La medisol è rivenditore di prodotti a barre per serramentisti Klip40 e Jumbo32 Zanzar, ordinabili in qualsiasi finitura e di tutti i prodotti finiti EffeTrade.
         </p>
       </div>
-      <div class="zanzariere-actions">
-        <a class="btn btn--primary" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
-          Area Riservata →
-        </a>
-        <a class="btn btn--outline" href="/contatti">Contattaci</a>
-      </div>
     </div>
   </section>
 </BaseLayout>
@@ -288,12 +281,6 @@ import { COMPANY } from '../data/medisol';
   .zanzariere-lead {
     margin-top: 0.75rem;
     color: var(--muted);
-  }
-
-  .zanzariere-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
   }
 
   @media (max-width: 900px) {
