@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
+import { ALUMINUM_SYSTEMS } from '../../data/medisol';
 
 export function getStaticPaths() {
   return ALUMINUM_SYSTEMS.map((sys) => ({
@@ -42,14 +42,6 @@ const { sys } = Astro.props;
         </ul>
 
         <div class="sys-actions">
-          <a
-            class="btn btn--primary"
-            href={COMPANY.ecommerceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Ordina su Area Riservata →
-          </a>
           {
             sys.legacyCatalogUrl && (
               <a
