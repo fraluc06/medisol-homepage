@@ -23,7 +23,7 @@ export const ALUMINUM_SYSTEMS = [
     category: 'Battente a taglio termico',
     shortSpec: 'Uf 1,66 W/m²K · Classe C5 · Vie di fuga',
     summary:
-      'Sistema per serramenti a battente a taglio termico a giunto aperto e camera europea. Perfetto equilibrio tra leggerezza e robustezza, certificato anche per edifici scolastici, ospedali e vie di fuga.',
+      'Sistema per serramenti a battente a taglio termico a giunto aperto e camera europea. Perfetto equilibrio tra leggerezza e robustezza.',
     highlights: [
       'Isolamento termico e acustico per tutte le zone climatiche',
       'Linee piane, stondate o squadrate',
@@ -49,7 +49,7 @@ export const ALUMINUM_SYSTEMS = [
     slug: 'allco-ht80',
     code: '02',
     name: 'ALL.CO HT80',
-    category: 'Taglio termico alte prestazioni',
+    category: 'Battente a taglio termico ad alte prestazioni',
     shortSpec: 'Uf 1,34 W/m²K · Poliammide 41 mm',
     summary:
       'Sistema a Taglio Termico Camera Europea con telaio fisso da 80 mm e anta apribile da 86 mm. Barrette in poliammide da 41 mm per il massimo contenimento energetico.',
@@ -78,7 +78,7 @@ export const ALUMINUM_SYSTEMS = [
     category: 'Giunto aperto e battente (freddo)',
     shortSpec: 'Lega 6060 T5 · A3 / E4 / V3',
     summary:
-      'Serie brevettata in lega 6060 T5 (UNI 9006/1) a giunto aperto e battente, con guarnizione centrale in EPDM e fermavetri da 11 mm a 38 mm. Ideale per interni, divisori e chiusure non isolate.',
+      'Serie brevettata in lega 6060 T5 (UNI 9006/1) a giunto aperto e battente, con guarnizione centrale in EPDM e fermavetri da 11 mm a 38 mm. Ideale per interni, divisori e locali tecnici non riscaldati.',
     highlights: [
       'Lega d’alluminio 6060 stato T5 (UNI 3879)',
       'Trattamenti QUALANOD / QUALICOAT',
