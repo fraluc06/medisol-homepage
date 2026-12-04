@@ -42,8 +42,6 @@ export const ALUMINUM_SYSTEMS = [
       { label: 'Resistenza al vento', value: 'Classe C5' },
     ],
     legacyCatalogUrl: '/pdf/TEC72_MEDISOL.pdf',
-    manufacturerUrl: 'https://www.allco.it/architettura-2/sistemi-a-battente/allco-tec-72/',
-    manufacturerName: 'ALL.CO S.p.A.',
   },
   {
     slug: 'allco-ht80',
@@ -68,8 +66,6 @@ export const ALUMINUM_SYSTEMS = [
       { label: 'Resistenza al vento', value: 'C5' },
     ],
     legacyCatalogUrl: '/pdf/HT80_MEDISOL.pdf',
-    manufacturerUrl: 'https://www.allco.it/architettura-2/sistemi-a-battente/ht-80/',
-    manufacturerName: 'ALL.CO S.p.A.',
   },
   {
     slug: 'allco-5',
@@ -94,8 +90,6 @@ export const ALUMINUM_SYSTEMS = [
       { label: 'Classi di tenuta (UNI 7979)', value: 'A3 · E4 · V3' },
     ],
     legacyCatalogUrl: '/pdf/ALLCO5_MEDISOL.pdf',
-    manufacturerUrl: 'https://www.allco.it/architettura-2/sistemi-a-battente/allco-5/',
-    manufacturerName: 'ALL.CO S.p.A.',
   },
   {
     slug: 'allco-ht160s',
