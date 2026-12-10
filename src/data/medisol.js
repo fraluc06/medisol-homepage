@@ -27,7 +27,6 @@ export const ALUMINUM_SYSTEMS = [
     highlights: [
       'Isolamento termico e acustico per tutte le zone climatiche',
       'Linee piane, stondate o squadrate',
-      'Certificazione di idoneità per le vie di fuga',
     ],
     specs: [
       { label: 'Profondità telaio', value: '72 mm' },
