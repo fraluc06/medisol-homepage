@@ -43,14 +43,14 @@ const { sys } = Astro.props;
 
         <div class="sys-actions">
           {
-            sys.legacyCatalogUrl && (
+            sys.catalogUrl && (
               <a
                 class="btn btn--outline"
-                href={sys.legacyCatalogUrl}
+                href={sys.catalogUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Scarica catalogo PDF
+                Scarica catalogo tecnico completo PDF
               </a>
             )
           }
@@ -72,6 +72,54 @@ const { sys } = Astro.props;
           </tbody>
         </table>
       </div>
+
+      {
+        sys.brochureUrl && (
+          <div class="brochure-block">
+            <div class="brochure-block__head">
+              <div>
+                <h2>Brochure {sys.name}</h2>
+                <p>
+                  Brochure ufficiale di ALL.CO S.p.A. per il sistema {sys.name}: presentazione,
+                  vantaggi, dati tecnici e prestazioni. Sfogliala direttamente qui sotto, oppure
+                  scaricala in PDF.
+                </p>
+              </div>
+              <div class="brochure-block__actions">
+                <a class="btn btn--primary" href={sys.brochureUrl} download>
+                  Scarica brochure PDF
+                </a>
+                <a
+                  class="btn btn--outline"
+                  href={sys.brochureUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Apri a schermo intero
+                </a>
+              </div>
+            </div>
+
+            <div class="brochure-viewer">
+              <iframe
+                src={sys.brochureUrl}
+                title={`Brochure ALL.CO ${sys.name} — documento PDF sfogliabile`}
+                loading="lazy"
+              />
+            </div>
+
+            <p class="brochure-note">
+              Usa la barra del visualizzatore per scorrere le pagine, ingrandire e aprire il
+              documento a schermo intero. Se il PDF non viene visualizzato (può accadere su alcuni
+              dispositivi mobili),{' '}
+              <a href={sys.brochureUrl} target="_blank" rel="noopener noreferrer">
+                apri la brochure in una nuova scheda
+              </a>{' '}
+              oppure scaricala con il pulsante qui sopra.
+            </p>
+          </div>
+        )
+      }
     </div>
   </section>
 </BaseLayout>
@@ -109,9 +157,73 @@ const { sys } = Astro.props;
     margin-top: 0.5rem;
   }
 
+  .brochure-block {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+    padding-top: 2.5rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .brochure-block__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .brochure-block__head h2 {
+    margin-bottom: 0.5rem;
+  }
+
+  .brochure-block__head p {
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  .brochure-block__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .brochure-viewer {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    height: clamp(24rem, 68vh, 52rem);
+  }
+
+  .brochure-viewer iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .brochure-note {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .brochure-note a {
+    color: var(--blue);
+    font-weight: 700;
+  }
+
   @media (max-width: 900px) {
     .sys-detail {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .brochure-viewer {
+      height: 60vh;
+    }
+
+    .brochure-block__actions .btn {
+      flex: 1 1 100%;
     }
   }
 </style>

@@ -41,7 +41,8 @@ export const ALUMINUM_SYSTEMS = [
       { label: 'Tenuta all’acqua', value: 'Classe E1050' },
       { label: 'Resistenza al vento', value: 'Classe C5' },
     ],
-    legacyCatalogUrl: '/pdf/TEC72_MEDISOL.pdf',
+    catalogUrl: '/pdf/TEC72_MEDISOL.pdf',
+    brochureUrl: '/pdf/brochure/TEC72_brochure_ALLCO.pdf',
   },
   {
     slug: 'allco-ht80',
@@ -65,7 +66,8 @@ export const ALUMINUM_SYSTEMS = [
       { label: 'Tenuta all’acqua', value: 'E1050' },
       { label: 'Resistenza al vento', value: 'C5' },
     ],
-    legacyCatalogUrl: '/pdf/HT80_MEDISOL.pdf',
+    catalogUrl: '/pdf/HT80_MEDISOL.pdf',
+    brochureUrl: '/pdf/brochure/HT80_brochure_ALLCO.pdf',
   },
   {
     slug: 'allco-5',
@@ -89,7 +91,7 @@ export const ALUMINUM_SYSTEMS = [
       { label: 'Telaio mobile sormonto', value: '52 mm' },
       { label: 'Classi di tenuta (UNI 7979)', value: 'A3 · E4 · V3' },
     ],
-    legacyCatalogUrl: '/pdf/ALLCO5_MEDISOL.pdf',
+    catalogUrl: '/pdf/ALLCO5_MEDISOL.pdf',
   },
   {
     slug: 'allco-ht160s',
@@ -115,7 +117,8 @@ export const ALUMINUM_SYSTEMS = [
       { label: 'Trasmittanza Uw (min.)', value: 'fino a 1,0 W/m²K' },
       { label: 'Tenuta aria / acqua / vento', value: '4 · E900–E1050 · C4' },
     ],
-    legacyCatalogUrl: '/pdf/HT160S_MEDISOL.pdf',
+    catalogUrl: '/pdf/HT160S_MEDISOL.pdf',
+    brochureUrl: '/pdf/brochure/HT160S_brochure_ALLCO.pdf',
   },
   {
     slug: 'allco-ht-slide',
@@ -140,7 +143,8 @@ export const ALUMINUM_SYSTEMS = [
       { label: 'Sistema di tenuta', value: 'Doppia guarnizione' },
       { label: 'Tenuta aria / acqua / vento', value: 'Classe 4 · 8A · B3' },
     ],
-    legacyCatalogUrl: '/pdf/HTSLIDE_MEDISOL.pdf',
+    catalogUrl: '/pdf/HTSLIDE_MEDISOL.pdf',
+    brochureUrl: '/pdf/brochure/HTSLIDE_brochure_ALLCO.pdf',
   },
   {
     slug: 'allco-export-60s',
@@ -165,7 +169,8 @@ export const ALUMINUM_SYSTEMS = [
       { label: 'Sistema di tenuta', value: 'Spazzolini · Multipunto' },
       { label: 'Tenuta aria / acqua / vento', value: 'A4 · E750 · C4' },
     ],
-    legacyCatalogUrl: '/pdf/EXPORT60S_MEDISOL.pdf',
+    catalogUrl: '/pdf/EXPORT60S_MEDISOL.pdf',
+    brochureUrl: '/pdf/brochure/EXPORT60S_brochure_ALLCO.pdf',
   },
 ];
 
@@ -262,11 +267,5 @@ export const CATALOGS = [
     category: 'Sistemi ALL.CO S.p.A.',
     detail: 'Serramenti scorrevoli in alluminio: profilario, accessori, guarnizioni, sezioni e liste di taglio (V 4.3).',
     url: '/pdf/EXPORT60S_MEDISOL.pdf',
-  },
-  {
-    title: 'Portale Cataloghi B2B completo',
-    category: 'Archivio Medisol',
-    detail: 'Tutti i cataloghi prodotti, listini e documentazione tecnica su ecommerce.medisol.it.',
-    url: 'https://ecommerce.medisol.it/med_cataloghi.php',
   },
 ];
