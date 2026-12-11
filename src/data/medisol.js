@@ -6,6 +6,8 @@ export const COMPANY = {
   address: 'Via dell’Industria, snc',
   city: '03039 Sora (FR) — Italy',
   piva: '00604400606',
+  rea: 'FR 71919',
+  shareCapital: '€ 51.084,00 i.v.',
   whatsapp: '(+39) 339 2119790',
   whatsappNote: 'solo messaggi (WhatsApp / Telegram)',
   whatsappHref: 'https://wa.me/393392119790',
