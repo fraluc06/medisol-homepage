@@ -1,6 +1,6 @@
 ---
 import { COMPANY } from '../data/medisol';
-import { Copy, ExternalLink, Mail } from '@lucide/astro';
+import { ArrowUp, Copy, ExternalLink, Mail } from '@lucide/astro';
 import Icon from './Icon.astro';
 ---
 
@@ -83,6 +83,7 @@ import Icon from './Icon.astro';
     <div class="footer-bottom">
       <p>© 2026 {COMPANY.name} — Tutti i diritti riservati.</p>
       <p class="tabular">P. IVA {COMPANY.piva} · REA {COMPANY.rea} · Cap. soc. {COMPANY.shareCapital}</p>
+      <a href="#top">Torna su <ArrowUp size={15} class="footer-top-icon" aria-hidden="true" /></a>
     </div>
   </div>
 </footer>
@@ -227,11 +228,34 @@ import Icon from './Icon.astro';
   .footer-bottom {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1rem;
+    align-items: center;
+    gap: 0.75rem 1.875rem;
     padding-top: 1.5rem;
     font-size: var(--text-sm);
     color: var(--muted);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .footer-bottom a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    padding-block: 0.375rem;
+    color: var(--blue-ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .footer-bottom a:hover {
+    color: var(--blue);
+  }
+
+  .footer-bottom a .footer-top-icon {
+    color: var(--blue);
   }
 
   @media (max-width: 960px) {
@@ -243,6 +267,12 @@ import Icon from './Icon.astro';
   @media (max-width: 600px) {
     .footer-grid {
       grid-template-columns: 1fr;
+    }
+
+    .footer-bottom a {
+      width: 100%;
+      margin-top: 0.35rem;
+      margin-left: 0;
     }
   }
 </style>
