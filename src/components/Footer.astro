@@ -13,9 +13,7 @@ import Icon from './Icon.astro';
         </a>
         <p class="footer-tagline">{COMPANY.tagline}.</p>
         <p class="footer-meta tabular">
-          {COMPANY.name} · {COMPANY.address}, {COMPANY.city}<br />
-          P. IVA {COMPANY.piva} · REA {COMPANY.rea}<br />
-          Capitale sociale {COMPANY.shareCapital}
+          {COMPANY.name} · {COMPANY.address}, {COMPANY.city}
         </p>
         <p class="footer-note">
           Nessun cookie né tracciamento. Dati tecnici e finiture a schermo sono indicativi: per ordini, listini e schede aggiornate accedi all’Area Riservata o scrivici via email / WhatsApp.
@@ -84,6 +82,7 @@ import Icon from './Icon.astro';
 
     <div class="footer-bottom">
       <p>© 2026 {COMPANY.name} — Tutti i diritti riservati.</p>
+      <p class="tabular">P. IVA {COMPANY.piva} · REA {COMPANY.rea} · Cap. soc. {COMPANY.shareCapital}</p>
     </div>
   </div>
 </footer>
