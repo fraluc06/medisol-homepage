@@ -1,0 +1,488 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ExternalLink } from '@lucide/astro';
+import { COMPANY } from '../data/medisol';
+---
+
+<BaseLayout
+  title="Privacy Policy | Medisol"
+  description="Informativa sul trattamento dei dati personali ai sensi del GDPR per gli utenti del sito Medisol e per chi contatta Medisol S.r.l."
+>
+  <section class="page-banner privacy-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Privacy Policy</span>
+      </nav>
+      <h1>Informativa sul trattamento dei dati personali</h1>
+      <p>
+        Informativa resa ai sensi dell’articolo 13 del Regolamento (UE) 2016/679 (“GDPR”) agli utenti
+        del sito medisol.it e a chi contatta Medisol.
+      </p>
+      <p class="privacy-updated">Ultimo aggiornamento: 11 dicembre 2026</p>
+    </div>
+  </section>
+
+  <div class="privacy-main">
+    <div class="container privacy-layout">
+      <details class="privacy-mobile-index">
+        <summary>Indice dell’informativa</summary>
+        <nav aria-label="Indice dell’informativa mobile">
+          <a href="#titolare">1. Titolare del trattamento</a>
+          <a href="#dati">2. Dati trattati</a>
+          <a href="#finalita">3. Finalità e basi giuridiche</a>
+          <a href="#contatti">4. Contatti via e-mail e WhatsApp</a>
+          <a href="#destinatari">5. Destinatari e trasferimenti</a>
+          <a href="#terze-parti">6. Servizi di terze parti</a>
+          <a href="#conservazione">7. Conservazione</a>
+          <a href="#diritti">8. Diritti e reclamo</a>
+          <a href="#conferimento">9. Conferimento e sicurezza</a>
+          <a href="#aggiornamenti">10. Aggiornamenti</a>
+        </nav>
+      </details>
+
+      <aside class="privacy-index" aria-label="Indice dell’informativa">
+        <strong>In questa pagina</strong>
+        <a href="#titolare">1. Titolare del trattamento</a>
+        <a href="#dati">2. Dati trattati</a>
+        <a href="#finalita">3. Finalità e basi giuridiche</a>
+        <a href="#contatti">4. Contatti via e-mail e WhatsApp</a>
+        <a href="#destinatari">5. Destinatari e trasferimenti</a>
+        <a href="#terze-parti">6. Servizi di terze parti</a>
+        <a href="#conservazione">7. Conservazione</a>
+        <a href="#diritti">8. Diritti e reclamo</a>
+        <a href="#conferimento">9. Conferimento e sicurezza</a>
+        <a href="#aggiornamenti">10. Aggiornamenti</a>
+      </aside>
+
+      <article class="privacy-content">
+        <section id="titolare">
+          <h2>1. Titolare del trattamento</h2>
+          <p>Il titolare del trattamento dei dati personali è:</p>
+          <div class="privacy-contact-card">
+            <strong>Medisol S.r.l.</strong>
+            <p>
+              Sede e stabilimento: {COMPANY.address}, 03039 Sora (FR), Italia<br />
+              P. IVA {COMPANY.piva} · REA {COMPANY.rea} · Capitale sociale {COMPANY.shareCapital}<br />
+              Email: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+            </p>
+          </div>
+        </section>
+
+        <section id="dati">
+          <h2>2. Dati trattati e fonte dei dati</h2>
+          <p>
+            I dati sono forniti direttamente dall’utente oppure raccolti automaticamente dai sistemi
+            tecnici necessari al funzionamento del sito.
+          </p>
+          <h3>Dati forniti volontariamente</h3>
+          <p>
+            Quando l’utente ci contatta può trasmettere nome e cognome, indirizzo email, numero di
+            telefono, profilo personale o professionale e le informazioni contenute nel messaggio.
+            Chiediamo di non inserire dati particolari ai sensi dell’articolo 9 GDPR o informazioni
+            non necessarie alla richiesta.
+          </p>
+          <h3>Dati di navigazione e log tecnici</h3>
+          <p>
+            Medisol non raccoglie né conserva direttamente indirizzi IP, log di navigazione o
+            statistiche di visita. Tuttavia, il fornitore che ospita il sito può registrare
+            automaticamente nei propri sistemi — per finalità proprie di erogazione del servizio,
+            manutenzione tecnica e sicurezza informatica — dati quali indirizzo IP, data e ora della
+            richiesta, pagine visitate, browser e sistema operativo, secondo le proprie informative e
+            politiche di gestione.
+          </p>
+          <p>
+            Un trattamento da parte di terzi può inoltre verificarsi quando l’utente apre la pagina
+            Contatti, che incorpora una mappa Google: i dettagli sono riportati al punto 6.
+          </p>
+        </section>
+
+        <section id="finalita">
+          <h2>3. Finalità e basi giuridiche del trattamento</h2>
+          <ul>
+            <li>
+              <strong>Rispondere a richieste di informazioni, preventivi o contatto commerciale:</strong>
+              consenso dell’interessato, ove richiesto (art. 6, par. 1, lett. a), e/o esecuzione di
+              misure precontrattuali o contrattuali (lett. b), a seconda della natura della richiesta.
+            </li>
+            <li>
+              <strong>Gestire la corrispondenza commerciale e amministrativa:</strong> legittimo
+              interesse del titolare a dare seguito alle comunicazioni ricevute (art. 6, par. 1,
+              lett. f), nel rispetto dei diritti dell’interessato.
+            </li>
+            <li>
+              <strong>Garantire la sicurezza del sito, prevenire abusi e tutelare diritti in sede
+              giudiziaria:</strong> legittimo interesse (art. 6, par. 1, lett. f).
+            </li>
+            <li>
+              <strong>Adempiere a obblighi di legge o richieste delle autorità competenti:</strong>
+              adempimento di un obbligo legale (art. 6, par. 1, lett. c).
+            </li>
+          </ul>
+          <p>
+            Le comunicazioni inviate via e-mail o WhatsApp non vengono utilizzate per profilazione o
+            comunicazioni di marketing. Non sono adottati processi decisionali interamente automatizzati
+            ai sensi dell’articolo 22 GDPR.
+          </p>
+        </section>
+
+        <section id="contatti">
+          <h2>4. Contatti via e-mail e WhatsApp</h2>
+          <p>
+            Il sito non contiene moduli di contatto e non raccoglie dati tramite form. I canali di
+            contatto sono l’indirizzo email <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> e il
+            numero WhatsApp <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">{COMPANY.whatsapp}<ExternalLink size={14} aria-hidden="true" /><span class="sr-only"> (si apre in una nuova scheda)</span></a>.
+          </p>
+          <p>
+            I dati vengono trasmessi solo quando l’utente invia volontariamente un messaggio dal proprio
+            programma di posta o di messaggistica. Da quel momento le informazioni sono trattate come
+            corrispondenza dal personale autorizzato e dai fornitori dei servizi di posta elettronica e
+            messaggistica.
+          </p>
+          <p>
+            L’invio di un messaggio tramite WhatsApp comporta anche il trattamento dei dati da parte di
+            WhatsApp (Meta) come fornitore autonomo del servizio di messaggistica, secondo la relativa
+            informativa privacy. Il consenso al ricontatto può essere revocato in qualsiasi momento
+            scrivendo a <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>. La revoca non pregiudica
+            la liceità dei trattamenti effettuati prima della revoca.
+          </p>
+        </section>
+
+        <section id="destinatari">
+          <h2>5. Destinatari e trasferimenti dei dati</h2>
+          <p>
+            I dati possono essere trattati da personale autorizzato e, per finalità strumentali a quelle
+            indicate, da fornitori di servizi di hosting, posta elettronica, assistenza informatica e
+            consulenza amministrativa o legale. Tali soggetti operano, secondo il caso, come responsabili
+            del trattamento o titolari autonomi. I dati possono inoltre essere comunicati alle autorità
+            quando ciò sia previsto dalla legge.
+          </p>
+          <p>
+            I dati non sono oggetto di diffusione al pubblico. Alcuni fornitori tecnologici (ad esempio
+            per i servizi di posta elettronica e per la mappa Google) possono trattare dati anche al di
+            fuori dello Spazio Economico Europeo, nel rispetto delle garanzie e dei meccanismi previsti
+            dal Capo V del GDPR.
+          </p>
+        </section>
+
+        <section id="terze-parti">
+          <h2>6. Servizi di terze parti e tecnologie simili</h2>
+          <h3>Mappa Google nella pagina Contatti</h3>
+          <p>
+            Nella pagina Contatti è incorporata una mappa del servizio Google Maps. La mappa è caricata
+            direttamente dai server di Google all’apertura della pagina e questo comporta la trasmissione
+            a Google dell’indirizzo IP e di dati tecnici relativi al browser, al dispositivo e alla pagina
+            visitata, oltre all’eventuale installazione di cookie o identificatori da parte di Google. Il
+            trattamento è disciplinato dall’informativa privacy di Google, disponibile all’indirizzo{' '}
+            <a class="inline-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+              <span>policies.google.com/privacy</span>
+              <ExternalLink size={14} aria-hidden="true" />
+              <span class="sr-only"> (si apre in una nuova scheda)</span>
+            </a>. Medisol non ha accesso ai dati raccolti autonomamente da Google tramite la mappa.
+          </p>
+          <p>
+            Il collegamento “Vedi orari e chiusure su Google” rimanda invece alla scheda esterna di
+            Google e viene aperto solo su richiesta dell’utente.
+          </p>
+          <h3>Collegamenti esterni e Area Riservata</h3>
+          <p>
+            Il sito contiene collegamenti a servizi di terzi: WhatsApp, il sito Persiana Medisol
+            (persiana.medisol.it), la mappa e la scheda Google e l’Area Riservata
+            (ecommerce.medisol.it). I dati inseriti su tali siti — ad esempio per la registrazione o per
+            un ordine nell’Area Riservata — sono trattati secondo le rispettive informative, di cui quei
+            soggetti sono titolari.
+          </p>
+          <h3>Documenti PDF, font e archiviazione locale</h3>
+          <p>
+            I cataloghi e le brochure sono file PDF pubblicati su questo sito e visualizzati tramite il
+            lettore PDF del browser, senza servizi esterni di visualizzazione. Il font Manrope è servito
+            localmente dal sito, senza connessioni a servizi di font esterni.
+          </p>
+          <p>
+            Il sito non installa cookie propri (né tecnici né di profilazione) e non salva preferenze o
+            dati nell’archiviazione locale del browser (<code>localStorage</code> o
+            <code>sessionStorage</code>). Restano possibili i cookie o identificatori di terze parti
+            impostati da Google tramite la mappa incorporata nella pagina Contatti.
+          </p>
+        </section>
+
+        <section id="conservazione">
+          <h2>7. Tempi e criteri di conservazione</h2>
+          <p>
+            La corrispondenza viene conservata per il tempo necessario a gestire la richiesta e per le
+            eventuali successive esigenze amministrative, contrattuali, contabili o di tutela legale ad
+            essa collegate. Al termine del periodo applicabile, i dati vengono cancellati o anonimizzati.
+          </p>
+          <p>
+            Medisol non conserva log tecnici di navigazione. Eventuali log registrati automaticamente dal
+            fornitore di hosting sono gestiti e conservati direttamente da quest’ultimo per il tempo
+            strettamente necessario alle proprie finalità di funzionamento, sicurezza e diagnosi. I dati
+            trattati da Google tramite la mappa sono conservati secondo le tempistiche indicate
+            nell’informativa di Google.
+          </p>
+        </section>
+
+        <section id="diritti">
+          <h2>8. Diritti dell’interessato e diritto di reclamo</h2>
+          <p>Nei casi previsti dal GDPR, l’utente può esercitare i diritti di:</p>
+          <ul>
+            <li>accesso ai dati personali e ottenimento di una copia;</li>
+            <li>rettifica dei dati inesatti e completamento dei dati incompleti;</li>
+            <li>cancellazione, limitazione del trattamento e portabilità dei dati;</li>
+            <li>
+              opposizione al trattamento basato sul legittimo interesse, per motivi connessi alla propria
+              situazione particolare;
+            </li>
+            <li>revoca del consenso, senza pregiudicare la liceità del trattamento precedente.</li>
+          </ul>
+          <p>
+            Le richieste possono essere inviate a <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
+            Il titolare risponde di regola entro un mese, tenendo conto della complessità e del numero
+            delle richieste secondo quanto previsto dall’articolo 12 GDPR. In caso di dubbi sull’identità
+            del richiedente possono essere richieste informazioni proporzionate alla verifica.
+          </p>
+          <p>
+            L’utente ha inoltre il diritto di proporre reclamo al{' '}
+            <a class="inline-link" href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">
+              <span>Garante per la protezione dei dati personali</span>
+              <ExternalLink size={14} aria-hidden="true" />
+              <span class="sr-only"> (si apre in una nuova scheda)</span>
+            </a>{' '}
+            o all’autorità di controllo competente del proprio luogo di residenza, lavoro o della presunta
+            violazione.
+          </p>
+        </section>
+
+        <section id="conferimento">
+          <h2>9. Natura del conferimento e sicurezza</h2>
+          <p>
+            I dati forniti volontariamente via e-mail o WhatsApp sono necessari per gestire la richiesta
+            di contatto. Il mancato conferimento può impedire al titolare di rispondere. Il conferimento
+            per finalità diverse o ulteriori è facoltativo.
+          </p>
+          <p>
+            Medisol adotta misure tecniche e organizzative ragionevoli e proporzionate per proteggere le
+            informazioni trattate da accessi non autorizzati, perdita, alterazione o divulgazione indebita.
+            Anche l’utente è invitato a mantenere aggiornati browser, dispositivi e programma di posta
+            elettronica.
+          </p>
+        </section>
+
+        <section id="aggiornamenti">
+          <h2>10. Aggiornamenti dell’informativa</h2>
+          <p>
+            La presente informativa può essere aggiornata per modifiche normative, organizzative o dei
+            servizi offerti dal sito. La versione vigente è pubblicata in questa pagina con la relativa
+            data di ultimo aggiornamento.
+          </p>
+          <p class="privacy-note">
+            Per richieste relative alla privacy o al trattamento dei dati personali è possibile scrivere a{' '}
+            <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
+          </p>
+        </section>
+      </article>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .privacy-hero h1 {
+    margin-top: 0.75rem;
+  }
+
+  .privacy-hero p {
+    max-width: 68ch;
+    text-wrap: pretty;
+  }
+
+  .privacy-hero .privacy-updated {
+    margin-top: 1.25rem;
+    color: #b7cfe5;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .privacy-main {
+    padding-block: clamp(64px, 8vw, 110px);
+    background: var(--page);
+  }
+
+  .privacy-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 720px);
+    gap: clamp(44px, 7vw, 90px);
+    justify-content: space-between;
+  }
+
+  .privacy-mobile-index {
+    display: none;
+  }
+
+  .privacy-index {
+    position: sticky;
+    top: 118px;
+    display: flex;
+    align-self: start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--surface);
+  }
+
+  .privacy-index strong {
+    margin-bottom: 8px;
+    color: var(--blue-ink);
+    font-size: 0.8rem;
+  }
+
+  .privacy-index a {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.45;
+    padding-block: 2px;
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .privacy-index a:hover {
+    color: var(--blue);
+  }
+
+  .privacy-content section {
+    scroll-margin-top: 110px;
+  }
+
+  .privacy-content section + section {
+    margin-top: 52px;
+    padding-top: 52px;
+    border-top: 1px solid var(--line);
+  }
+
+  .privacy-content h2 {
+    margin-bottom: 20px;
+    font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+    letter-spacing: -0.03em;
+  }
+
+  .privacy-content h3 {
+    margin: 28px 0 10px;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+
+  .privacy-content p,
+  .privacy-content li {
+    max-width: 68ch;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .privacy-content p + p {
+    margin-top: 14px;
+  }
+
+  .privacy-content strong {
+    color: var(--blue-ink);
+  }
+
+  .privacy-content ul {
+    padding-left: 22px;
+  }
+
+  .privacy-content li + li {
+    margin-top: 12px;
+  }
+
+  .privacy-content a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .privacy-content code {
+    padding: 2px 6px;
+    border-radius: 0;
+    color: var(--blue-ink);
+    background: var(--blue-soft);
+    font-size: 0.85em;
+  }
+
+  .privacy-contact-card {
+    margin-top: 16px;
+    padding: 22px 24px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--surface);
+  }
+
+  .privacy-contact-card > strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+  }
+
+  .privacy-contact-card p {
+    margin: 0;
+  }
+
+  .privacy-note {
+    margin: 20px 0 0;
+    padding: 18px 22px;
+    border-left: 4px solid var(--yellow);
+    border-radius: 0;
+    background: var(--surface);
+  }
+
+  @media (max-width: 900px) {
+    .privacy-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .privacy-index {
+      display: none;
+    }
+
+    .privacy-mobile-index {
+      display: block;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .privacy-mobile-index summary {
+      padding: 14px 18px;
+      color: var(--blue-ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .privacy-mobile-index nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 18px 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .privacy-mobile-index nav a {
+      padding-block: 4px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-decoration: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .privacy-content section + section {
+      margin-top: 40px;
+      padding-top: 40px;
+    }
+  }
+</style>

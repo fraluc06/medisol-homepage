@@ -16,8 +16,9 @@ import Icon from './Icon.astro';
           {COMPANY.name} · {COMPANY.address}, {COMPANY.city}
         </p>
         <p class="footer-note">
-          Nessun cookie né tracciamento. Dati tecnici e finiture a schermo sono indicativi: per ordini, listini e schede aggiornate accedi all’Area Riservata o scrivici via email / WhatsApp.
+          Nessun cookie proprio né profilazione; la mappa Google in Contatti può usare cookie di terze parti. Dati tecnici e finiture a schermo sono indicativi: per ordini, listini e schede aggiornate accedi all’Area Riservata o scrivici via email / WhatsApp.
         </p>
+        <a class="footer-privacy" href="/privacy-policy">Privacy Policy</a>
       </div>
 
       <div class="footer-col">
@@ -256,6 +257,21 @@ import Icon from './Icon.astro';
 
   .footer-bottom a .footer-top-icon {
     color: var(--blue);
+  }
+
+  .footer-privacy {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 0.6rem;
+    color: var(--blue);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer-privacy:hover {
+    color: var(--blue-dark);
   }
 
   @media (max-width: 960px) {
