@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ExternalLink } from '@lucide/astro';
 import { COMPANY } from '../data/medisol';
 ---
 
@@ -11,7 +12,9 @@ import { COMPANY } from '../data/medisol';
       <div class="not-found__actions">
         <a class="btn btn--primary" href="/">Torna alla Home</a>
         <a class="btn btn--outline" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
-          Area Riservata →
+          Area Riservata
+          <ExternalLink size={15} aria-hidden="true" />
+          <span class="sr-only"> (si apre in una nuova scheda)</span>
         </a>
       </div>
     </div>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ExternalLink } from '@lucide/astro';
 import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
 ---
 
@@ -36,7 +37,9 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
           target="_blank"
           rel="noopener noreferrer"
         >
-          Vai a persiana.medisol.it →
+          Vai a persiana.medisol.it
+          <ExternalLink size={15} aria-hidden="true" />
+          <span class="sr-only"> (si apre in una nuova scheda)</span>
         </a>
       </div>
 

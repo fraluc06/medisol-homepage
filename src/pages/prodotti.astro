@@ -45,6 +45,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             Realizziamo piegature, tagli e lavorazioni su misura per imbotti, coprifili, scossaline, sottobanchi,
             cassonetti e rivestimenti architettonici in alluminio verniciato, anodizzato o acciaio inox.
           </p>
+          <ul class="info-card__list">
+            <li>Lavorazioni su disegno per serramentistica e lattoneria</li>
+            <li>Alluminio verniciato, anodizzato e acciaio inox</li>
+          </ul>
         </article>
 
         <article class="info-card">
@@ -53,6 +57,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             Fornitura a magazzino di fogli piani in alluminio nelle principali finiture e spessori per officine di
             serramentistica, carpenteria leggera e rivestimenti.
           </p>
+          <ul class="info-card__list">
+            <li>Disponibilità a magazzino in fogli piani</li>
+            <li>Principali finiture e spessori per officina</li>
+          </ul>
         </article>
       </div>
     </div>
@@ -73,6 +81,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             Barre e profilati estrusi in alluminio ad alta resistenza meccanica e alla corrosione atmosferica,
             progettati per il supporto di moduli fotovoltaici su coperture civili e industriali.
           </p>
+          <ul class="info-card__list">
+            <li>Estrusi in alluminio ad alta resistenza meccanica</li>
+            <li>Per coperture civili e industriali</li>
+          </ul>
         </article>
 
         <article class="info-card">
@@ -81,6 +93,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             Morsetti centrali e terminali, staffe per coperture, giunti di connessione e viteria inox per un
             montaggio rapido e durevole in cantiere.
           </p>
+          <ul class="info-card__list">
+            <li>Morsetti centrali e terminali, staffe e giunti</li>
+            <li>Viteria in acciaio inox per posa in cantiere</li>
+          </ul>
         </article>
       </div>
     </div>
@@ -166,12 +182,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <!-- 04. Zanzariere -->
   <section id="zanzariere" class="section section--surface product-section">
-    <div class="container single-box-row">
-      <div>
+    <div class="container">
+      <div class="section-header">
         <h2>Zanzariere</h2>
-        <p class="zanzariere-lead">
-            Sistemi a barre e componenti per zanzariere, prodotti finiti su misura. La medisol è rivenditore di prodotti a barre per serramentisti Klip40 e Jumbo32 Zanzar, ordinabili in qualsiasi finitura e di tutti i prodotti finiti EffeTrade.
-        </p>
+        <p>Sistemi a barre per officine di serramentistica e prodotti finiti su misura.</p>
+      </div>
+
+      <div class="two-cols">
+        <article class="info-card">
+          <h3>Sistemi a barre Klip40 e Jumbo32 Zanzar</h3>
+          <p>
+            Medisol è rivenditore di profili e componenti a barre per serramentisti delle linee
+            <strong>Klip40</strong> e <strong>Jumbo32 Zanzar</strong>, ordinabili in qualsiasi finitura.
+          </p>
+          <a class="info-card__link" href="/contatti">Richiedi disponibilità e finiture →</a>
+        </article>
+
+        <article class="info-card">
+          <h3>Prodotti finiti su misura EffeTrade</h3>
+          <p>
+            Fornitura completa di tutta la gamma di zanzariere finite su misura <strong>EffeTrade</strong>,
+            pronte per la posa in opera su finestre e portefinestre.
+          </p>
+          <a class="info-card__link" href="/contatti">Richiedi informazioni →</a>
+        </article>
       </div>
     </div>
   </section>
@@ -219,12 +253,36 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     border: 1px solid var(--line);
     padding: 1.75rem;
     background: #ffffff;
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 0.75rem;
   }
 
   .info-card p {
     color: var(--muted);
+  }
+
+  .info-card__list {
+    margin: 0.25rem 0 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.35rem;
+    color: var(--ink);
+    font-size: var(--text-sm);
+  }
+
+  .info-card__link {
+    margin-top: auto;
+    padding-top: 0.25rem;
+    color: var(--blue);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .info-card__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .poly-grid {
@@ -268,19 +326,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .poly-tables h3 {
     margin-bottom: 0.75rem;
-  }
-
-  .single-box-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem 2.5rem;
-  }
-
-  .zanzariere-lead {
-    margin-top: 0.75rem;
-    color: var(--muted);
   }
 
   @media (max-width: 900px) {

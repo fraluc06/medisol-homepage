@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ExternalLink } from '@lucide/astro';
 import { CATALOGS, COMPANY } from '../data/medisol';
 ---
 
@@ -34,7 +35,9 @@ import { CATALOGS, COMPANY } from '../data/medisol';
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Scarica catalogo profili →
+                Scarica catalogo profili
+                <ExternalLink size={15} aria-hidden="true" />
+                <span class="sr-only"> (si apre in una nuova scheda)</span>
               </a>
             </article>
           ))
@@ -44,8 +47,10 @@ import { CATALOGS, COMPANY } from '../data/medisol';
       <div class="catalog-note">
         <p>
           Per listini riservati è necessario essere clienti medisol ed accedere alla propria{' '}
-          <a href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
-            Area Riservata
+          <a class="inline-link" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+            <span>Area Riservata</span>
+            <ExternalLink size={14} aria-hidden="true" />
+            <span class="sr-only"> (si apre in una nuova scheda)</span>
           </a>.
         </p>
       </div>

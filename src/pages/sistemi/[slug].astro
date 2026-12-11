@@ -1,15 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ExternalLink, FileText } from '@lucide/astro';
 import { ALUMINUM_SYSTEMS } from '../../data/medisol';
 
 export function getStaticPaths() {
-  return ALUMINUM_SYSTEMS.map((sys) => ({
+  return ALUMINUM_SYSTEMS.map((sys, index) => ({
     params: { slug: sys.slug },
-    props: { sys },
+    props: {
+      sys,
+      prevSys: index > 0 ? ALUMINUM_SYSTEMS[index - 1] : null,
+      nextSys: index < ALUMINUM_SYSTEMS.length - 1 ? ALUMINUM_SYSTEMS[index + 1] : null,
+    },
   }));
 }
 
-const { sys } = Astro.props;
+const { sys, prevSys, nextSys } = Astro.props;
 ---
 
 <BaseLayout
@@ -45,12 +50,14 @@ const { sys } = Astro.props;
           {
             sys.catalogUrl && (
               <a
-                class="btn btn--outline"
+                class="btn btn--primary"
                 href={sys.catalogUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 Scarica catalogo tecnico completo PDF
+                <ExternalLink size={15} aria-hidden="true" />
+                <span class="sr-only"> (si apre in una nuova scheda)</span>
               </a>
             )
           }
@@ -81,12 +88,11 @@ const { sys } = Astro.props;
                 <h2>Brochure {sys.name}</h2>
                 <p>
                   Brochure ufficiale di ALL.CO S.p.A. per il sistema {sys.name}: presentazione,
-                  vantaggi, dati tecnici e prestazioni. Sfogliala direttamente qui sotto, oppure
-                  scaricala in PDF.
+                  vantaggi, dati tecnici e prestazioni in formato PDF.
                 </p>
               </div>
               <div class="brochure-block__actions">
-                <a class="btn btn--primary" href={sys.brochureUrl} download>
+                <a class="btn btn--outline" href={sys.brochureUrl} download>
                   Scarica brochure PDF
                 </a>
                 <a
@@ -95,34 +101,75 @@ const { sys } = Astro.props;
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Apri a schermo intero
+                  Apri in una nuova scheda
+                  <ExternalLink size={15} aria-hidden="true" />
+                  <span class="sr-only"> (si apre in una nuova scheda)</span>
                 </a>
+                <button
+                  type="button"
+                  class="btn btn--outline brochure-preview-toggle"
+                  data-brochure-toggle
+                  data-brochure-src={sys.brochureUrl}
+                  aria-expanded="false"
+                  aria-controls="brochure-viewer-frame"
+                >
+                  <FileText size={15} aria-hidden="true" />
+                  <span>Anteprima PDF</span>
+                </button>
               </div>
             </div>
 
-            <div class="brochure-viewer">
+            <div class="brochure-viewer" id="brochure-viewer-frame" hidden data-brochure-viewer>
               <iframe
-                src={sys.brochureUrl}
                 title={`Brochure ALL.CO ${sys.name} — documento PDF sfogliabile`}
-                loading="lazy"
+                data-brochure-iframe
               />
             </div>
-
-            <p class="brochure-note">
-              Usa la barra del visualizzatore per scorrere le pagine, ingrandire e aprire il
-              documento a schermo intero. Se il PDF non viene visualizzato (può accadere su alcuni
-              dispositivi mobili),{' '}
-              <a href={sys.brochureUrl} target="_blank" rel="noopener noreferrer">
-                apri la brochure in una nuova scheda
-              </a>{' '}
-              oppure scaricala con il pulsante qui sopra.
-            </p>
           </div>
         )
       }
+
+      <nav class="sys-pager" aria-label="Altri sistemi in alluminio">
+        {
+          prevSys ? (
+            <a class="sys-pager__link" href={`/sistemi/${prevSys.slug}`}>
+              <span class="sys-pager__dir">← Sistema precedente</span>
+              <strong>{prevSys.name}</strong>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          nextSys && (
+            <a class="sys-pager__link sys-pager__link--next" href={`/sistemi/${nextSys.slug}`}>
+              <span class="sys-pager__dir">Sistema successivo →</span>
+              <strong>{nextSys.name}</strong>
+            </a>
+          )
+        }
+      </nav>
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  const brochureBtn = document.querySelector('[data-brochure-toggle]');
+  const brochureViewer = document.querySelector('[data-brochure-viewer]');
+  const brochureFrame = document.querySelector('[data-brochure-iframe]');
+
+  if (brochureBtn && brochureViewer && brochureFrame) {
+    brochureBtn.addEventListener('click', () => {
+      const open = brochureBtn.getAttribute('aria-expanded') === 'true';
+      if (!open && !brochureFrame.getAttribute('src')) {
+        const src = brochureBtn.getAttribute('data-brochure-src');
+        if (src) brochureFrame.setAttribute('src', src);
+      }
+      brochureBtn.setAttribute('aria-expanded', String(!open));
+      brochureViewer.hidden = open;
+    });
+  }
+</script>
 
 <style>
   .sys-detail {
@@ -139,7 +186,7 @@ const { sys } = Astro.props;
 
   .sys-summary {
     color: var(--muted);
-    font-size: 1.05rem;
+    font-size: var(--text-lg);
   }
 
   .highlights-list {
@@ -201,29 +248,67 @@ const { sys } = Astro.props;
     border: 0;
   }
 
-  .brochure-note {
-    color: var(--muted);
-    font-size: var(--text-sm);
+  .sys-pager {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
   }
 
-  .brochure-note a {
-    color: var(--blue);
+  .sys-pager__link {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    text-decoration: none;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .sys-pager__link:hover {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+  }
+
+  .sys-pager__link--next {
+    text-align: right;
+  }
+
+  .sys-pager__dir {
+    font-size: var(--text-xs);
     font-weight: 700;
+    color: var(--muted);
+  }
+
+  .sys-pager__link strong {
+    color: var(--blue-ink);
+    font-size: 1rem;
   }
 
   @media (max-width: 900px) {
     .sys-detail {
       grid-template-columns: 1fr;
     }
+
+    .brochure-preview-toggle,
+    .brochure-viewer {
+      display: none;
+    }
   }
 
   @media (max-width: 640px) {
-    .brochure-viewer {
-      height: 60vh;
-    }
-
     .brochure-block__actions .btn {
       flex: 1 1 100%;
+    }
+
+    .sys-pager {
+      grid-template-columns: 1fr;
+    }
+
+    .sys-pager__link--next {
+      text-align: left;
     }
   }
 </style>

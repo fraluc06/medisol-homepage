@@ -2,13 +2,13 @@
 name: Medisol S.r.l.
 description: Sistemi in alluminio per l'involucro edilizio dal 1980 — Portale istituzionale e catalogo tecnico B2B.
 colors:
-  cobalt-blue: "#075da8"
+  cobalt-blue: "#1d57a5"
   cobalt-dark: "#074b87"
   abyssal-navy: "#062e50"
   midnight-ink: "#082238"
   ice-tint: "#eaf3fb"
-  signal-yellow: "#f3f51b"
-  yellow-tint: "#fdffdc"
+  signal-yellow: "#f3e500"
+  yellow-tint: "#fef9c3"
   slate-ink: "#102638"
   technical-slate: "#4a5560"
   hairline: "#dce5ec"
@@ -134,22 +134,22 @@ Every interaction is fast, legible, and direct. Technical data—thermal transmi
 - Strict `0px` squared geometry across every button, card, table, and container.
 - Zero drop shadows; depth is established solely through 1px borders, 4px structural accent edges, and surface alternation.
 - Self-hosted `Manrope` variable typography with tight display tracking (`-0.025em`) and `tabular-nums` on technical figures.
-- High-contrast cobalt blue (`#075da8`) for primary actions and signal yellow (`#f3f51b`) reserved for dark-band B2B portal CTAs and structural dividers.
+- High-contrast cobalt blue (`#1d57a5`) for primary actions and signal yellow (`#f3e500`) reserved for dark-band B2B portal CTAs and structural dividers.
 
 ## Colors
 
 A disciplined industrial palette pairing cool architectural neutrals with authoritative cobalt and abyssal navy blues, punctuated by high-visibility signal yellow.
 
 ### Primary
-- **Cobalt Blue** (`#075da8`): Primary brand accent used for primary CTA buttons, active navigation indicators, specification highlights, card hover borders, and inline text links.
+- **Cobalt Blue** (`#1d57a5`): Primary brand accent used for primary CTA buttons, active navigation indicators, specification highlights, card hover borders, and inline text links.
 - **Cobalt Dark** (`#074b87`): Hover state for primary cobalt buttons.
 - **Abyssal Navy** (`#062e50`): Background for the top utility strip, subpage banners, skip-link, and the dark B2B Area Riservata band; also serves as ink on Signal Yellow buttons.
 - **Midnight Ink** (`#082238`): High-contrast dark navy used for `h1`–`h4` headings, table header labels, mobile menu toggle bars, and outline button text.
 - **Ice Tint** (`#eaf3fb`): Subtle cool blue tint token for soft blue highlights.
 
 ### Secondary
-- **Signal Yellow** (`#f3f51b`): High-visibility accent reserved for the `Area Riservata` CTA button on dark navy backgrounds, the 4px structural border on `.reserved-band` and `.page-banner`, and hover highlights on dark-ground links.
-- **Yellow Tint** (`#fdffdc`): Pale yellow tint token paired with the signal yellow family.
+- **Signal Yellow** (`#f3e500`): High-visibility accent reserved for the `Area Riservata` CTA button on dark navy backgrounds, the 4px structural border on `.reserved-band` and `.page-banner`, and hover highlights on dark-ground links.
+- **Yellow Tint** (`#fef9c3`): Pale yellow tint token paired with the signal yellow family.
 
 ### Neutral
 - **Slate Ink** (`#102638`): Default body copy color on light surfaces.
@@ -160,7 +160,7 @@ A disciplined industrial palette pairing cool architectural neutrals with author
 - **Pure White** (`#ffffff`): Default page background (`--page`) and elevated card surface (`--card`).
 
 ### Named Rules
-**The Structural Accent Rule.** Signal Yellow (`#f3f51b`) is never used as a page background or decorative fill on light surfaces; it appears only as a 4px architectural border on dark bands or as the high-contrast CTA button inside dark navy sections.
+**The Structural Accent Rule.** Signal Yellow (`#f3e500`) is never used as a page background or decorative fill on light surfaces; it appears only as a 4px architectural border on dark bands or as the high-contrast CTA button inside dark navy sections.
 **The Hairline Separation Rule.** Adjacent surfaces and rows are separated by 1px borders (`#dce5ec` or `#c2d1de`), never by drop shadows or blurred dividers.
 
 ## Typography
@@ -193,7 +193,7 @@ Primary grid structures observed in the build:
 
 ## Elevation & Depth
 
-This system uses **no shadows**. Zero `box-shadow` declarations exist in the codebase. Hierarchy and spatial separation are achieved entirely through flat tonal contrast, 1px hairline borders (`#dce5ec`, `#c2d1de`), and 4px solid top or bottom accent bars (`#075da8` on utility panels, `#f3f51b` on dark navy bands).
+This system uses **no shadows**. Zero `box-shadow` declarations exist in the codebase. Hierarchy and spatial separation are achieved entirely through flat tonal contrast, 1px hairline borders (`#dce5ec`, `#c2d1de`), and 4px solid top or bottom accent bars (`#1d57a5` on utility panels, `#f3e500` on dark navy bands).
 
 ### Named Rules
 **The Zero-Shadow Blueprint Rule.** Surfaces remain completely flat at rest and on hover; interactive state changes are signaled exclusively by crisp `140ms ease` border-color, background-color, and text-color shifts.
@@ -210,16 +210,16 @@ Every element in the Medisol system adheres to a strict **0px corner radius** (`
 ### Buttons
 Architectural rectangular controls with `0px` radius, `0.85rem 1.4rem` padding, `0.9375rem` bold Manrope text, and `140ms ease` color transitions.
 - **Shape:** Squared (`0px` radius) with `1px solid transparent` base border.
-- **Primary (`.btn--primary`):** `#075da8` background, `#ffffff` text, `0.85rem 1.4rem` padding.
-- **Hover / Focus:** Primary shifts to `#074b87`; all interactive elements receive a `2px solid #075da8` outline with `2px` offset on `:focus-visible`.
-- **Secondary / Outline (`.btn--outline`, `.btn--outline-light`, `.btn--yellow`):** `.btn--outline` pairs `#ffffff` background with `#082238` text and `#c2d1de` border (shifts to `#075da8` on hover). `.btn--outline-light` uses transparent background, `#ffffff` text, and `rgba(255, 255, 255, 0.42)` border on dark sections. `.btn--yellow` uses `#f3f51b` background with `#062e50` text (`#e2e40f` on hover) for high-visibility B2B portal CTAs on dark navy bands.
+- **Primary (`.btn--primary`):** `#1d57a5` background, `#ffffff` text, `0.85rem 1.4rem` padding.
+- **Hover / Focus:** Primary shifts to `#074b87`; all interactive elements receive a `2px solid #1d57a5` outline with `2px` offset on `:focus-visible`.
+- **Secondary / Outline (`.btn--outline`, `.btn--outline-light`, `.btn--yellow`):** `.btn--outline` pairs `#ffffff` background with `#082238` text and `#c2d1de` border (shifts to `#1d57a5` on hover). `.btn--outline-light` uses transparent background, `#ffffff` text, and `rgba(255, 255, 255, 0.42)` border on dark sections. `.btn--yellow` uses `#f3e500` background with `#062e50` text (`#e2e40f` on hover) for high-visibility B2B portal CTAs on dark navy bands.
 
 ### Cards / Containers
 Flat white or aluminum-surface boxes framed by 1px borders and generous `1.75rem` internal padding.
 - **Corner Style:** Squared (`0px` radius).
 - **Background:** `#ffffff` for `.line-card`, `.hero-panel`, `.persiana-box`, and `.systems-index`; `#f5f8fa` for `.contact-box` and `.b2b-aside`.
 - **Shadow Strategy:** None (flat).
-- **Border:** `1px solid #dce5ec` default; `#c2d1de` with a `4px solid #075da8` top accent bar for `.hero-panel` and `.b2b-aside`. `.line-card` shifts border color to `#075da8` on hover.
+- **Border:** `1px solid #dce5ec` default; `#c2d1de` with a `4px solid #1d57a5` top accent bar for `.hero-panel` and `.b2b-aside`. `.line-card` shifts border color to `#1d57a5` on hover.
 - **Internal Padding:** `1.75rem` (`1.5rem` on `.contact-box`).
 
 ### Technical Tables
@@ -227,12 +227,12 @@ Structured specification grids (`.spec-table`) with `1px solid #dce5ec` outer an
 
 ### Navigation
 Sticky two-tier header (`.site-header`, `border-bottom: 1px solid #dce5ec`):
-- **Top Strip (`.top-strip`):** `#062e50` background, `0.8125rem` text in `#d6e4f0`, displaying the 46-year badge and direct phone/email links (`#f3f51b` on hover).
-- **Main Nav Bar (`.nav-bar`):** `72px` minimum height on `#ffffff`, pairing the Medisol logo (`36px` height) with `0.9375rem` (`600` weight) horizontal links that underline in `2px solid #075da8` on hover/active, anchored by a compact `Area Riservata` primary button (`0.7rem 1.15rem` padding). Collapses at `<= 1080px` into a `2px solid #075da8` bottom-bordered drawer.
+- **Top Strip (`.top-strip`):** `#062e50` background, `0.8125rem` text in `#d6e4f0`, displaying the 46-year badge and direct phone/email links (`#f3e500` on hover).
+- **Main Nav Bar (`.nav-bar`):** `72px` minimum height on `#ffffff`, pairing the Medisol logo (`36px` height) with `0.9375rem` (`600` weight) horizontal links that underline in `2px solid #1d57a5` on hover/active, anchored by a compact `Area Riservata` primary button (`0.7rem 1.15rem` padding). Collapses at `<= 1080px` into a `2px solid #1d57a5` bottom-bordered drawer.
 
 ### Interactive Swatch Showcase & Numbered Index
-- **Persiana Showcase (`.persiana-box`):** Asymmetric two-column card (`0.95fr 1.05fr`) pairing a `1:1` product image on `#f5f8fa` with a 3-column finish selector (`.swatch-btn`, `0.75rem` bold, `1px solid #c2d1de`, active state `#075da8` fill with `#ffffff` text).
-- **Systems Index (`.systems-index`):** Ordered list of `ALL.CO` systems where each `.systems-row` pairs a bold tabular index number (`1.125rem`, `#075da8`, separated by a `2px solid #c2d1de` right border) with system name, category, and directional arrow.
+- **Persiana Showcase (`.persiana-box`):** Asymmetric two-column card (`0.95fr 1.05fr`) pairing a `1:1` product image on `#f5f8fa` with a 3-column finish selector (`.swatch-btn`, `0.75rem` bold, `1px solid #c2d1de`, active state `#1d57a5` fill with `#ffffff` text).
+- **Systems Index (`.systems-index`):** Ordered list of `ALL.CO` systems where each `.systems-row` pairs a bold tabular index number (`1.125rem`, `#1d57a5`, separated by a `2px solid #c2d1de` right border) with system name, category, and directional arrow.
 
 ## Do's and Don'ts
 
@@ -244,6 +244,6 @@ Sticky two-tier header (`.site-header`, `border-bottom: 1px solid #dce5ec`):
 
 ### Don't:
 - **Don't** introduce `box-shadow` or rounded pill shapes (`border-radius > 0px`) anywhere in the interface.
-- **Don't** use Signal Yellow (`#f3f51b`) as a large background fill or on white backgrounds where contrast fails.
+- **Don't** use Signal Yellow (`#f3e500`) as a large background fill or on white backgrounds where contrast fails.
 - **Don't** build on-site login forms or e-commerce checkout flows; the showcase site strictly routes authenticated B2B tasks to `ecommerce.medisol.it`.
 - **Don't** invent placeholder prices, testimonials, or unverified certifications not present in `src/data/medisol.ts`.

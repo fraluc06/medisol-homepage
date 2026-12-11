@@ -54,12 +54,15 @@ import { COMPANY } from '../data/medisol';
           <tr>
             <th>WhatsApp</th>
             <td>
-              <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
-                <Icon name="whatsapp" size={15} />
-                <span>WhatsApp</span>
-                <ExternalLink size={13} aria-hidden="true" />
-                <span class="sr-only"> (si apre in una nuova scheda)</span>
-              </a>
+              <div class="wa-cell">
+                <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
+                  <Icon name="whatsapp" size={15} />
+                  <span class="tabular">{COMPANY.whatsapp}</span>
+                  <ExternalLink size={13} aria-hidden="true" />
+                  <span class="sr-only"> (si apre in una nuova scheda)</span>
+                </a>
+                <span class="wa-note">{COMPANY.whatsappNote}</span>
+              </div>
             </td>
           </tr>
           <tr>
@@ -120,14 +123,36 @@ import { COMPANY } from '../data/medisol';
         <div class="map-card__head">
           <h2>Dove siamo</h2>
         </div>
-        <div class="map-frame">
-          <iframe
-            title="Mappa sede Medisol S.r.l. — Via dell'Industria, Sora (FR)"
-            src="https://maps.google.com/maps?q=Medisol%20S.r.l.%20Via%20dell%27Industria%20Sora%20FR&t=&z=15&ie=UTF8&iwloc=B&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
+        <div class="map-frame" data-map-container>
+          <div class="map-placeholder" data-map-placeholder>
+            <p class="map-placeholder__addr">
+              <strong>Medisol S.r.l.</strong> — {COMPANY.address}, {COMPANY.city}
+            </p>
+            <p class="map-placeholder__notice">
+              La mappa interattiva è fornita da Google Maps: caricandola acconsenti alla trasmissione
+              dell’indirizzo IP e all’eventuale uso di cookie di terze parti (<a href="/privacy-policy#terze-parti">dettagli</a>).
+            </p>
+            <div class="map-placeholder__actions">
+              <button
+                type="button"
+                class="btn btn--primary"
+                data-map-load
+                data-map-src="https://maps.google.com/maps?q=Medisol%20S.r.l.%20Via%20dell%27Industria%20Sora%20FR&t=&z=15&ie=UTF8&iwloc=B&output=embed"
+              >
+                Carica mappa interattiva
+              </button>
+              <a
+                class="btn btn--outline"
+                href="https://www.google.com/maps/search/?api=1&query=Medisol+S.r.l.+Via+dell%27Industria+Sora+FR"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Apri su Google Maps
+                <ExternalLink size={15} aria-hidden="true" />
+                <span class="sr-only"> (si apre in una nuova scheda)</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -148,12 +173,31 @@ import { COMPANY } from '../data/medisol';
         if (feedback) feedback.textContent = `Indirizzo ${email} copiato negli appunti.`;
         setTimeout(() => {
           if (label) label.textContent = 'Copia indirizzo email';
+          if (feedback) feedback.textContent = '';
         }, 2200);
       } catch {
         if (feedback) feedback.textContent = `Copia manualmente: ${email}`;
       }
     });
   });
+
+  const mapLoadBtn = document.querySelector('[data-map-load]');
+  const mapContainer = document.querySelector('[data-map-container]');
+  const mapPlaceholder = document.querySelector('[data-map-placeholder]');
+
+  if (mapLoadBtn && mapContainer && mapPlaceholder) {
+    mapLoadBtn.addEventListener('click', () => {
+      const src = mapLoadBtn.getAttribute('data-map-src');
+      if (!src) return;
+      const iframe = document.createElement('iframe');
+      iframe.title = "Mappa sede Medisol S.r.l. — Via dell'Industria, Sora (FR)";
+      iframe.src = src;
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.allowFullscreen = true;
+      mapPlaceholder.remove();
+      mapContainer.appendChild(iframe);
+    });
+  }
 </script>
 
 <style>
@@ -177,12 +221,24 @@ import { COMPANY } from '../data/medisol';
     gap: 0.75rem;
   }
 
+  .wa-cell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.65rem;
+  }
+
+  .wa-note {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
   .copy-email-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    min-height: 36px;
-    padding: 0.35rem 0.75rem;
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
     font-family: var(--font);
     font-size: var(--text-xs);
     font-weight: 700;
@@ -222,7 +278,35 @@ import { COMPANY } from '../data/medisol';
     background: var(--surface);
   }
 
-  .map-frame iframe {
+  .map-placeholder {
+    padding: 2.25rem 1.75rem;
+    display: grid;
+    gap: 0.9rem;
+    background: var(--surface);
+  }
+
+  .map-placeholder__addr {
+    color: var(--blue-ink);
+  }
+
+  .map-placeholder__notice {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .map-placeholder__notice a {
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  .map-placeholder__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .map-frame :global(iframe) {
     display: block;
     width: 100%;
     height: 380px;

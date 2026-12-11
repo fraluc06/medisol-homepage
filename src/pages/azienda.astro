@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ExternalLink } from '@lucide/astro';
 import { COMPANY } from '../data/medisol';
 ---
 
@@ -65,8 +66,10 @@ import { COMPANY } from '../data/medisol';
           <tr>
             <th>Portale ordini B2B</th>
             <td>
-              <a href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
-                ecommerce.medisol.it →
+              <a class="inline-link" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+                <span>ecommerce.medisol.it</span>
+                <ExternalLink size={14} aria-hidden="true" />
+                <span class="sr-only"> (si apre in una nuova scheda)</span>
               </a>
             </td>
           </tr>
