@@ -5,7 +5,31 @@ import Icon from './Icon.astro';
 ---
 
 <footer class="site-footer">
-  <div class="container">
+  <div class="footer-portal-band">
+    <div class="container footer-portal__inner">
+      <div class="footer-portal__copy">
+        <h2 class="footer-portal__title">Area Riservata B2B</h2>
+        <p class="footer-portal__desc">
+          Listini, giacenze e ordini per serramentisti e partner registrati.
+        </p>
+      </div>
+      <div class="footer-portal__actions">
+        <a
+          class="btn btn--yellow footer-portal__cta"
+          href={COMPANY.ecommerceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Accedi all’Area Riservata
+          <span class="sr-only"> (si apre in una nuova scheda)</span>
+          <ExternalLink size={16} aria-hidden="true" />
+        </a>
+        <a class="btn btn--outline-light" href="/contatti#abilitazione">Richiedi abilitazione</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-main">
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="/" aria-label="Medisol Home">
@@ -16,12 +40,49 @@ import Icon from './Icon.astro';
           {COMPANY.name} · {COMPANY.address}, {COMPANY.city}
         </p>
         <p class="footer-note">
-          Nessun cookie proprio né profilazione; la mappa Google in Contatti può usare cookie di terze parti. Dati tecnici e finiture a schermo sono indicativi: per ordini, listini e schede aggiornate accedi all’Area Riservata o scrivici via email / WhatsApp.
+          Per prestazioni, sezioni e finiture fanno fede i <a class="footer-inline-link" href="/cataloghi">cataloghi e schede tecniche PDF</a>.
         </p>
-        <a class="footer-privacy" href="/privacy-policy">Privacy Policy</a>
+        <p class="footer-note">
+          Nessun cookie proprio né profilazione; la mappa Google in Contatti può usare cookie di terze parti.
+        </p>
+        <a class="footer-privacy" href="/privacy-policy">Informativa privacy</a>
       </div>
 
-      <div class="footer-col">
+      <div class="footer-col footer-col--contacts">
+        <h3>Recapiti diretti</h3>
+        <div class="footer-contact-block">
+          <div class="footer-contact-row">
+            <span class="footer-contact-label">WhatsApp</span>
+            <a
+              class="footer-contact-value footer-contact-link"
+              href={COMPANY.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WhatsApp ${COMPANY.whatsapp} — si apre in una nuova scheda`}
+            >
+              <Icon name="whatsapp" size={14} aria-hidden="true" />
+              <span class="tabular">{COMPANY.whatsapp}</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+            <span class="footer-contact-note">{COMPANY.whatsappNote}</span>
+          </div>
+
+          <div class="footer-contact-row footer-email-row">
+            <span class="footer-contact-label">Email</span>
+            <a class="footer-contact-value footer-contact-link" href={`mailto:${COMPANY.email}`}>
+              <Mail size={14} aria-hidden="true" />
+              <span>{COMPANY.email}</span>
+            </a>
+            <button type="button" class="footer-copy-btn" data-footer-copy={COMPANY.email}>
+              <Copy size={13} aria-hidden="true" />
+              <span data-footer-copy-label>Copia email</span>
+            </button>
+            <span class="footer-copy-feedback" role="status" aria-live="polite" data-footer-copy-feedback></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col footer-col--products">
         <h3>Sistemi e Prodotti</h3>
         <ul>
           <li>
@@ -33,52 +94,21 @@ import Icon from './Icon.astro';
           </li>
           <li><a href="/sistemi">Sistemi in alluminio ALL.CO</a></li>
           <li><a href="/prodotti#lamiere">Lamiere lavorate e a fogli</a></li>
-          <li><a href="/prodotti#fotovoltaico">Profili e accessori Fotovoltaico</a></li>
-          <li><a href="/prodotti#policarbonato">Policarbonato compatto LEXAN™</a></li>
+          <li><a href="/prodotti#fotovoltaico">Profili e accessori fotovoltaico</a></li>
+          <li><a href="/prodotti#policarbonato">Policarbonato compatto LEXAN EXELL-D™</a></li>
           <li><a href="/prodotti#zanzariere">Zanzariere</a></li>
         </ul>
       </div>
 
-      <div class="footer-col">
+      <div class="footer-col footer-col--company">
         <h3>Azienda e B2B</h3>
         <ul>
           <li><a href="/azienda">Chi siamo</a></li>
           <li><a href="/cataloghi">Cataloghi e schede tecniche</a></li>
           <li><a href="/contatti">Sede, magazzino e contatti</a></li>
-          <li>
-            <a class="footer-reserved inline-link" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
-              Area Riservata
-              <ExternalLink size={13} aria-hidden="true" />
-              <span class="sr-only"> (si apre in una nuova scheda)</span>
-            </a>
-          </li>
         </ul>
       </div>
 
-      <div class="footer-col">
-        <h3>Recapiti diretti</h3>
-        <ul class="tabular">
-          <li class="footer-email-row">
-            <a class="inline-link" href={`mailto:${COMPANY.email}`}>
-              <Mail size={14} aria-hidden="true" />
-              <span>{COMPANY.email}</span>
-            </a>
-            <button type="button" class="footer-copy-btn" data-footer-copy={COMPANY.email}>
-              <Copy size={13} aria-hidden="true" />
-              <span data-footer-copy-label>Copia email</span>
-            </button>
-            <span class="footer-copy-feedback" role="status" aria-live="polite" data-footer-copy-feedback></span>
-          </li>
-          <li>
-            <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
-              <Icon name="whatsapp" size={14} />
-              <span>WhatsApp</span>
-              <ExternalLink size={13} aria-hidden="true" />
-              <span class="sr-only"> (si apre in una nuova scheda)</span>
-            </a>
-          </li>
-        </ul>
-      </div>
     </div>
 
     <div class="footer-bottom">
@@ -116,17 +146,86 @@ import Icon from './Icon.astro';
   .site-footer {
     background: var(--surface);
     border-top: 1px solid var(--line);
+    font-size: 0.9375rem;
+  }
+
+  .footer-portal-band {
+    background: var(--blue-deep);
+    color: #ffffff;
+    border-bottom: 4px solid var(--yellow);
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .footer-portal__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  .footer-portal__copy {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .footer-portal__title {
+    color: #ffffff;
+    font-size: var(--text-xl);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .footer-portal__desc {
+    color: var(--blue-soft);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+  }
+
+  .footer-portal__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .footer-portal__cta {
+    flex-shrink: 0;
+  }
+
+  .footer-portal-band :focus-visible {
+    outline-color: var(--yellow);
+  }
+
+  .footer-main {
     padding-top: 2.5rem;
     padding-bottom: 1.75rem;
-    font-size: 0.9375rem;
   }
 
   .footer-grid {
     display: grid;
     grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    grid-template-areas: "brand products company contacts";
     gap: 2.5rem;
     padding-bottom: 2.5rem;
     border-bottom: 1px solid var(--line);
+  }
+
+  .footer-brand {
+    grid-area: brand;
+  }
+
+  .footer-col--products {
+    grid-area: products;
+  }
+
+  .footer-col--company {
+    grid-area: company;
+  }
+
+  .footer-col--contacts {
+    grid-area: contacts;
   }
 
   .footer-brand img {
@@ -150,8 +249,23 @@ import Icon from './Icon.astro';
   .footer-note {
     margin-top: 0.75rem;
     color: var(--muted);
-    font-size: var(--text-xs);
+    font-size: var(--text-sm);
     line-height: 1.5;
+  }
+
+  .footer-note + .footer-note {
+    margin-top: 0.45rem;
+  }
+
+  .footer-inline-link {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer-inline-link:hover {
+    color: var(--blue-dark);
   }
 
   .footer-col h3 {
@@ -179,49 +293,83 @@ import Icon from './Icon.astro';
     color: var(--blue);
   }
 
-  .footer-reserved {
-    color: var(--blue) !important;
+  .footer-contact-block {
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-contact-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .footer-contact-row + .footer-contact-row {
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-contact-label {
+    color: var(--muted);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .footer-col .footer-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--blue-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .footer-col .footer-contact-link:hover {
+    color: var(--blue);
+  }
+
+  .footer-contact-link .tabular {
     font-weight: 700;
     white-space: nowrap;
   }
 
-  .footer-email-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.65rem;
+  .footer-contact-note {
+    color: var(--muted);
+    font-size: var(--text-xs);
+    line-height: 1.4;
   }
 
   .footer-copy-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    min-height: 40px;
-    padding: 0.4rem 0.75rem;
+    gap: 0.3rem;
+    min-height: 44px;
+    margin-top: 0.1rem;
+    padding: 0.2rem 0.15rem;
     font-family: var(--font);
     font-size: var(--text-xs);
     font-weight: 700;
-    color: var(--blue-ink);
-    background: #ffffff;
-    border: 1px solid var(--line-strong);
+    color: var(--blue);
+    background: transparent;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
     cursor: pointer;
-    transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
-  }
-
-  @media (pointer: coarse) {
-    .footer-copy-btn {
-      min-height: 44px;
-    }
+    transition: color 140ms ease;
   }
 
   .footer-copy-btn:hover {
-    border-color: var(--blue);
-    color: var(--blue);
-    background: var(--blue-soft);
+    color: var(--blue-dark);
   }
 
   .footer-copy-feedback {
-    flex-basis: 100%;
     font-size: var(--text-xs);
     color: var(--blue);
   }
@@ -277,12 +425,22 @@ import Icon from './Icon.astro';
   @media (max-width: 960px) {
     .footer-grid {
       grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "brand contacts"
+        "products company";
+      gap: 2rem;
     }
   }
 
   @media (max-width: 600px) {
     .footer-grid {
       grid-template-columns: 1fr;
+      grid-template-areas:
+        "brand"
+        "contacts"
+        "products"
+        "company";
+      gap: 1.75rem;
     }
 
     .footer-bottom a {

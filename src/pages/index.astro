@@ -49,7 +49,7 @@ const complementaryLines = PRODUCT_LINES.filter(
             <div>
               <dt>Nuovi clienti B2B</dt>
               <dd>
-                <a href="/contatti">Richiedi abilitazione all’Area Riservata →</a>
+                <a href="/contatti#abilitazione">Richiedi abilitazione all’Area Riservata →</a>
               </dd>
             </div>
             <div>
@@ -196,31 +196,6 @@ const complementaryLines = PRODUCT_LINES.filter(
             </article>
           ))
         }
-      </div>
-    </div>
-  </section>
-
-  <!-- Dedicated Area Riservata Section -->
-  <section class="section section--deep reserved-band" id="area-riservata">
-    <div class="container reserved-grid">
-      <div>
-        <h2>Area Riservata</h2>
-        <p class="reserved-lead">
-          Sei un serramentista o un partner registrato? Accedi al portale dedicato per consultare i listini, verificare le giacenze e inviare ordini.
-        </p>
-      </div>
-      <div class="reserved-actions">
-        <a
-          class="btn btn--yellow"
-          href={COMPANY.ecommerceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Accedi all’Area Riservata
-          <span class="sr-only"> (si apre in una nuova scheda)</span>
-          <ExternalLink size={16} aria-hidden="true" />
-        </a>
-        <a class="btn btn--outline-light" href="/contatti">Richiedi abilitazione</a>
       </div>
     </div>
   </section>
@@ -695,35 +670,6 @@ const complementaryLines = PRODUCT_LINES.filter(
 
   .line-card__link:hover {
     color: var(--blue);
-  }
-
-  /* Area Riservata Band */
-  .reserved-band {
-    border-top: 4px solid var(--yellow);
-  }
-
-  .reserved-grid {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-
-  .reserved-lead {
-    margin-top: 0.75rem;
-    color: #d6e4f0;
-    max-width: 58ch;
-  }
-
-  .reserved-lead strong {
-    color: var(--yellow);
-  }
-
-  .reserved-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
   }
 
   /* Warehouse Strip */

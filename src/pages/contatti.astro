@@ -77,23 +77,42 @@ import { COMPANY } from '../data/medisol';
         </tbody>
       </table>
 
-      <aside class="hours-card" aria-label="Orari di apertura e chiusure su Google">
-        <h2>Orari di apertura e chiusure</h2>
-        <p>
-          Gli orari di apertura del magazzino e le eventuali giornate di chiusura straordinaria o festività
-          sono aggiornati direttamente sulla nostra scheda ufficiale Google.
-        </p>
-        <a
-          class="btn btn--primary"
-          href="https://www.google.com/maps/search/?api=1&query=Medisol+S.r.l.+Via+dell%27Industria+Sora+FR"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Vedi orari e chiusure su Google
-          <ExternalLink size={15} aria-hidden="true" />
-          <span class="sr-only"> (si apre in una nuova scheda)</span>
-        </a>
-      </aside>
+      <div class="contacts-aside">
+        <aside class="hours-card" aria-label="Orari di apertura e chiusure su Google">
+          <h2>Orari di apertura e chiusure</h2>
+          <p>
+            Gli orari di apertura del magazzino e le eventuali giornate di chiusura straordinaria o festività
+            sono aggiornati direttamente sulla nostra scheda ufficiale Google.
+          </p>
+          <a
+            class="btn btn--primary"
+            href="https://www.google.com/maps/search/?api=1&query=Medisol+S.r.l.+Via+dell%27Industria+Sora+FR"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Vedi orari e chiusure su Google
+            <ExternalLink size={15} aria-hidden="true" />
+            <span class="sr-only"> (si apre in una nuova scheda)</span>
+          </a>
+        </aside>
+
+        <aside class="hours-card" id="abilitazione" aria-label="Abilitazione Area Riservata B2B">
+          <h2>Abilitazione Area Riservata</h2>
+          <p>
+            Sei un serramentista o un nuovo partner B2B? Scrivi a{' '}
+            <a class="inline-link" href={`mailto:${COMPANY.email}?subject=Richiesta%20abilitazione%20Area%20Riservata`}>
+              {COMPANY.email}
+            </a>{' '}
+            oppure su{' '}
+            <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
+              WhatsApp
+              <ExternalLink size={13} aria-hidden="true" />
+              <span class="sr-only"> (si apre in una nuova scheda)</span>
+            </a>{' '}
+            indicando ragione sociale e Partita IVA per ricevere le credenziali di accesso.
+          </p>
+        </aside>
+      </div>
     </div>
 
     <div class="container map-section">
@@ -208,6 +227,11 @@ import { COMPANY } from '../data/medisol';
     width: 100%;
     height: 380px;
     border: 0;
+  }
+
+  .contacts-aside {
+    display: grid;
+    gap: 1.25rem;
   }
 
   .hours-card {
