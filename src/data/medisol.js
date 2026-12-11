@@ -1,8 +1,15 @@
+const currentYear = new Date().getFullYear();
+const foundingYear = 1980;
+const yearsOfService = currentYear - foundingYear;
+
 export const COMPANY = {
   name: 'medisol s.r.l.',
   shortName: 'Medisol',
   tagline: "Fornitura di sistemi per l'involucro edilizio",
-  yearsBadge: '1980 – 2026 · 46 anni nel mondo dei serramenti',
+  foundingYear,
+  currentYear,
+  yearsOfService,
+  yearsBadge: `${foundingYear} – ${currentYear} · ${yearsOfService} anni nel mondo dei serramenti`,
   address: 'Via dell’Industria, snc',
   city: '03039 Sora (FR) — Italy',
   piva: '00604400606',
