@@ -16,4 +16,5 @@ dist/
 .impeccable/questions/
 .impeccable/reference/
 .impeccable/critique/
-assets/
+# Local artifacts at repo root only (src/assets is Astro's image source dir)
+/assets/

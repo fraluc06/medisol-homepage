@@ -1,7 +1,9 @@
 ---
 import { COMPANY } from '../data/medisol';
 import { ArrowUp, Copy, ExternalLink, Mail } from '@lucide/astro';
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import logo from '../assets/images/medisol-logo.svg';
 ---
 
 <footer class="site-footer">
@@ -34,7 +36,14 @@ import Icon from './Icon.astro';
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="/" aria-label="Medisol Home">
-          <img src="/images/medisol-logo.svg" alt="Medisol" width="149" height="32" />
+          <Image
+            src={logo}
+            alt="Medisol"
+            width={149}
+            height={32}
+            loading="lazy"
+            decoding="async"
+          />
         </a>
         <p class="footer-tagline">{COMPANY.tagline}.</p>
         <p class="footer-meta tabular">

@@ -1,24 +1,46 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ExternalLink } from '@lucide/astro';
+import { Image, getImage } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import { ALUMINUM_SYSTEMS, COMPANY, PRODUCT_LINES } from '../data/medisol';
 
+import heroImage from '../assets/images/hero-sketch-shutter.jpg';
+import persianaGrigio from '../assets/images/persiana/grigio-antracite.jpg';
+import persianaVerde from '../assets/images/persiana/verde-muschio.jpg';
+import persianaTintoLegno from '../assets/images/persiana/tinto-legno.jpg';
+
 const complementaryLines = PRODUCT_LINES.filter(
   (line) => line.title !== 'Persiana Medisol' && line.title !== 'Sistemi ALL.CO'
+);
+
+const persianaSwatches = await Promise.all(
+  [
+    { label: 'Grigio Antracite', image: persianaGrigio },
+    { label: 'Verde Muschio', image: persianaVerde },
+    { label: 'Tinto Legno', image: persianaTintoLegno },
+  ].map(async ({ label, image }) => ({
+    label,
+    alt: `Persiana Medisol in alluminio finitura ${label}`,
+    optimized: await getImage({ src: image, width: 600, format: 'webp', quality: 82 }),
+  }))
 );
 ---
 
 <BaseLayout title="medisol - Home Page">
   <!-- Full-Bleed Architectural Hero: mpb1.jpg background with crisp squared left panel -->
   <section class="hero">
-    <img
+    <Image
       class="hero-bg"
-      src="/images/hero-sketch-shutter.jpg"
+      src={heroImage}
       alt="Disegno architettonico e persiana in alluminio Medisol"
-      width="2000"
-      height="1333"
+      widths={[800, 1200, 1600, 2000]}
+      sizes="100vw"
+      format="webp"
+      quality={68}
       loading="eager"
+      fetchpriority="high"
+      decoding="async"
     />
     <div class="container hero-inner">
       <div class="hero-card">
@@ -75,41 +97,28 @@ const complementaryLines = PRODUCT_LINES.filter(
       <article class="persiana-box">
         <div class="persiana-box__media">
           <img
-            src="/images/persiana/grigio-antracite.jpg"
-            alt="Persiana Medisol in alluminio finitura Grigio Antracite"
+            src={persianaSwatches[0].optimized.src}
+            alt={persianaSwatches[0].alt}
             width="600"
             height="600"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             data-persiana-img
           />
           <div class="persiana-swatches" role="group" aria-label="Seleziona finitura Persiana Medisol">
-            <button
-              type="button"
-              class="swatch-btn is-active"
-              aria-pressed="true"
-              data-swatch-src="/images/persiana/grigio-antracite.jpg"
-              data-swatch-alt="Persiana Medisol in alluminio finitura Grigio Antracite"
-            >
-              Grigio Antracite
-            </button>
-            <button
-              type="button"
-              class="swatch-btn"
-              aria-pressed="false"
-              data-swatch-src="/images/persiana/verde-muschio.jpg"
-              data-swatch-alt="Persiana Medisol in alluminio finitura Verde Muschio"
-            >
-              Verde Muschio
-            </button>
-            <button
-              type="button"
-              class="swatch-btn"
-              aria-pressed="false"
-              data-swatch-src="/images/persiana/tinto-legno.jpg"
-              data-swatch-alt="Persiana Medisol in alluminio finitura Tinto Legno"
-            >
-              Tinto Legno
-            </button>
+            {
+              persianaSwatches.map((swatch, index) => (
+                <button
+                  type="button"
+                  class={index === 0 ? 'swatch-btn is-active' : 'swatch-btn'}
+                  aria-pressed={index === 0 ? 'true' : 'false'}
+                  data-swatch-src={swatch.optimized.src}
+                  data-swatch-alt={swatch.alt}
+                >
+                  {swatch.label}
+                </button>
+              ))
+            }
           </div>
         </div>
 

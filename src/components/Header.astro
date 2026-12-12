@@ -1,6 +1,8 @@
 ---
 import { COMPANY } from '../data/medisol';
 import { ChevronDown, ExternalLink } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import logo from '../assets/images/medisol-logo.svg';
 
 const currentPath = Astro.url.pathname;
 
@@ -21,7 +23,14 @@ const isProductsActive =
 <header class="site-header">
   <div class="container nav-bar">
     <a class="brand" href="/" aria-label="Medisol Home Page">
-      <img src="/images/medisol-logo.svg" alt="Medisol" width="168" height="36" />
+      <Image
+        src={logo}
+        alt="Medisol"
+        width={168}
+        height={36}
+        loading="eager"
+        decoding="async"
+      />
     </a>
 
     <button
