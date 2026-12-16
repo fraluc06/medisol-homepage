@@ -29,7 +29,7 @@ export const ALUMINUM_SYSTEMS = [
     slug: 'allco-tec-72',
     code: '01',
     name: 'ALL.CO TEC 72',
-    category: 'Battente a taglio termico',
+    category: 'Sistema a battente a Taglio Termico',
     shortSpec: 'Uf 1,66 W/m²K · Classe C5 · Vie di fuga',
     summary:
       'Sistema per serramenti a battente a taglio termico a giunto aperto e camera europea. Perfetto equilibrio tra leggerezza e robustezza.',
@@ -56,7 +56,7 @@ export const ALUMINUM_SYSTEMS = [
     slug: 'allco-ht80',
     code: '02',
     name: 'ALL.CO HT80',
-    category: 'Battente a taglio termico ad alte prestazioni',
+    category: 'Sistema a battente a Taglio Termico alte prestazioni',
     shortSpec: 'Uf 1,34 W/m²K · Poliammide 41 mm',
     summary:
       'Sistema a Taglio Termico Camera Europea con telaio fisso da 80 mm e anta apribile da 86 mm. Barrette in poliammide da 41 mm per il massimo contenimento energetico.',
@@ -81,7 +81,7 @@ export const ALUMINUM_SYSTEMS = [
     slug: 'allco-5',
     code: '03',
     name: 'ALLCO 5',
-    category: 'Giunto aperto e battente (freddo)',
+    category: 'Sistema a battente giunto aperto',
     shortSpec: 'Lega 6060 T5 · A3 / E4 / V3',
     summary:
       'Serie brevettata in lega 6060 T5 (UNI 9006/1) a giunto aperto e battente, con guarnizione centrale in EPDM e fermavetri da 11 mm a 38 mm. Ideale per interni, divisori e locali tecnici non riscaldati.',
@@ -105,7 +105,7 @@ export const ALUMINUM_SYSTEMS = [
     slug: 'allco-ht160s',
     code: '04',
     name: 'ALL.CO HT160S',
-    category: 'Alzante scorrevole a taglio termico',
+    category: 'Alzante scorrevole a Taglio Termico',
     shortSpec: 'Telaio 160 mm · Portata 300/400 kg · Uw fino a 1,0 W/m²K',
     summary:
       'Sistema per serramenti alzanti scorrevoli a taglio termico da 160 mm con taglio termico da 30/32 mm e doppia guarnizione. Progettato per grandi aperture panoramiche con portate fino a 400 kg per coppia di carrelli.',
@@ -132,7 +132,7 @@ export const ALUMINUM_SYSTEMS = [
     slug: 'allco-ht-slide',
     code: '05',
     name: 'ALL.CO HT SLIDE',
-    category: 'Scorrevole e alzante scorrevole a taglio termico',
+    category: 'Alzante scorrevole a Taglio Termico',
     shortSpec: 'Telaio 81/102 mm · Portata 200 kg · Classe 4 / 8A / B3',
     summary:
       'Sistema per serramenti scorrevoli ed alzanti scorrevoli a taglio termico da 32 mm con doppia guarnizione e chiusura multipunto. Soluzione versatile con nodo centrale da 82,3 mm e variante minimal.',
@@ -158,7 +158,7 @@ export const ALUMINUM_SYSTEMS = [
     slug: 'allco-export-60s',
     code: '06',
     name: 'ALL.CO EXPORT 60S',
-    category: 'Scorrevole in alluminio (freddo)',
+    category: 'Scorrevole',
     shortSpec: 'Telaio 53 mm · Portata 90 kg · A4 / E750 / C4',
     summary:
       'Sistema per serramenti scorrevoli in alluminio in lega EN AW-6060 T6 con assemblaggio a 45° e chiusura multipunto. Soluzione leggera ed essenziale con tenuta a spazzolini e potere fonoisolante certificato.',
