@@ -15,11 +15,9 @@ export const COMPANY = {
   piva: '00604400606',
   rea: 'FR 71919',
   shareCapital: '€ 51.084,00 i.v.',
-  warehouseHoursShort: 'Lun–Ven 08:00–13:00 / 14:00–17:00 (Mar fino alle 12:30) · Sab–Dom chiuso',
+  warehouseHoursShort: 'Lun–Ven 08:00–13:00 / 14:00–17:00 · Sab–Dom chiuso',
   openingHours: [
-    { day: 'Lunedì', hours: '08:00 – 13:00 / 14:00 – 17:00' },
-    { day: 'Martedì', hours: '08:00 – 12:30 / 14:00 – 17:00' },
-    { day: 'Mercoledì – Venerdì', hours: '08:00 – 13:00 / 14:00 – 17:00' },
+    { day: 'Lunedì – Venerdì', hours: '08:00 – 13:00 / 14:00 – 17:00' },
     { day: 'Sabato e Domenica', hours: 'Chiuso' },
   ],
   whatsapp: '(+39) 339 2119790',
