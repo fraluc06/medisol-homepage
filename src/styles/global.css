@@ -83,7 +83,6 @@ body {
   outline-offset: 2px;
 }
 
-.top-strip :focus-visible,
 .page-banner :focus-visible,
 .section--deep :focus-visible {
   outline-color: var(--yellow);

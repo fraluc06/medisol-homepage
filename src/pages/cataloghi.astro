@@ -22,12 +22,24 @@ import { CATALOGS, COMPANY } from '../data/medisol';
 
   <section class="section">
     <div class="container">
+      <div class="catalog-filters" role="group" aria-label="Filtra cataloghi per tipologia">
+        <button type="button" class="filter-btn is-active" data-catalog-filter="all" aria-pressed="true">
+          Tutti (6)
+        </button>
+        <button type="button" class="filter-btn" data-catalog-filter="battente" aria-pressed="false">
+          Battente (3)
+        </button>
+        <button type="button" class="filter-btn" data-catalog-filter="scorrevole" aria-pressed="false">
+          Scorrevole (3)
+        </button>
+      </div>
+
       <div class="catalogs-grid">
         {
           CATALOGS.map((cat) => (
-            <article class="cat-card">
+            <article class="cat-card" data-catalog-type={cat.type}>
               <h2>{cat.title}</h2>
-              <span class="cat-card__type">{cat.category}</span>
+              <span class="cat-card__type">{cat.category} · {cat.typeLabel}</span>
               <p>{cat.detail}</p>
               <a
                 class="btn btn--outline"
@@ -58,7 +70,61 @@ import { CATALOGS, COMPANY } from '../data/medisol';
   </section>
 </BaseLayout>
 
+<script is:inline>
+  const filterBtns = document.querySelectorAll('[data-catalog-filter]');
+  const catalogCards = document.querySelectorAll('[data-catalog-type]');
+
+  if (filterBtns.length && catalogCards.length) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-catalog-filter');
+        filterBtns.forEach((b) => {
+          const isCurrent = b === btn;
+          b.classList.toggle('is-active', isCurrent);
+          b.setAttribute('aria-pressed', String(isCurrent));
+        });
+
+        catalogCards.forEach((card) => {
+          const matches = selected === 'all' || card.getAttribute('data-catalog-type') === selected;
+          card.hidden = !matches;
+        });
+      });
+    });
+  }
+</script>
+
 <style>
+  .catalog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-btn {
+    min-height: 44px;
+    padding: 0.55rem 1rem;
+    font-family: var(--font);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--blue-ink);
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .filter-btn.is-active {
+    background: var(--blue);
+    color: #ffffff;
+    border-color: var(--blue);
+  }
+
   .catalogs-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);

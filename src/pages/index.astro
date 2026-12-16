@@ -16,11 +16,12 @@ const complementaryLines = PRODUCT_LINES.filter(
 
 const persianaSwatches = await Promise.all(
   [
-    { label: 'Grigio Antracite', image: persianaGrigio },
-    { label: 'Verde Muschio', image: persianaVerde },
-    { label: 'Tinto Legno', image: persianaTintoLegno },
-  ].map(async ({ label, image }) => ({
+    { label: 'Grigio Antracite', color: '#383e42', image: persianaGrigio },
+    { label: 'Verde Muschio', color: '#2f4538', image: persianaVerde },
+    { label: 'Tinto Legno', color: 'linear-gradient(135deg, #8b5a2b 0%, #6b3e19 100%)', image: persianaTintoLegno },
+  ].map(async ({ label, color, image }) => ({
     label,
+    color,
     alt: `Persiana Medisol in alluminio finitura ${label}`,
     optimized: await getImage({ src: image, width: 600, format: 'webp', quality: 82 }),
   }))
@@ -76,7 +77,7 @@ const persianaSwatches = await Promise.all(
             <div>
               <dt>Magazzino Sora (FR) &amp; Info rapide</dt>
               <dd class="hero-panel__inline">
-                <span>Carico/scarico nei consueti orari ·</span>
+                <span>{COMPANY.warehouseHoursShort} ·</span>
                 <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
                   <Icon name="whatsapp" size={14} />
                   <span>WhatsApp</span>
@@ -115,7 +116,8 @@ const persianaSwatches = await Promise.all(
                   data-swatch-src={swatch.optimized.src}
                   data-swatch-alt={swatch.alt}
                 >
-                  {swatch.label}
+                  <span class="swatch-chip" style={`background: ${swatch.color};`} aria-hidden="true"></span>
+                  <span>{swatch.label}</span>
                 </button>
               ))
             }
@@ -213,7 +215,7 @@ const persianaSwatches = await Promise.all(
     <div class="container warehouse-strip__inner">
       <div>
         <strong>Magazzino Sora (FR) — {COMPANY.address}</strong>
-        <span> · Aperto per carico e scarico merci per clienti e fornitori nei consueti orari di apertura.</span>
+        <span> · Carico e scarico merci: {COMPANY.warehouseHoursShort}.</span>
       </div>
       <a class="btn btn--outline" href="/contatti">Sede e contatti →</a>
     </div>
@@ -417,28 +419,6 @@ const persianaSwatches = await Promise.all(
     text-decoration: underline;
   }
 
-  .hero-panel__sublink {
-    font-weight: 600;
-    color: var(--muted);
-  }
-
-  /* Visual Transition Strip */
-  .visual-band {
-    background: #ffffff;
-    border-bottom: 1px solid var(--line);
-    padding-top: 1.25rem;
-  }
-
-  .visual-band img {
-    width: 100%;
-    height: auto;
-    max-height: 380px;
-    object-fit: cover;
-    object-position: center 48%;
-    border: 1px solid var(--line);
-    display: block;
-  }
-
   /* Split Showcase */
   .split-showcase {
     display: grid;
@@ -480,8 +460,12 @@ const persianaSwatches = await Promise.all(
   }
 
   .swatch-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
     min-height: 44px;
-    padding: 0.55rem 0.4rem;
+    padding: 0.55rem 0.5rem;
     font-family: var(--font);
     font-size: var(--text-xs);
     font-weight: 700;
@@ -490,6 +474,17 @@ const persianaSwatches = await Promise.all(
     border: 1px solid var(--line-strong);
     cursor: pointer;
     transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .swatch-chip {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border: 1px solid rgba(8, 34, 56, 0.28);
+  }
+
+  .swatch-btn.is-active .swatch-chip {
+    border-color: rgba(255, 255, 255, 0.7);
   }
 
   .swatch-btn:hover {

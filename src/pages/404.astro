@@ -17,6 +17,12 @@ import { COMPANY } from '../data/medisol';
           <span class="sr-only"> (si apre in una nuova scheda)</span>
         </a>
       </div>
+      <nav class="not-found__links" aria-label="Collegamenti rapidi">
+        <a href="/sistemi">Sistemi in alluminio</a>
+        <a href="/prodotti">Altri prodotti</a>
+        <a href="/cataloghi">Cataloghi PDF</a>
+        <a href="/contatti">Contatti e magazzino</a>
+      </nav>
     </div>
   </section>
 </BaseLayout>
@@ -40,5 +46,26 @@ import { COMPANY } from '../data/medisol';
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 0.5rem;
+  }
+
+  .not-found__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.25rem;
+    padding-top: 1rem;
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .not-found__links a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .not-found__links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 </style>

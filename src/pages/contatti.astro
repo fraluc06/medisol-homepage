@@ -81,11 +81,20 @@ import { COMPANY } from '../data/medisol';
       </table>
 
       <div class="contacts-aside">
-        <aside class="hours-card" aria-label="Orari di apertura e chiusure su Google">
+        <aside class="hours-card" aria-label="Orari di apertura e chiusure">
           <h2>Orari di apertura e chiusure</h2>
+          <dl class="hours-list tabular">
+            {
+              COMPANY.openingHours.map((row) => (
+                <div>
+                  <dt>{row.day}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))
+            }
+          </dl>
           <p>
-            Gli orari di apertura del magazzino e le eventuali giornate di chiusura straordinaria o festività
-            sono aggiornati direttamente sulla nostra scheda ufficiale Google.
+            Eventuali chiusure straordinarie o festività sono aggiornate sulla nostra scheda ufficiale Google.
           </p>
           <a
             class="btn btn--primary"
@@ -93,7 +102,7 @@ import { COMPANY } from '../data/medisol';
             target="_blank"
             rel="noopener noreferrer"
           >
-            Vedi orari e chiusure su Google
+            Vedi chiusure straordinarie su Google
             <ExternalLink size={15} aria-hidden="true" />
             <span class="sr-only"> (si apre in una nuova scheda)</span>
           </a>
@@ -330,6 +339,34 @@ import { COMPANY } from '../data/medisol';
   .hours-card p {
     color: var(--muted);
     font-size: 0.9375rem;
+  }
+
+  .hours-list {
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding-block: 0.75rem;
+  }
+
+  .hours-list div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    font-size: var(--text-sm);
+  }
+
+  .hours-list dt {
+    font-weight: 700;
+    color: var(--blue-ink);
+  }
+
+  .hours-list dd {
+    margin: 0;
+    color: var(--muted);
+    font-weight: 600;
   }
 
   @media (max-width: 900px) {

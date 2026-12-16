@@ -46,9 +46,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             cassonetti e rivestimenti architettonici in alluminio verniciato, anodizzato o acciaio inox.
           </p>
           <ul class="info-card__list">
-            <li>Lavorazioni su disegno per serramentistica e lattoneria</li>
-            <li>Alluminio verniciato, anodizzato e acciaio inox</li>
+            <li>Lavorazioni su disegno per imbotti, coprifili, scossaline, sottobanchi e cassonetti</li>
+            <li>Materiali: alluminio verniciato, alluminio anodizzato e acciaio inox</li>
+            <li>Piegatura e taglio su misura per serramentistica e lattoneria</li>
           </ul>
+          <a class="info-card__link" href="/contatti">Richiedi lavorazione su misura →</a>
         </article>
 
         <article class="info-card">
@@ -59,8 +61,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </p>
           <ul class="info-card__list">
             <li>Disponibilità a magazzino in fogli piani</li>
-            <li>Principali finiture e spessori per officina</li>
+            <li>Principali finiture e spessori per officina e carpenteria</li>
           </ul>
+          <a class="info-card__link" href="/contatti">Richiedi disponibilità a magazzino →</a>
         </article>
       </div>
     </div>
@@ -82,9 +85,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             progettati per il supporto di moduli fotovoltaici su coperture civili e industriali.
           </p>
           <ul class="info-card__list">
-            <li>Estrusi in alluminio ad alta resistenza meccanica</li>
-            <li>Per coperture civili e industriali</li>
+            <li>Estrusi in alluminio ad alta resistenza meccanica e alla corrosione</li>
+            <li>Progettati per coperture civili e industriali</li>
           </ul>
+          <a class="info-card__link" href="/contatti">Richiedi disponibilità profili →</a>
         </article>
 
         <article class="info-card">
@@ -94,9 +98,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             montaggio rapido e durevole in cantiere.
           </p>
           <ul class="info-card__list">
-            <li>Morsetti centrali e terminali, staffe e giunti</li>
-            <li>Viteria in acciaio inox per posa in cantiere</li>
+            <li>Morsetti centrali e terminali, staffe e giunti di connessione</li>
+            <li>Viteria in acciaio inox per posa rapida in cantiere</li>
           </ul>
+          <a class="info-card__link" href="/contatti">Richiedi informazioni e accessori →</a>
         </article>
       </div>
     </div>
@@ -211,8 +216,44 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </section>
 </BaseLayout>
 
+<script is:inline>
+  const anchorLinks = document.querySelectorAll('.anchor-bar a[href^="#"]');
+  const productSections = document.querySelectorAll('.product-section[id]');
+
+  if (anchorLinks.length && productSections.length && 'IntersectionObserver' in window) {
+    const setActiveLink = (id) => {
+      anchorLinks.forEach((link) => {
+        const active = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('is-active', active);
+        if (active) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) {
+          setActiveLink(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-150px 0px -55% 0px', threshold: 0 }
+    );
+
+    productSections.forEach((sec) => observer.observe(sec));
+  }
+</script>
+
 <style>
   .anchor-bar {
+    position: sticky;
+    top: 89px;
+    z-index: 50;
     background: var(--surface);
     border-bottom: 1px solid var(--line);
   }
@@ -234,13 +275,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     transition: color 140ms ease, border-color 140ms ease;
   }
 
-  .anchor-bar a:hover {
+  .anchor-bar a:hover,
+  .anchor-bar a.is-active {
     color: var(--blue);
     border-bottom-color: var(--blue);
   }
 
   .product-section {
-    scroll-margin-top: 96px;
+    scroll-margin-top: 148px;
   }
 
   .two-cols {
