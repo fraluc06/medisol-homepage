@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { ExternalLink, FileText } from '@lucide/astro';
+import { Download, ExternalLink, FileText } from '@lucide/astro';
 import { ALUMINUM_SYSTEMS } from '../../data/medisol';
 
 export function getStaticPaths() {
@@ -93,38 +93,49 @@ const { sys, prevSys, nextSys } = Astro.props;
               </div>
               <div class="brochure-block__actions">
                 <a class="btn btn--outline" href={sys.brochureUrl} download>
-                  Scarica brochure PDF
+                  <Download size={15} aria-hidden="true" />
+                  <span>Scarica brochure PDF</span>
                 </a>
-                <a
-                  class="btn btn--outline"
-                  href={sys.brochureUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Apri in una nuova scheda
-                  <ExternalLink size={15} aria-hidden="true" />
-                  <span class="sr-only"> (si apre in una nuova scheda)</span>
-                </a>
-                <button
-                  type="button"
-                  class="btn btn--outline brochure-preview-toggle"
-                  data-brochure-toggle
-                  data-brochure-src={sys.brochureUrl}
-                  aria-expanded="true"
-                  aria-controls="brochure-viewer-frame"
-                >
-                  <FileText size={15} aria-hidden="true" />
-                  <span>Anteprima</span>
-                </button>
               </div>
             </div>
 
-            <div class="brochure-viewer" id="brochure-viewer-frame" data-brochure-viewer>
-              <iframe
-                src={sys.brochureUrl}
-                title={`Brochure ALL.CO ${sys.name} — documento PDF sfogliabile`}
-                data-brochure-iframe
-              />
+            <div class="brochure-frame">
+              <div class="brochure-frame__bar">
+                <span class="brochure-frame__label">
+                  <FileText size={14} aria-hidden="true" />
+                  <span>Anteprima</span>
+                </span>
+                <div class="brochure-frame__controls">
+                  <a
+                    class="brochure-frame__link"
+                    href={sys.brochureUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Apri in una nuova scheda</span>
+                    <ExternalLink size={13} aria-hidden="true" />
+                    <span class="sr-only"> (si apre in una nuova scheda)</span>
+                  </a>
+                  <button
+                    type="button"
+                    class="brochure-frame__toggle"
+                    data-brochure-toggle
+                    data-brochure-src={sys.brochureUrl}
+                    aria-expanded="true"
+                    aria-controls="brochure-viewer-frame"
+                  >
+                    <span data-brochure-toggle-label>Nascondi</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="brochure-viewer" id="brochure-viewer-frame" data-brochure-viewer>
+                <iframe
+                  src={sys.brochureUrl}
+                  title={`Brochure ALL.CO ${sys.name} — documento PDF sfogliabile`}
+                  data-brochure-iframe
+                />
+              </div>
             </div>
           </div>
         )
@@ -156,6 +167,7 @@ const { sys, prevSys, nextSys } = Astro.props;
 
 <script is:inline>
   const brochureBtn = document.querySelector('[data-brochure-toggle]');
+  const brochureLabel = document.querySelector('[data-brochure-toggle-label]');
   const brochureViewer = document.querySelector('[data-brochure-viewer]');
   const brochureFrame = document.querySelector('[data-brochure-iframe]');
 
@@ -168,6 +180,7 @@ const { sys, prevSys, nextSys } = Astro.props;
       }
       brochureBtn.setAttribute('aria-expanded', String(!open));
       brochureViewer.hidden = open;
+      if (brochureLabel) brochureLabel.textContent = open ? 'Mostra' : 'Nascondi';
     });
   }
 </script>
@@ -236,9 +249,64 @@ const { sys, prevSys, nextSys } = Astro.props;
     gap: 0.75rem;
   }
 
-  .brochure-viewer {
+  .brochure-frame {
     border: 1px solid var(--line-strong);
     background: var(--surface);
+  }
+
+  .brochure-frame__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brochure-frame__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--blue-ink);
+  }
+
+  .brochure-frame__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .brochure-frame__link,
+  .brochure-frame__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 36px;
+    padding: 0.25rem 0;
+    font-family: var(--font);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--blue);
+    background: transparent;
+    border: 0;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .brochure-frame__link:hover,
+  .brochure-frame__toggle:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .brochure-viewer {
     height: clamp(24rem, 68vh, 52rem);
   }
 
@@ -293,9 +361,13 @@ const { sys, prevSys, nextSys } = Astro.props;
       grid-template-columns: 1fr;
     }
 
-    .brochure-preview-toggle,
+    .brochure-frame__toggle,
     .brochure-viewer {
       display: none;
+    }
+
+    .brochure-frame__bar {
+      border-bottom: none;
     }
   }
 
