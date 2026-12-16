@@ -110,17 +110,18 @@ const { sys, prevSys, nextSys } = Astro.props;
                   class="btn btn--outline brochure-preview-toggle"
                   data-brochure-toggle
                   data-brochure-src={sys.brochureUrl}
-                  aria-expanded="false"
+                  aria-expanded="true"
                   aria-controls="brochure-viewer-frame"
                 >
                   <FileText size={15} aria-hidden="true" />
-                  <span>Anteprima PDF</span>
+                  <span>Anteprima</span>
                 </button>
               </div>
             </div>
 
-            <div class="brochure-viewer" id="brochure-viewer-frame" hidden data-brochure-viewer>
+            <div class="brochure-viewer" id="brochure-viewer-frame" data-brochure-viewer>
               <iframe
+                src={sys.brochureUrl}
                 title={`Brochure ALL.CO ${sys.name} — documento PDF sfogliabile`}
                 data-brochure-iframe
               />
