@@ -5,7 +5,7 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
 ---
 
 <BaseLayout
-  title="Medisol - Sistemi in alluminio"
+  title="Medisol — Sistemi in alluminio"
   description="Profili in alluminio a taglio termico, scorrevoli e giunto aperto: Persiana Medisol, ALL.CO TEC 72, HT80, ALL.CO 5, HT160S, HT SLIDE ed EXPORT 60S."
 >
   <section class="page-banner">
@@ -24,25 +24,6 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
 
   <section class="section">
     <div class="container">
-      <div class="persiana-highlight">
-        <div>
-          <h2>Persiana Medisol — Visita il sito dedicato</h2>
-          <p>
-            La linea di profili progettata da Medisol per persiane in alluminio su cava 25 mm, disponibile in varie configurazioni di telai ed ante, a lamelle fisse o orientabili. Visita il sito dedicato alla persiana medisol per tutte le info!
-          </p>
-        </div>
-        <a
-          class="btn btn--primary"
-          href={COMPANY.persianaSiteUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Vai a persiana.medisol.it
-          <ExternalLink size={15} aria-hidden="true" />
-          <span class="sr-only"> (si apre in una nuova scheda)</span>
-        </a>
-      </div>
-
       <div class="systems-head">
         <h2>Sistemi ALL.CO</h2>
         <p class="systems-count tabular" role="status" aria-live="polite" data-systems-status>{ALUMINUM_SYSTEMS.length} sistemi ALL.CO</p>
@@ -90,6 +71,25 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
           <span class="sr-only"> (si apre in una nuova scheda)</span>
         </a>.
       </p>
+
+      <div class="persiana-highlight">
+        <div>
+          <h2>Persiana Medisol — Visita il sito dedicato</h2>
+          <p>
+            La linea di profili progettata da Medisol per persiane in alluminio su cava 25 mm, disponibile in varie configurazioni di telai ed ante, a lamelle fisse o orientabili. Visita il sito dedicato alla persiana medisol per tutte le info!
+          </p>
+        </div>
+        <a
+          class="btn btn--primary"
+          href={COMPANY.persianaSiteUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Vai a persiana.medisol.it
+          <ExternalLink size={15} aria-hidden="true" />
+          <span class="sr-only"> (si apre in una nuova scheda)</span>
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -152,7 +152,7 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
     background: var(--blue-soft);
     border: 1px solid var(--line-strong);
     border-left: 4px solid var(--blue);
-    margin-bottom: 2.5rem;
+    margin-top: 2.5rem;
   }
 
   .persiana-highlight p {

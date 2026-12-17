@@ -1,9 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { COMPANY } from '../data/medisol';
+
+const mailto = (subject) => `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}`;
 ---
 
 <BaseLayout
-  title="Medisol - Prodotti"
+  title="Medisol — Prodotti"
   description="Lamiere in alluminio pressopiegate e a fogli, profili ed accessori fotovoltaico, policarbonato compatto LEXAN EXELL-D™ e zanzariere."
 >
   <section class="page-banner">
@@ -50,7 +53,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <li>Materiali: alluminio verniciato, alluminio anodizzato e acciaio inox</li>
             <li>Piegatura e taglio su misura per serramentistica e lattoneria</li>
           </ul>
-          <a class="info-card__link" href="/contatti">Richiedi lavorazione su misura <span aria-hidden="true">→</span></a>
+          <a class="info-card__link" href={mailto('Richiesta lavorazione lamiere su misura')}>Scrivi per la lavorazione su misura <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="info-card">
@@ -63,7 +66,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <li>Disponibilità a magazzino in fogli piani</li>
             <li>Principali finiture e spessori per officina e carpenteria</li>
           </ul>
-          <a class="info-card__link" href="/contatti">Richiedi disponibilità a magazzino <span aria-hidden="true">→</span></a>
+          <a class="info-card__link" href={mailto('Richiesta disponibilità lamiere a fogli')}>Scrivi per la disponibilità a magazzino <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </div>
@@ -88,7 +91,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <li>Estrusi in alluminio ad alta resistenza meccanica e alla corrosione</li>
             <li>Progettati per coperture civili e industriali</li>
           </ul>
-          <a class="info-card__link" href="/contatti">Richiedi disponibilità profili <span aria-hidden="true">→</span></a>
+          <a class="info-card__link" href={mailto('Richiesta disponibilità profili fotovoltaico')}>Scrivi per la disponibilità dei profili <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="info-card">
@@ -101,7 +104,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <li>Morsetti centrali e terminali, staffe e giunti di connessione</li>
             <li>Viteria in acciaio inox per posa rapida in cantiere</li>
           </ul>
-          <a class="info-card__link" href="/contatti">Richiedi informazioni e accessori <span aria-hidden="true">→</span></a>
+          <a class="info-card__link" href={mailto('Richiesta informazioni accessori fotovoltaico')}>Scrivi per informazioni e accessori <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </div>
@@ -200,7 +203,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             Medisol è rivenditore di profili e componenti a barre per serramentisti delle linee
             <strong>Klip40</strong> e <strong>Jumbo32 Zanzar</strong>, ordinabili in qualsiasi finitura.
           </p>
-          <a class="info-card__link" href="/contatti">Richiedi disponibilità e finiture <span aria-hidden="true">→</span></a>
+          <a class="info-card__link" href={mailto('Richiesta disponibilità profili zanzariere Klip40 e Jumbo32')}>Scrivi per disponibilità e finiture <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="info-card">
@@ -209,7 +212,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             Fornitura completa di tutta la gamma di zanzariere finite su misura <strong>EffeTrade</strong>,
             pronte per la posa in opera su finestre e portefinestre.
           </p>
-          <a class="info-card__link" href="/contatti">Richiedi informazioni <span aria-hidden="true">→</span></a>
+          <a class="info-card__link" href={mailto('Richiesta informazioni zanzariere su misura EffeTrade')}>Scrivi per informazioni <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </div>

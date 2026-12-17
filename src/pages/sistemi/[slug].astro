@@ -18,7 +18,7 @@ const { sys, prevSys, nextSys } = Astro.props;
 ---
 
 <BaseLayout
-  title={`Medisol - ${sys.name}`}
+  title={`Medisol — ${sys.name}`}
   description={sys.summary}
 >
   <section class="page-banner">
@@ -154,7 +154,7 @@ const { sys, prevSys, nextSys } = Astro.props;
               <div class="brochure-block__actions">
                 <a class="btn btn--outline" href={sys.brochureUrl} download>
                   <Download size={15} aria-hidden="true" />
-                  <span>Scarica brochure PDF</span>
+                  <span>Scarica PDF</span>
                 </a>
               </div>
             </div>
@@ -163,7 +163,7 @@ const { sys, prevSys, nextSys } = Astro.props;
               <div class="brochure-frame__bar">
                 <span class="brochure-frame__label">
                   <FileText size={14} aria-hidden="true" />
-                  <span>Anteprima</span>
+                  <span>Anteprima PDF</span>
                 </span>
                 <div class="brochure-frame__controls">
                   <a
@@ -183,7 +183,7 @@ const { sys, prevSys, nextSys } = Astro.props;
                     aria-expanded="false"
                     aria-controls="brochure-viewer-frame"
                   >
-                    <span data-brochure-toggle-label>Mostra</span>
+                    <span data-brochure-toggle-label>Mostra anteprima</span>
                   </button>
                 </div>
               </div>
@@ -239,7 +239,7 @@ const { sys, prevSys, nextSys } = Astro.props;
       }
       brochureBtn.setAttribute('aria-expanded', String(!open));
       brochureViewer.hidden = open;
-      if (brochureLabel) brochureLabel.textContent = open ? 'Mostra' : 'Nascondi';
+      if (brochureLabel) brochureLabel.textContent = open ? 'Mostra anteprima' : 'Nascondi anteprima';
     });
   }
 </script>
