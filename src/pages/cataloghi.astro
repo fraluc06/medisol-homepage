@@ -2,6 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ExternalLink } from '@lucide/astro';
 import { CATALOGS, COMPANY } from '../data/medisol';
+
+const battenteCount = CATALOGS.filter((catalog) => catalog.type === 'battente').length;
+const scorrevoleCount = CATALOGS.filter((catalog) => catalog.type === 'scorrevole').length;
 ---
 
 <BaseLayout
@@ -16,7 +19,7 @@ import { CATALOGS, COMPANY } from '../data/medisol';
         <span>Cataloghi</span>
       </nav>
       <h1>Cataloghi e schede tecniche</h1>
-      <p>Brochure, capitolati e documentazione tecnica dei sistemi per l’involucro edilizio.</p>
+      <p>Cataloghi, brochure e documentazione tecnica dei sistemi per l’involucro edilizio.</p>
     </div>
   </section>
 
@@ -25,13 +28,13 @@ import { CATALOGS, COMPANY } from '../data/medisol';
       <div class="catalog-toolbar">
         <div class="catalog-filters" role="group" aria-label="Filtra cataloghi per tipologia">
           <button type="button" class="filter-btn is-active" data-catalog-filter="all" aria-pressed="true">
-            Tutti (6)
+            Tutti ({CATALOGS.length})
           </button>
           <button type="button" class="filter-btn" data-catalog-filter="battente" aria-pressed="false">
-            Battente (3)
+            Battente ({battenteCount})
           </button>
           <button type="button" class="filter-btn" data-catalog-filter="scorrevole" aria-pressed="false">
-            Scorrevole (3)
+            Scorrevole ({scorrevoleCount})
           </button>
         </div>
         <p class="catalog-note">
@@ -43,6 +46,7 @@ import { CATALOGS, COMPANY } from '../data/medisol';
           </a>.
         </p>
       </div>
+      <p class="sr-only" role="status" aria-live="polite" data-catalog-status></p>
 
       <div class="catalogs-grid">
         {
@@ -83,10 +87,17 @@ import { CATALOGS, COMPANY } from '../data/medisol';
           b.setAttribute('aria-pressed', String(isCurrent));
         });
 
+        let visible = 0;
         catalogCards.forEach((card) => {
           const matches = selected === 'all' || card.getAttribute('data-catalog-type') === selected;
           card.hidden = !matches;
+          if (matches) visible += 1;
         });
+
+        const status = document.querySelector('[data-catalog-status]');
+        if (status) {
+          status.textContent = visible === 1 ? '1 catalogo mostrato' : `${visible} cataloghi mostrati`;
+        }
       });
     });
   }

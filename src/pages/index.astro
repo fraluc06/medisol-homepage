@@ -71,7 +71,7 @@ const persianaSwatches = await Promise.all(
             <div>
               <dt>Nuovi clienti B2B</dt>
               <dd>
-                <a href="/contatti#abilitazione">Richiedi abilitazione all’Area Riservata →</a>
+                <a href="/contatti#abilitazione">Richiedi abilitazione all’Area Riservata <span aria-hidden="true">→</span></a>
               </dd>
             </div>
             <div>
@@ -102,7 +102,7 @@ const persianaSwatches = await Promise.all(
             alt={persianaSwatches[0].alt}
             width="600"
             height="600"
-            loading="eager"
+            loading="lazy"
             decoding="async"
             data-persiana-img
           />
@@ -153,7 +153,7 @@ const persianaSwatches = await Promise.all(
       <div class="systems-index">
         <div class="systems-index__head">
           <h2>Sistemi in alluminio ALL.CO</h2>
-          <a href="/sistemi">Vedi tutti i {ALUMINUM_SYSTEMS.length} sistemi →</a>
+          <a href="/sistemi">Vedi tutti i {ALUMINUM_SYSTEMS.length} sistemi <span aria-hidden="true">→</span></a>
         </div>
         <ol class="systems-list">
           {
@@ -219,7 +219,7 @@ const persianaSwatches = await Promise.all(
         <strong>Magazzino Sora (FR) — {COMPANY.address}</strong>
         <span> · Carico e scarico merci: {COMPANY.warehouseHoursShort}.</span>
       </div>
-      <a class="btn btn--outline" href="/contatti">Sede e contatti →</a>
+      <a class="btn btn--outline" href="/contatti">Sede e contatti <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>

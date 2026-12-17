@@ -65,7 +65,7 @@ const { sys, prevSys, nextSys } = Astro.props;
       </div>
 
       <div>
-        <h2 style="margin-bottom: 1rem;">Scheda tecnica</h2>
+        <h2 class="spec-title">Scheda tecnica</h2>
         <table class="spec-table">
           <tbody>
             {
@@ -114,25 +114,24 @@ const { sys, prevSys, nextSys } = Astro.props;
                   >
                     <span>Apri in una nuova scheda</span>
                     <ExternalLink size={13} aria-hidden="true" />
-                    <span class="sr-only"> (si apre in una nuova scheda)</span>
                   </a>
                   <button
                     type="button"
                     class="brochure-frame__toggle"
                     data-brochure-toggle
                     data-brochure-src={sys.brochureUrl}
-                    aria-expanded="true"
+                    aria-expanded="false"
                     aria-controls="brochure-viewer-frame"
                   >
-                    <span data-brochure-toggle-label>Nascondi</span>
+                    <span data-brochure-toggle-label>Mostra</span>
                   </button>
                 </div>
               </div>
 
-              <div class="brochure-viewer" id="brochure-viewer-frame" data-brochure-viewer>
+              <div class="brochure-viewer" id="brochure-viewer-frame" data-brochure-viewer hidden>
                 <iframe
-                  src={sys.brochureUrl}
                   title={`Brochure ALL.CO ${sys.name} — documento PDF sfogliabile`}
+                  loading="lazy"
                   data-brochure-iframe
                 />
               </div>
@@ -145,7 +144,7 @@ const { sys, prevSys, nextSys } = Astro.props;
         {
           prevSys ? (
             <a class="sys-pager__link" href={`/sistemi/${prevSys.slug}`}>
-              <span class="sys-pager__dir">← Sistema precedente</span>
+              <span class="sys-pager__dir"><span aria-hidden="true">←</span> Sistema precedente</span>
               <strong>{prevSys.name}</strong>
             </a>
           ) : (
@@ -155,7 +154,7 @@ const { sys, prevSys, nextSys } = Astro.props;
         {
           nextSys && (
             <a class="sys-pager__link sys-pager__link--next" href={`/sistemi/${nextSys.slug}`}>
-              <span class="sys-pager__dir">Sistema successivo →</span>
+              <span class="sys-pager__dir">Sistema successivo <span aria-hidden="true">→</span></span>
               <strong>{nextSys.name}</strong>
             </a>
           )
@@ -196,6 +195,10 @@ const { sys, prevSys, nextSys } = Astro.props;
   .sys-detail__main {
     display: grid;
     gap: 1.25rem;
+  }
+
+  .spec-title {
+    margin-bottom: 1rem;
   }
 
   .sys-summary {

@@ -2,6 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ExternalLink } from '@lucide/astro';
 import { COMPANY } from '../data/medisol';
+
+const privacySections = [
+  { id: 'titolare', label: '1. Titolare del trattamento' },
+  { id: 'dati', label: '2. Dati trattati' },
+  { id: 'finalita', label: '3. Finalità e basi giuridiche' },
+  { id: 'contatti', label: '4. Contatti via e-mail e WhatsApp' },
+  { id: 'destinatari', label: '5. Destinatari e trasferimenti' },
+  { id: 'terze-parti', label: '6. Servizi di terze parti' },
+  { id: 'conservazione', label: '7. Conservazione' },
+  { id: 'diritti', label: '8. Diritti e reclamo' },
+  { id: 'conferimento', label: '9. Conferimento e sicurezza' },
+  { id: 'aggiornamenti', label: '10. Aggiornamenti' },
+];
 ---
 
 <BaseLayout
@@ -29,31 +42,13 @@ import { COMPANY } from '../data/medisol';
       <details class="privacy-mobile-index">
         <summary>Indice dell’informativa</summary>
         <nav aria-label="Indice dell’informativa mobile">
-          <a href="#titolare">1. Titolare del trattamento</a>
-          <a href="#dati">2. Dati trattati</a>
-          <a href="#finalita">3. Finalità e basi giuridiche</a>
-          <a href="#contatti">4. Contatti via e-mail e WhatsApp</a>
-          <a href="#destinatari">5. Destinatari e trasferimenti</a>
-          <a href="#terze-parti">6. Servizi di terze parti</a>
-          <a href="#conservazione">7. Conservazione</a>
-          <a href="#diritti">8. Diritti e reclamo</a>
-          <a href="#conferimento">9. Conferimento e sicurezza</a>
-          <a href="#aggiornamenti">10. Aggiornamenti</a>
+          {privacySections.map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
         </nav>
       </details>
 
       <aside class="privacy-index" aria-label="Indice dell’informativa">
         <strong>In questa pagina</strong>
-        <a href="#titolare">1. Titolare del trattamento</a>
-        <a href="#dati">2. Dati trattati</a>
-        <a href="#finalita">3. Finalità e basi giuridiche</a>
-        <a href="#contatti">4. Contatti via e-mail e WhatsApp</a>
-        <a href="#destinatari">5. Destinatari e trasferimenti</a>
-        <a href="#terze-parti">6. Servizi di terze parti</a>
-        <a href="#conservazione">7. Conservazione</a>
-        <a href="#diritti">8. Diritti e reclamo</a>
-        <a href="#conferimento">9. Conferimento e sicurezza</a>
-        <a href="#aggiornamenti">10. Aggiornamenti</a>
+        {privacySections.map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
       </aside>
 
       <article class="privacy-content">
@@ -170,10 +165,11 @@ import { COMPANY } from '../data/medisol';
           <h2>6. Servizi di terze parti e tecnologie simili</h2>
           <h3>Mappa Google nella pagina Contatti</h3>
           <p>
-            Nella pagina Contatti è incorporata una mappa del servizio Google Maps. La mappa è caricata
-            direttamente dai server di Google all’apertura della pagina e questo comporta la trasmissione
-            a Google dell’indirizzo IP e di dati tecnici relativi al browser, al dispositivo e alla pagina
-            visitata, oltre all’eventuale installazione di cookie o identificatori da parte di Google. Il
+            Nella pagina Contatti è disponibile una mappa del servizio Google Maps, caricata dai server di
+            Google solo quando l’utente seleziona «Carica mappa interattiva». Il caricamento comporta la
+            trasmissione a Google dell’indirizzo IP e di dati tecnici relativi al browser, al dispositivo e
+            alla pagina visitata, oltre all’eventuale installazione di cookie o identificatori da parte di
+            Google. Il
             trattamento è disciplinato dall’informativa privacy di Google, disponibile all’indirizzo{' '}
             <a class="inline-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
               <span>policies.google.com/privacy</span>
@@ -182,7 +178,7 @@ import { COMPANY } from '../data/medisol';
             </a>. Medisol non ha accesso ai dati raccolti autonomamente da Google tramite la mappa.
           </p>
           <p>
-            Il collegamento “Vedi orari e chiusure su Google” rimanda invece alla scheda esterna di
+            Il collegamento “Vedi chiusure straordinarie su Google” rimanda invece alla scheda esterna di
             Google e viene aperto solo su richiesta dell’utente.
           </p>
           <h3>Collegamenti esterni e Area Riservata</h3>
@@ -298,8 +294,8 @@ import { COMPANY } from '../data/medisol';
 
   .privacy-hero .privacy-updated {
     margin-top: 1.25rem;
-    color: #b7cfe5;
-    font-size: 0.78rem;
+    color: var(--blue-soft);
+    font-size: var(--text-xs);
     font-weight: 700;
   }
 
@@ -335,12 +331,12 @@ import { COMPANY } from '../data/medisol';
   .privacy-index strong {
     margin-bottom: 8px;
     color: var(--blue-ink);
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
   }
 
   .privacy-index a {
     color: var(--muted);
-    font-size: 0.82rem;
+    font-size: var(--text-sm);
     line-height: 1.45;
     padding-block: 2px;
     text-decoration: none;
@@ -363,7 +359,7 @@ import { COMPANY } from '../data/medisol';
 
   .privacy-content h2 {
     margin-bottom: 20px;
-    font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+    font-size: clamp(1.55rem, 2.5vw, 2.15rem);
     letter-spacing: -0.03em;
   }
 
@@ -423,7 +419,7 @@ import { COMPANY } from '../data/medisol';
   .privacy-contact-card > strong {
     display: block;
     margin-bottom: 8px;
-    font-size: 1.05rem;
+    font-size: var(--text-lg);
   }
 
   .privacy-contact-card p {
@@ -457,7 +453,7 @@ import { COMPANY } from '../data/medisol';
     .privacy-mobile-index summary {
       padding: 14px 18px;
       color: var(--blue-ink);
-      font-size: 0.86rem;
+      font-size: var(--text-sm);
       font-weight: 700;
       cursor: pointer;
     }
@@ -474,7 +470,7 @@ import { COMPANY } from '../data/medisol';
     .privacy-mobile-index nav a {
       padding-block: 4px;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: var(--text-sm);
       text-decoration: none;
     }
   }

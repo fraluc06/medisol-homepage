@@ -8,6 +8,7 @@ const {
   description = "Medisol S.r.l. — Fornitura di sistemi per l'involucro edilizio dal 1980: profili in alluminio, Persiana Medisol, lamiere pressopiegate, fotovoltaico, policarbonato e zanzariere.",
   image = '/images/og-medisol.jpg',
   imageAlt = 'Disegno architettonico e persiana in alluminio Medisol',
+  noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -21,6 +22,7 @@ const ogImageURL = new URL(image, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalURL} />
 
     <meta property="og:type" content="website" />

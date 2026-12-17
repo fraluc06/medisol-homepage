@@ -88,7 +88,7 @@ export const ALUMINUM_SYSTEMS = [
   {
     slug: 'allco-5',
     code: '03',
-    name: 'ALLCO 5',
+    name: 'ALL.CO 5',
     category: 'Sistema a battente giunto aperto',
     shortSpec: 'Lega 6060 T6 · Classe 4 / E900 / C5',
     summary:
@@ -204,7 +204,7 @@ export const PRODUCT_LINES = [
   },
   {
     title: 'Sistemi ALL.CO',
-    subtitle: 'TEC 72 · HT80 · ALLCO 5 · HT160S · HT SLIDE · EXPORT 60S',
+    subtitle: 'TEC 72 · HT80 · ALL.CO 5 · HT160S · HT SLIDE · EXPORT 60S',
     description:
       'Profili estrusi a taglio termico e giunto aperto per finestre, portefinestre e facciate, con accessori originali a magazzino.',
     href: '/sistemi',
@@ -251,7 +251,7 @@ export const PRODUCT_LINES = [
 
 export const CATALOGS = [
   {
-    title: 'ALL.CO TEC 72 — Catalogo tecnico',
+    title: 'ALL.CO TEC 72 · Catalogo tecnico',
     category: 'Sistemi ALL.CO S.p.A.',
     type: 'battente',
     typeLabel: 'Battente · Taglio Termico',
@@ -259,7 +259,7 @@ export const CATALOGS = [
     url: '/pdf/TEC72_MEDISOL.pdf',
   },
   {
-    title: 'ALL.CO HT80 — Catalogo tecnico',
+    title: 'ALL.CO HT80 · Catalogo tecnico',
     category: 'Sistemi ALL.CO S.p.A.',
     type: 'battente',
     typeLabel: 'Battente · Taglio Termico',
@@ -267,7 +267,7 @@ export const CATALOGS = [
     url: '/pdf/HT80_MEDISOL.pdf',
   },
   {
-    title: 'ALL.CO 5 — Catalogo tecnico',
+    title: 'ALL.CO 5 · Catalogo tecnico',
     category: 'Sistemi ALL.CO S.p.A.',
     type: 'battente',
     typeLabel: 'Battente · Giunto Aperto',
@@ -275,7 +275,7 @@ export const CATALOGS = [
     url: '/pdf/ALLCO5_MEDISOL.pdf',
   },
   {
-    title: 'ALL.CO HT160S — Catalogo tecnico',
+    title: 'ALL.CO HT160S · Catalogo tecnico',
     category: 'Sistemi ALL.CO S.p.A.',
     type: 'scorrevole',
     typeLabel: 'Scorrevole · Alzante',
@@ -283,7 +283,7 @@ export const CATALOGS = [
     url: '/pdf/HT160S_MEDISOL.pdf',
   },
   {
-    title: 'ALL.CO HT SLIDE — Catalogo tecnico',
+    title: 'ALL.CO HT SLIDE · Catalogo tecnico',
     category: 'Sistemi ALL.CO S.p.A.',
     type: 'scorrevole',
     typeLabel: 'Scorrevole · Alzante',
@@ -291,7 +291,7 @@ export const CATALOGS = [
     url: '/pdf/HTSLIDE_MEDISOL.pdf',
   },
   {
-    title: 'ALL.CO EXPORT 60S — Catalogo tecnico',
+    title: 'ALL.CO EXPORT 60S · Catalogo tecnico',
     category: 'Sistemi ALL.CO S.p.A.',
     type: 'scorrevole',
     typeLabel: 'Scorrevole',

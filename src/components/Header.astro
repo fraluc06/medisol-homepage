@@ -62,7 +62,6 @@ const isProductsActive =
           <button
             type="button"
             class={isProductsActive ? 'nav-link nav-dropdown__trigger is-active' : 'nav-link nav-dropdown__trigger'}
-            aria-haspopup="true"
             aria-expanded="false"
             aria-controls="products-submenu"
             data-dropdown-trigger
@@ -134,6 +133,7 @@ const isProductsActive =
   const closeMobileMenu = () => {
     if (!toggle || !menu) return;
     toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Apri menu di navigazione');
     menu.classList.remove('is-open');
   };
 
@@ -147,6 +147,7 @@ const isProductsActive =
     toggle.addEventListener('click', () => {
       const open = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!open));
+      toggle.setAttribute('aria-label', open ? 'Apri menu di navigazione' : 'Chiudi menu di navigazione');
       menu.classList.toggle('is-open', !open);
     });
 
