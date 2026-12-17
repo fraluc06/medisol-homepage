@@ -18,7 +18,7 @@ const { sys, prevSys, nextSys } = Astro.props;
 ---
 
 <BaseLayout
-  title={`medisol - ${sys.name}`}
+  title={`Medisol - ${sys.name}`}
   description={sys.summary}
 >
   <section class="page-banner">
@@ -78,6 +78,36 @@ const { sys, prevSys, nextSys } = Astro.props;
             }
           </tbody>
         </table>
+
+        <details class="spec-glossary">
+          <summary>Come leggere i dati</summary>
+          <dl>
+            <div>
+              <dt>Uf</dt>
+              <dd>Trasmittanza termica del telaio, in W/m²K.</dd>
+            </div>
+            <div>
+              <dt>Uw</dt>
+              <dd>Trasmittanza termica del serramento completo, in W/m²K.</dd>
+            </div>
+            <div>
+              <dt>W/m²K</dt>
+              <dd>Watt per metro quadro per kelvin: unità della trasmittanza termica.</dd>
+            </div>
+            <div>
+              <dt>Classe 4 · E1050 · C5</dt>
+              <dd>Classi di permeabilità all’aria, tenuta all’acqua e resistenza al vento.</dd>
+            </div>
+            <div>
+              <dt>A3 · E4 · V3</dt>
+              <dd>Classi di tenuta secondo la norma UNI 7979.</dd>
+            </div>
+            <div>
+              <dt>dB</dt>
+              <dd>Decibel: unità del potere fonoisolante.</dd>
+            </div>
+          </dl>
+        </details>
       </div>
 
       {
@@ -204,6 +234,50 @@ const { sys, prevSys, nextSys } = Astro.props;
   .sys-summary {
     color: var(--muted);
     font-size: var(--text-lg);
+  }
+
+  .spec-glossary {
+    margin-top: 1rem;
+    border: 1px solid var(--line);
+    background: #ffffff;
+  }
+
+  .spec-glossary summary {
+    padding: 0.75rem 1rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--blue);
+    cursor: pointer;
+  }
+
+  .spec-glossary summary:hover {
+    color: var(--blue-dark);
+  }
+
+  .spec-glossary dl {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0.9rem 1rem 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .spec-glossary dl div {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .spec-glossary dt {
+    font-size: var(--text-sm);
+    font-weight: 800;
+    color: var(--blue-ink);
+  }
+
+  .spec-glossary dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--muted);
   }
 
   .highlights-list {
@@ -375,6 +449,11 @@ const { sys, prevSys, nextSys } = Astro.props;
   }
 
   @media (max-width: 640px) {
+    .spec-glossary dl div {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+
     .brochure-block__actions .btn {
       flex: 1 1 100%;
     }
