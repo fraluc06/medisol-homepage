@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ExternalLink } from '@lucide/astro';
+import { ExternalLink, Mail } from '@lucide/astro';
 import { Image, getImage } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import { ALUMINUM_SYSTEMS, COMPANY, PRODUCT_LINES } from '../data/medisol';
@@ -28,7 +28,7 @@ const persianaSwatches = await Promise.all(
 );
 ---
 
-<BaseLayout title="Medisol - Home">
+<BaseLayout title="Medisol — Home">
   <!-- Full-Bleed Architectural Hero: mpb1.jpg background with crisp squared left panel -->
   <section class="hero">
     <Image
@@ -47,7 +47,7 @@ const persianaSwatches = await Promise.all(
       <div class="hero-card">
         <h1>Sistemi in alluminio per l’involucro edilizio.</h1>
         <p class="hero-lead">
-            Profili in alluminio per serramenti e fotovoltaico, accessori, lamiere in alluminio e acciaio inox pressopiegate, policarbonato e zanzariere. Dal 1980 al fianco di serramentisti e progettisti.
+          Dal 1980 al fianco di serramentisti e progettisti: profili in alluminio per serramenti e fotovoltaico, accessori, lamiere in alluminio e acciaio inox pressopiegate, policarbonato e zanzariere.
         </p>
         <div class="hero-actions">
           <a
@@ -221,6 +221,34 @@ const persianaSwatches = await Promise.all(
     </div>
   </section>
 
+  <!-- Compact contact closing band (B2B only) -->
+  <section class="home-contact" aria-labelledby="home-contact-title">
+    <div class="container home-contact__inner">
+      <div class="home-contact__copy">
+        <h2 id="home-contact-title">Disponibilità, listini e informazioni tecniche</h2>
+        <p>
+          Fornitura dedicata a serramentisti, rivenditori e imprese: scrivi per disponibilità di magazzino o per accedere all’Area Riservata.
+        </p>
+      </div>
+      <div class="home-contact__actions">
+        <a class="btn btn--primary" href={`mailto:${COMPANY.email}`}>
+          <Mail size={16} aria-hidden="true" />
+          <span>{COMPANY.email}</span>
+        </a>
+        <a class="btn btn--outline" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" size={16} />
+          <span>WhatsApp</span>
+          <ExternalLink size={14} aria-hidden="true" />
+          <span class="sr-only"> (si apre in una nuova scheda)</span>
+        </a>
+        <a class="btn btn--outline" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+          <span>Area Riservata</span>
+          <ExternalLink size={14} aria-hidden="true" />
+          <span class="sr-only"> (si apre in una nuova scheda)</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <script is:inline>
@@ -728,6 +756,40 @@ const persianaSwatches = await Promise.all(
       border-right: none;
       border-bottom: 1px solid var(--line);
     }
+  }
+
+  .home-contact {
+    padding-block: clamp(2rem, 4vw, 3rem);
+    background: var(--page);
+    border-top: 4px solid var(--blue);
+  }
+
+  .home-contact__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+  }
+
+  .home-contact__copy {
+    max-width: 58ch;
+  }
+
+  .home-contact__copy h2 {
+    margin-bottom: 0.4rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  }
+
+  .home-contact__copy p {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .home-contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
   }
 
   @media (max-width: 420px) {

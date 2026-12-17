@@ -18,7 +18,7 @@ const privacySections = [
 ---
 
 <BaseLayout
-  title="Medisol - Informativa privacy"
+  title="Medisol — Informativa privacy"
   description="Informativa sul trattamento dei dati personali ai sensi del GDPR per gli utenti del sito Medisol e per chi contatta Medisol."
 >
   <section class="page-banner privacy-hero">
@@ -42,13 +42,17 @@ const privacySections = [
       <details class="privacy-mobile-index">
         <summary>Indice dell’informativa</summary>
         <nav aria-label="Indice dell’informativa mobile">
-          {privacySections.map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
+          {privacySections.map((section, index) => (
+            <a href={`#${section.id}`} aria-current={index === 0 ? 'location' : undefined}>{section.label}</a>
+          ))}
         </nav>
       </details>
 
       <aside class="privacy-index" aria-label="Indice dell’informativa">
         <strong>In questa pagina</strong>
-        {privacySections.map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
+        {privacySections.map((section, index) => (
+          <a href={`#${section.id}`} aria-current={index === 0 ? 'location' : undefined}>{section.label}</a>
+        ))}
       </aside>
 
       <article class="privacy-content">
@@ -282,6 +286,58 @@ const privacySections = [
   </div>
 </BaseLayout>
 
+<script is:inline>
+  const privacyLinks = document.querySelectorAll(
+    '.privacy-index a[href^="#"], .privacy-mobile-index a[href^="#"]'
+  );
+  const privacySections = Array.from(document.querySelectorAll('.privacy-content section[id]'));
+
+  if (privacyLinks.length && privacySections.length) {
+    const header = document.querySelector('.site-header');
+    let ticking = false;
+
+    const updatePrivacyIndex = () => {
+      ticking = false;
+      const headerHeight = header ? header.getBoundingClientRect().height : 88;
+      const threshold = headerHeight + 72;
+      let activeId = privacySections[0].id;
+
+      for (const section of privacySections) {
+        if (section.getBoundingClientRect().top <= threshold) {
+          activeId = section.id;
+        }
+      }
+
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        activeId = privacySections[privacySections.length - 1].id;
+      }
+
+      privacyLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === `#${activeId}`;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    const requestIndexUpdate = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updatePrivacyIndex);
+    };
+
+    updatePrivacyIndex();
+    window.addEventListener('scroll', requestIndexUpdate, { passive: true });
+    window.addEventListener('resize', requestIndexUpdate);
+    window.addEventListener('hashchange', requestIndexUpdate);
+  }
+</script>
+
 <style>
   .privacy-hero h1 {
     margin-top: 0.75rem;
@@ -300,14 +356,14 @@ const privacySections = [
   }
 
   .privacy-main {
-    padding-block: clamp(64px, 8vw, 110px);
+    padding-block: clamp(4rem, 8vw, 6.875rem);
     background: var(--page);
   }
 
   .privacy-layout {
     display: grid;
-    grid-template-columns: 240px minmax(0, 720px);
-    gap: clamp(44px, 7vw, 90px);
+    grid-template-columns: 15rem minmax(0, 45rem);
+    gap: clamp(2.75rem, 7vw, 5.625rem);
     justify-content: space-between;
   }
 
@@ -317,19 +373,19 @@ const privacySections = [
 
   .privacy-index {
     position: sticky;
-    top: 118px;
+    top: calc(var(--header-height) + 1.875rem);
     display: flex;
     align-self: start;
     flex-direction: column;
-    gap: 10px;
-    padding: 24px;
+    gap: 0.625rem;
+    padding: 1.5rem;
     border: 1px solid var(--line);
     border-radius: 0;
     background: var(--surface);
   }
 
   .privacy-index strong {
-    margin-bottom: 8px;
+    margin-bottom: 0.5rem;
     color: var(--blue-ink);
     font-size: var(--text-xs);
   }
@@ -338,7 +394,7 @@ const privacySections = [
     color: var(--muted);
     font-size: var(--text-sm);
     line-height: 1.45;
-    padding-block: 2px;
+    padding-block: 0.125rem;
     text-decoration: none;
     transition: color 180ms ease;
   }
@@ -347,24 +403,32 @@ const privacySections = [
     color: var(--blue);
   }
 
+  .privacy-index a.is-active,
+  .privacy-index a[aria-current],
+  .privacy-mobile-index nav a.is-active,
+  .privacy-mobile-index nav a[aria-current] {
+    color: var(--blue);
+    font-weight: 700;
+  }
+
   .privacy-content section {
-    scroll-margin-top: 110px;
+    scroll-margin-top: calc(var(--header-height) + 1.375rem);
   }
 
   .privacy-content section + section {
-    margin-top: 52px;
-    padding-top: 52px;
+    margin-top: 3.25rem;
+    padding-top: 3.25rem;
     border-top: 1px solid var(--line);
   }
 
   .privacy-content h2 {
-    margin-bottom: 20px;
+    margin-bottom: 1.25rem;
     font-size: clamp(1.55rem, 2.5vw, 2.15rem);
     letter-spacing: -0.03em;
   }
 
   .privacy-content h3 {
-    margin: 28px 0 10px;
+    margin: 1.75rem 0 0.625rem;
     font-size: 1.15rem;
     letter-spacing: -0.02em;
   }
@@ -379,7 +443,7 @@ const privacySections = [
   }
 
   .privacy-content p + p {
-    margin-top: 14px;
+    margin-top: 0.875rem;
   }
 
   .privacy-content strong {
@@ -387,21 +451,21 @@ const privacySections = [
   }
 
   .privacy-content ul {
-    padding-left: 22px;
+    padding-left: 1.375rem;
   }
 
   .privacy-content li + li {
-    margin-top: 12px;
+    margin-top: 0.75rem;
   }
 
   .privacy-content a {
     color: var(--blue);
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: 0.1875rem;
   }
 
   .privacy-content code {
-    padding: 2px 6px;
+    padding: 0.125rem 0.375rem;
     border-radius: 0;
     color: var(--blue-ink);
     background: var(--blue-soft);
@@ -409,8 +473,8 @@ const privacySections = [
   }
 
   .privacy-contact-card {
-    margin-top: 16px;
-    padding: 22px 24px;
+    margin-top: 1rem;
+    padding: 1.375rem 1.5rem;
     border: 1px solid var(--line);
     border-radius: 0;
     background: var(--surface);
@@ -418,7 +482,7 @@ const privacySections = [
 
   .privacy-contact-card > strong {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 0.5rem;
     font-size: var(--text-lg);
   }
 
@@ -427,8 +491,8 @@ const privacySections = [
   }
 
   .privacy-note {
-    margin: 20px 0 0;
-    padding: 18px 22px;
+    margin: 1.25rem 0 0;
+    padding: 1.125rem 1.375rem;
     border-left: 4px solid var(--yellow);
     border-radius: 0;
     background: var(--surface);
@@ -437,7 +501,7 @@ const privacySections = [
   @media (max-width: 900px) {
     .privacy-layout {
       grid-template-columns: minmax(0, 1fr);
-      gap: 32px;
+      gap: 2rem;
     }
 
     .privacy-index {
@@ -451,7 +515,7 @@ const privacySections = [
     }
 
     .privacy-mobile-index summary {
-      padding: 14px 18px;
+      padding: 0.875rem 1.125rem;
       color: var(--blue-ink);
       font-size: var(--text-sm);
       font-weight: 700;
@@ -461,14 +525,14 @@ const privacySections = [
     .privacy-mobile-index nav {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding: 0 18px 16px;
+      gap: 0.375rem;
+      padding: 0 1.125rem 1rem;
       border-top: 1px solid var(--line);
-      padding-top: 12px;
+      padding-top: 0.75rem;
     }
 
     .privacy-mobile-index nav a {
-      padding-block: 4px;
+      padding-block: 0.25rem;
       color: var(--muted);
       font-size: var(--text-sm);
       text-decoration: none;
@@ -477,8 +541,8 @@ const privacySections = [
 
   @media (max-width: 600px) {
     .privacy-content section + section {
-      margin-top: 40px;
-      padding-top: 40px;
+      margin-top: 2.5rem;
+      padding-top: 2.5rem;
     }
   }
 </style>
