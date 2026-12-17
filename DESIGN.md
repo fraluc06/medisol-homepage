@@ -1,5 +1,5 @@
 ---
-name: Medisol S.r.l.
+name: Medisol
 description: Sistemi in alluminio per l'involucro edilizio dal 1980 — Portale istituzionale e catalogo tecnico B2B.
 colors:
   cobalt-blue: "#1d57a5"
@@ -107,7 +107,7 @@ components:
     padding: "1.75rem"
 ---
 
-# Design System: Medisol S.r.l.
+# Design System: Medisol
 
 ## Overview
 

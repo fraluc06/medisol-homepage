@@ -18,15 +18,15 @@ const privacySections = [
 ---
 
 <BaseLayout
-  title="medisol - Privacy Policy"
-  description="Informativa sul trattamento dei dati personali ai sensi del GDPR per gli utenti del sito Medisol e per chi contatta Medisol S.r.l."
+  title="Medisol - Informativa privacy"
+  description="Informativa sul trattamento dei dati personali ai sensi del GDPR per gli utenti del sito Medisol e per chi contatta Medisol."
 >
   <section class="page-banner privacy-hero">
     <div class="container">
       <nav class="breadcrumb" aria-label="Percorso">
         <a href="/">Home</a>
         <span aria-hidden="true">/</span>
-        <span>Privacy Policy</span>
+        <span>Informativa privacy</span>
       </nav>
       <h1>Informativa sul trattamento dei dati personali</h1>
       <p>
@@ -56,10 +56,10 @@ const privacySections = [
           <h2>1. Titolare del trattamento</h2>
           <p>Il titolare del trattamento dei dati personali è:</p>
           <div class="privacy-contact-card">
-            <strong>Medisol S.r.l.</strong>
+            <strong>{COMPANY.name}</strong>
             <p>
-              Sede e stabilimento: {COMPANY.address}, 03039 Sora (FR), Italia<br />
-              P. IVA {COMPANY.piva} · REA {COMPANY.rea} · Capitale sociale {COMPANY.shareCapital}<br />
+              Sede e stabilimento: {COMPANY.address}, {COMPANY.city}<br />
+              P. IVA {COMPANY.piva} · C.F. {COMPANY.fiscalCode} · REA {COMPANY.rea} · Capitale sociale {COMPANY.shareCapital}<br />
               Email: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
             </p>
           </div>

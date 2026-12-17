@@ -8,8 +8,8 @@ const scorrevoleCount = CATALOGS.filter((catalog) => catalog.type === 'scorrevol
 ---
 
 <BaseLayout
-  title="medisol - Cataloghi"
-  description="Documentazione tecnica, brochure e cataloghi PDF dei sistemi in alluminio distribuiti da Medisol S.r.l."
+  title="Medisol - Cataloghi"
+  description="Documentazione tecnica, brochure e cataloghi PDF dei sistemi in alluminio distribuiti da Medisol."
 >
   <section class="page-banner">
     <div class="container">
@@ -28,18 +28,18 @@ const scorrevoleCount = CATALOGS.filter((catalog) => catalog.type === 'scorrevol
       <div class="catalog-toolbar">
         <div class="catalog-filters" role="group" aria-label="Filtra cataloghi per tipologia">
           <button type="button" class="filter-btn is-active" data-catalog-filter="all" aria-pressed="true">
-            Tutti ({CATALOGS.length})
+            Tutti (<span data-filter-count="all">{CATALOGS.length}</span>)
           </button>
           <button type="button" class="filter-btn" data-catalog-filter="battente" aria-pressed="false">
-            Battente ({battenteCount})
+            Battente (<span data-filter-count="battente">{battenteCount}</span>)
           </button>
           <button type="button" class="filter-btn" data-catalog-filter="scorrevole" aria-pressed="false">
-            Scorrevole ({scorrevoleCount})
+            Scorrevole (<span data-filter-count="scorrevole">{scorrevoleCount}</span>)
           </button>
         </div>
-        <div class="catalog-search">
-          <label class="sr-only" for="catalog-search">Cerca catalogo per nome o sistema</label>
-          <input id="catalog-search" type="search" placeholder="Cerca catalogo…" data-catalog-search />
+        <div class="catalog-search" role="search">
+          <label class="catalog-search__label" for="catalog-search">Cerca</label>
+          <input id="catalog-search" type="search" placeholder="Catalogo o sistema…" data-catalog-search />
         </div>
         <p class="catalog-note">
           <strong>Listini riservati ai clienti Medisol.</strong>
@@ -86,17 +86,35 @@ const scorrevoleCount = CATALOGS.filter((catalog) => catalog.type === 'scorrevol
   const catalogEmpty = document.querySelector('[data-catalog-empty]');
   let selectedType = 'all';
 
+  const normalizeSearch = (value) =>
+    value
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]/g, '');
+
   if (filterBtns.length && catalogCards.length) {
     const applyCatalogFilters = () => {
-      const query = (catalogSearch?.value || '').trim().toLowerCase();
+      const query = normalizeSearch(catalogSearch?.value || '');
+      const counts = { all: 0 };
       let visible = 0;
 
       catalogCards.forEach((card) => {
-        const typeMatch = selectedType === 'all' || card.getAttribute('data-catalog-type') === selectedType;
-        const textMatch = !query || card.textContent.toLowerCase().includes(query);
+        const type = card.getAttribute('data-catalog-type') || '';
+        const typeMatch = selectedType === 'all' || type === selectedType;
+        const textMatch = !query || normalizeSearch(card.textContent).includes(query);
+        if (textMatch) {
+          counts.all += 1;
+          counts[type] = (counts[type] || 0) + 1;
+        }
         const matches = typeMatch && textMatch;
         card.hidden = !matches;
         if (matches) visible += 1;
+      });
+
+      document.querySelectorAll('[data-filter-count]').forEach((el) => {
+        const key = el.getAttribute('data-filter-count');
+        el.textContent = counts[key] ?? 0;
       });
 
       if (catalogStatus) {
@@ -144,11 +162,21 @@ const scorrevoleCount = CATALOGS.filter((catalog) => catalog.type === 'scorrevol
   }
 
   .catalog-search {
-    flex: 0 1 240px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 0 1 300px;
+  }
+
+  .catalog-search__label {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--blue-ink);
   }
 
   .catalog-search input {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     min-height: 44px;
     padding: 0.55rem 0.8rem;
     font-family: var(--font);

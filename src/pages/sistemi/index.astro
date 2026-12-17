@@ -5,7 +5,7 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
 ---
 
 <BaseLayout
-  title="medisol - Sistemi in alluminio"
+  title="Medisol - Sistemi in alluminio"
   description="Profili in alluminio a taglio termico, scorrevoli e giunto aperto: Persiana Medisol, ALL.CO TEC 72, HT80, ALL.CO 5, HT160S, HT SLIDE ed EXPORT 60S."
 >
   <section class="page-banner">
@@ -43,9 +43,9 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
         </a>
       </div>
 
-      <div class="systems-toolbar">
-        <label class="sr-only" for="systems-search">Cerca sistema per nome o categoria</label>
-        <input id="systems-search" type="search" placeholder="Cerca sistema, serie o categoria…" data-systems-search />
+      <div class="systems-toolbar" role="search">
+        <label class="systems-search__label" for="systems-search">Cerca</label>
+        <input id="systems-search" type="search" placeholder="Sistema, serie o categoria…" data-systems-search />
         <p class="sr-only" role="status" aria-live="polite" data-systems-status></p>
       </div>
 
@@ -87,13 +87,20 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
   const systemsStatus = document.querySelector('[data-systems-status]');
   const systemsEmpty = document.querySelector('[data-systems-empty]');
 
+  const normalizeSearch = (value) =>
+    value
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]/g, '');
+
   if (systemsSearch && systemCards.length) {
     const applySystemsSearch = () => {
-      const query = (systemsSearch.value || '').trim().toLowerCase();
+      const query = normalizeSearch(systemsSearch.value || '');
       let visible = 0;
 
       systemCards.forEach((card) => {
-        const matches = !query || card.textContent.toLowerCase().includes(query);
+        const matches = !query || normalizeSearch(card.textContent).includes(query);
         card.hidden = !matches;
         if (matches) visible += 1;
       });
@@ -138,6 +145,12 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
     align-items: center;
     gap: 0.75rem 1rem;
     margin-bottom: 1.25rem;
+  }
+
+  .systems-search__label {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--blue-ink);
   }
 
   .systems-toolbar input {

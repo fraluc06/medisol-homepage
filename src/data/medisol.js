@@ -3,7 +3,7 @@ const foundingYear = 1980;
 const yearsOfService = currentYear - foundingYear;
 
 export const COMPANY = {
-  name: 'medisol s.r.l.',
+  name: 'MEDISOL - S.R.L.',
   shortName: 'Medisol',
   tagline: "Fornitura di sistemi per l'involucro edilizio",
   foundingYear,
@@ -13,7 +13,10 @@ export const COMPANY = {
   address: 'Via dell’Industria, snc',
   city: '03039 Sora (FR) — Italia',
   piva: '00604400606',
-  rea: 'FR 71919',
+  fiscalCode: '00604400606',
+  vatEu: 'IT00604400606',
+  rea: '71919',
+  reaOffice: 'Camera di Commercio di Frosinone (FR)',
   shareCapital: '€ 51.084,00 i.v.',
   warehouseHoursShort: 'Lun–Ven 08:00–13:00 / 14:00–17:00 · Sab–Dom chiuso',
   openingHours: [

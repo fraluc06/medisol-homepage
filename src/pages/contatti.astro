@@ -6,8 +6,8 @@ import { COMPANY } from '../data/medisol';
 ---
 
 <BaseLayout
-  title="medisol - Contatti"
-  description="Sede e stabilimento Medisol S.r.l. a Sora (FR): orari, recapiti WhatsApp ed email e accesso all’Area Riservata B2B."
+  title="Medisol - Contatti"
+  description="Sede e stabilimento Medisol a Sora (FR): orari, recapiti WhatsApp ed email e accesso all’Area Riservata B2B."
 >
   <section class="page-banner">
     <div class="container">
@@ -52,7 +52,7 @@ import { COMPANY } from '../data/medisol';
             </td>
           </tr>
           <tr>
-            <th>WhatsApp</th>
+            <th>Messaggi</th>
             <td>
               <div class="wa-cell">
                 <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
@@ -76,12 +76,24 @@ import { COMPANY } from '../data/medisol';
             </td>
           </tr>
           <tr>
-            <th>Partita IVA</th>
-            <td>{COMPANY.piva}</td>
+            <th>P. IVA</th>
+            <td class="tabular">{COMPANY.piva}</td>
+          </tr>
+          <tr>
+            <th>Codice fiscale</th>
+            <td class="tabular">{COMPANY.fiscalCode}</td>
+          </tr>
+          <tr>
+            <th>VAT europeo</th>
+            <td class="tabular">{COMPANY.vatEu}</td>
           </tr>
           <tr>
             <th>REA</th>
-            <td>{COMPANY.rea}</td>
+            <td class="tabular">{COMPANY.rea}</td>
+          </tr>
+          <tr>
+            <th>Camera di Commercio</th>
+            <td>{COMPANY.reaOffice}</td>
           </tr>
           <tr>
             <th>Capitale sociale</th>
@@ -144,7 +156,7 @@ import { COMPANY } from '../data/medisol';
         <div class="map-frame" data-map-container>
           <div class="map-placeholder" data-map-placeholder>
             <p class="map-placeholder__addr">
-              <strong>Medisol S.r.l.</strong> — {COMPANY.address}, {COMPANY.city}
+              <strong>{COMPANY.name}</strong> — {COMPANY.address}, {COMPANY.city}
             </p>
             <p class="map-placeholder__notice">
               La mappa interattiva è fornita da Google Maps: caricandola acconsenti alla trasmissione
@@ -208,7 +220,7 @@ import { COMPANY } from '../data/medisol';
       const src = mapLoadBtn.getAttribute('data-map-src');
       if (!src) return;
       const iframe = document.createElement('iframe');
-      iframe.title = "Mappa sede Medisol S.r.l. — Via dell'Industria, Sora (FR)";
+      iframe.title = "Mappa sede Medisol — Via dell'Industria, Sora (FR)";
       iframe.src = src;
       iframe.referrerPolicy = 'no-referrer-when-downgrade';
       iframe.allowFullscreen = true;

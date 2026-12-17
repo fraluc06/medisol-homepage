@@ -28,7 +28,7 @@ const persianaSwatches = await Promise.all(
 );
 ---
 
-<BaseLayout title="medisol - Home Page">
+<BaseLayout title="Medisol - Home">
   <!-- Full-Bleed Architectural Hero: mpb1.jpg background with crisp squared left panel -->
   <section class="hero">
     <Image
@@ -75,7 +75,7 @@ const persianaSwatches = await Promise.all(
               </dd>
             </div>
             <div>
-              <dt>Magazzino Sora (FR) &amp; Info rapide</dt>
+              <dt>Magazzino Sora (FR) e orari</dt>
               <dd class="hero-panel__inline">
                 <span>{COMPANY.warehouseHoursShort} ·</span>
                 <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
@@ -212,16 +212,6 @@ const persianaSwatches = await Promise.all(
     </div>
   </section>
 
-  <!-- Compact Warehouse Operational Notice (avoids duplicating Footer contact boxes) -->
-  <section class="warehouse-strip">
-    <div class="container warehouse-strip__inner">
-      <div>
-        <strong>Magazzino Sora (FR) — {COMPANY.address}</strong>
-        <span> · Carico e scarico merci: {COMPANY.warehouseHoursShort}.</span>
-      </div>
-      <a class="btn btn--outline" href="/contatti">Sede e contatti <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
 </BaseLayout>
 
 <script is:inline>
@@ -664,30 +654,6 @@ const persianaSwatches = await Promise.all(
 
   .line-card__link:hover {
     color: var(--blue);
-  }
-
-  /* Warehouse Strip */
-  .warehouse-strip {
-    background: #ffffff;
-    padding-block: 1.25rem;
-  }
-
-  .warehouse-strip__inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem 1.5rem;
-    padding: 1.25rem 1.5rem;
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--blue);
-    background: var(--surface);
-    font-size: var(--text-sm);
-    color: var(--muted);
-  }
-
-  .warehouse-strip__inner strong {
-    color: var(--blue-ink);
   }
 
   @media (max-width: 1100px) {
