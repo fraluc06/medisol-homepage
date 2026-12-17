@@ -43,10 +43,15 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
         </a>
       </div>
 
+      <div class="systems-head">
+        <h2>Sistemi ALL.CO</h2>
+        <p class="systems-count tabular" role="status" aria-live="polite" data-systems-status>{ALUMINUM_SYSTEMS.length} sistemi ALL.CO</p>
+      </div>
+
       <div class="systems-toolbar" role="search">
         <label class="systems-search__label" for="systems-search">Cerca</label>
-        <input id="systems-search" type="search" placeholder="Sistema, serie o categoria…" data-systems-search />
-        <p class="sr-only" role="status" aria-live="polite" data-systems-status></p>
+        <input id="systems-search" type="search" placeholder="Cerca tra i sistemi ALL.CO…" data-systems-search />
+        <button type="button" class="search-reset" data-systems-reset hidden>Azzera</button>
       </div>
 
       <div class="systems-grid">
@@ -60,9 +65,10 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
                   <p class="sys-card__cat">{sys.category}</p>
                 </div>
               </div>
+              <p class="sys-card__short tabular">{sys.shortSpec}</p>
               <p class="sys-card__desc">{sys.summary}</p>
               <ul class="sys-card__specs tabular">
-                {sys.specs.slice(0, 4).map((s) => (
+                {sys.specs.slice(0, 2).map((s) => (
                   <li>
                     <span>{s.label}</span>
                     <strong>{s.value}</strong>
@@ -76,7 +82,14 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
           ))
         }
       </div>
-      <p class="systems-empty" data-systems-empty hidden>Nessun sistema corrisponde alla ricerca.</p>
+      <p class="systems-empty" data-systems-empty hidden>
+        Nessun sistema ALL.CO corrisponde alla ricerca. La Persiana Medisol ha un sito dedicato:
+        <a class="inline-link" href={COMPANY.persianaSiteUrl} target="_blank" rel="noopener noreferrer">
+          persiana.medisol.it
+          <ExternalLink size={13} aria-hidden="true" />
+          <span class="sr-only"> (si apre in una nuova scheda)</span>
+        </a>.
+      </p>
     </div>
   </section>
 </BaseLayout>
@@ -86,6 +99,7 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
   const systemCards = document.querySelectorAll('.systems-grid .sys-card');
   const systemsStatus = document.querySelector('[data-systems-status]');
   const systemsEmpty = document.querySelector('[data-systems-empty]');
+  const systemsReset = document.querySelector('[data-systems-reset]');
 
   const normalizeSearch = (value) =>
     value
@@ -107,14 +121,21 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
 
       if (systemsStatus) {
         systemsStatus.textContent = !query
-          ? ''
+          ? `${systemCards.length} sistemi ALL.CO`
           : visible === 1
-            ? '1 sistema trovato'
-            : `${visible} sistemi trovati`;
+            ? '1 sistema ALL.CO trovato'
+            : `${visible} sistemi ALL.CO trovati`;
       }
 
+      if (systemsReset) systemsReset.hidden = !query;
       if (systemsEmpty) systemsEmpty.hidden = !(query && visible === 0);
     };
+
+    systemsReset?.addEventListener('click', () => {
+      systemsSearch.value = '';
+      applySystemsSearch();
+      systemsSearch.focus();
+    });
 
     systemsSearch.addEventListener('input', applySystemsSearch);
   }
@@ -136,6 +157,26 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
 
   .persiana-highlight p {
     margin-top: 0.5rem;
+    color: var(--muted);
+  }
+
+  .systems-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .systems-head h2 {
+    margin: 0;
+  }
+
+  .systems-count {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 700;
     color: var(--muted);
   }
 
@@ -207,6 +248,17 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--blue);
+  }
+
+  .sys-card__short {
+    margin: 0;
+    padding: 0.55rem 0.7rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--blue-ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
   }
 
   .sys-card__desc {

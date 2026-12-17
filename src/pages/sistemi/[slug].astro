@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Download, ExternalLink, FileText } from '@lucide/astro';
-import { ALUMINUM_SYSTEMS } from '../../data/medisol';
+import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
 
 export function getStaticPaths() {
   return ALUMINUM_SYSTEMS.map((sys, index) => ({
@@ -96,11 +96,23 @@ const { sys, prevSys, nextSys } = Astro.props;
             </div>
             <div>
               <dt>Classe 4 · E1050 · C5</dt>
-              <dd>Classi di permeabilità all’aria, tenuta all’acqua e resistenza al vento.</dd>
+              <dd>Classi di permeabilità all’aria, tenuta all’acqua e resistenza al vento. Altri sistemi usano codifiche come E900, 8A, B3 o A4.</dd>
             </div>
             <div>
-              <dt>A3 · E4 · V3</dt>
-              <dd>Classi di tenuta secondo la norma UNI 7979.</dd>
+              <dt>Taglio termico</dt>
+              <dd>Barriera isolante in poliammide interposta tra la parte interna ed esterna del profilo, per ridurre le dispersioni di calore.</dd>
+            </div>
+            <div>
+              <dt>Camera europea</dt>
+              <dd>Camera del profilo che alloggia accessori e ferramenta di tipo europeo; la misura può variare (es. Aria 12).</dd>
+            </div>
+            <div>
+              <dt>Giunto aperto</dt>
+              <dd>Accostamento tra anta e telaio in cui i profili non si sovrappongono; tipico di ALL.CO 5, con doppia battuta e guarnizione centrale.</dd>
+            </div>
+            <div>
+              <dt>Nodo centrale</dt>
+              <dd>Punto d’incontro tra i due telai o le due ante al centro dell’apertura.</dd>
             </div>
             <div>
               <dt>dB</dt>
@@ -108,6 +120,24 @@ const { sys, prevSys, nextSys } = Astro.props;
             </div>
           </dl>
         </details>
+
+        <p class="sys-contact">
+          Per disponibilità e condizioni commerciali scrivi a{' '}
+          <a class="inline-link" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`Richiesta disponibilità ${sys.name}`)}`}>
+            {COMPANY.email}
+          </a>{' '}
+          oppure su{' '}
+          <a
+            class="inline-link"
+            href={`${COMPANY.whatsappHref}?text=${encodeURIComponent(`Buongiorno, vorrei informazioni sulla disponibilità del sistema ${sys.name}.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+            <ExternalLink size={13} aria-hidden="true" />
+            <span class="sr-only"> (si apre in una nuova scheda)</span>
+          </a>.
+        </p>
       </div>
 
       {
@@ -264,7 +294,7 @@ const { sys, prevSys, nextSys } = Astro.props;
 
   .spec-glossary dl div {
     display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr);
+    grid-template-columns: 9.5rem minmax(0, 1fr);
     gap: 0.75rem;
   }
 
@@ -278,6 +308,26 @@ const { sys, prevSys, nextSys } = Astro.props;
     margin: 0;
     font-size: var(--text-sm);
     color: var(--muted);
+  }
+
+  .sys-contact {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .sys-contact a {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .sys-contact a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .highlights-list {

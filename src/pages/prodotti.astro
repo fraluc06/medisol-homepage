@@ -381,4 +381,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       grid-template-columns: 1fr;
     }
   }
+
+  @media (max-width: 760px) {
+    .anchor-bar__inner {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 1.25rem;
+      padding-block: 0.55rem;
+      scrollbar-width: thin;
+    }
+
+    .anchor-bar a {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding-block: 0.45rem;
+    }
+  }
 </style>

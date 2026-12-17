@@ -280,6 +280,25 @@ p {
   gap: 0.35rem;
 }
 
+.search-reset {
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--blue);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.search-reset:hover {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+
 /* Technical specification tables */
 .spec-table {
   width: 100%;

@@ -7,6 +7,7 @@ import logo from '../assets/images/medisol-logo.svg';
 const currentPath = Astro.url.pathname;
 
 const productLinks = [
+  { label: 'Tutti i prodotti', href: '/prodotti', external: false },
   { label: 'Sistemi in alluminio ALL.CO', href: '/sistemi', external: false },
   { label: 'Persiana Medisol', href: COMPANY.persianaSiteUrl, external: true },
   { label: 'Lamiere in alluminio', href: '/prodotti#lamiere', external: false },
@@ -22,7 +23,7 @@ const isProductsActive =
 
 <header class="site-header">
   <div class="container nav-bar">
-    <a class="brand" href="/" aria-label="Medisol Home Page">
+    <a class="brand" href="/" aria-label="Medisol — home">
       <Image
         src={logo}
         alt="Medisol"
@@ -50,26 +51,37 @@ const isProductsActive =
             type="button"
             class={isProductsActive ? 'nav-link nav-dropdown__trigger is-active' : 'nav-link nav-dropdown__trigger'}
             aria-expanded="false"
+            aria-haspopup="true"
             aria-controls="products-submenu"
             data-dropdown-trigger
           >
             <span>Prodotti</span>
+            {isProductsActive && <span class="sr-only"> (sezione corrente)</span>}
             <ChevronDown size={14} class="nav-chevron" aria-hidden="true" />
           </button>
           <ul id="products-submenu" class="nav-submenu" data-dropdown-menu>
             {
-              productLinks.map((sub) => (
-                <li>
-                  <a
-                    href={sub.href}
-                    target={sub.external ? '_blank' : undefined}
-                    rel={sub.external ? 'noopener noreferrer' : undefined}
-                  >
-                    {sub.label}
-                    {sub.external && <span class="sr-only"> (si apre in una nuova scheda)</span>}
-                  </a>
-                </li>
-              ))
+              productLinks.map((sub) => {
+                const isSubCurrent =
+                  sub.href === '/sistemi'
+                    ? currentPath.startsWith('/sistemi')
+                    : sub.href === '/prodotti'
+                      ? currentPath.startsWith('/prodotti')
+                      : false;
+                return (
+                  <li>
+                    <a
+                      href={sub.href}
+                      aria-current={isSubCurrent ? 'page' : undefined}
+                      target={sub.external ? '_blank' : undefined}
+                      rel={sub.external ? 'noopener noreferrer' : undefined}
+                    >
+                      {sub.label}
+                      {sub.external && <span class="sr-only"> (si apre in una nuova scheda)</span>}
+                    </a>
+                  </li>
+                );
+              })
             }
           </ul>
         </li>
@@ -129,14 +141,18 @@ const isProductsActive =
 <script is:inline>
   const toggle = document.querySelector('[data-nav-toggle]');
   const menu = document.querySelector('[data-nav-menu]');
+  const header = document.querySelector('.site-header');
   const dropdown = document.querySelector('[data-dropdown]');
   const dropdownTrigger = document.querySelector('[data-dropdown-trigger]');
 
-  const closeMobileMenu = () => {
+  const closeMobileMenu = ({ restoreFocus = false } = {}) => {
     if (!toggle || !menu) return;
+    const wasOpen = menu.classList.contains('is-open');
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Apri menu di navigazione');
     menu.classList.remove('is-open');
+    document.body.classList.remove('nav-open');
+    if (restoreFocus && wasOpen) toggle.focus();
   };
 
   const closeDropdown = () => {
@@ -148,9 +164,22 @@ const isProductsActive =
   if (toggle && menu) {
     toggle.addEventListener('click', () => {
       const open = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!open));
-      toggle.setAttribute('aria-label', open ? 'Apri menu di navigazione' : 'Chiudi menu di navigazione');
-      menu.classList.toggle('is-open', !open);
+      const nextOpen = !open;
+      toggle.setAttribute('aria-expanded', String(nextOpen));
+      toggle.setAttribute('aria-label', nextOpen ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione');
+      menu.classList.toggle('is-open', nextOpen);
+      document.body.classList.toggle('nav-open', nextOpen);
+      if (nextOpen) {
+        const firstLink = menu.querySelector('a');
+        if (firstLink) firstLink.focus();
+      }
+    });
+
+    header?.addEventListener('focusout', (e) => {
+      if (!menu.classList.contains('is-open')) return;
+      const next = e.relatedTarget;
+      if (next instanceof Node && header.contains(next)) return;
+      closeMobileMenu();
     });
 
     menu.querySelectorAll('a').forEach((link) => {
@@ -189,8 +218,17 @@ const isProductsActive =
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      const menuOpen = menu?.classList.contains('is-open') ?? false;
+      const focusInMenu = (menu?.contains(document.activeElement) ?? false) || (menuOpen && toggle === document.activeElement);
+      const dropdownOpen = dropdownTrigger?.getAttribute('aria-expanded') === 'true';
+      const focusInDropdown = dropdown?.contains(document.activeElement) ?? false;
       closeDropdown();
       closeMobileMenu();
+      if (menuOpen && focusInMenu) {
+        toggle?.focus();
+      } else if (dropdownOpen && focusInDropdown) {
+        dropdownTrigger?.focus();
+      }
     }
   });
 
@@ -399,6 +437,7 @@ const isProductsActive =
   }
 
   .nav-cta {
+    min-height: 44px;
     padding: 0.72rem 1.2rem;
     white-space: nowrap;
   }
@@ -423,6 +462,10 @@ const isProductsActive =
     background: var(--blue-ink);
   }
 
+  :global(body.nav-open) {
+    overflow: hidden;
+  }
+
   @media (max-width: 900px) {
     .nav-bar {
       gap: 0.75rem;
@@ -444,6 +487,9 @@ const isProductsActive =
       background: #ffffff;
       border-bottom: 2px solid var(--blue);
       padding: 1rem 1.25rem 1.5rem;
+      max-height: calc(100dvh - 88px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     .primary-nav.is-open {

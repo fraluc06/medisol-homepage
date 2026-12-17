@@ -65,7 +65,7 @@ const persianaSwatches = await Promise.all(
 
         <aside class="hero-panel" aria-label="Accesso B2B e informazioni rapide">
           <div class="hero-panel__head">
-            <h2>Portale B2B Serramentisti</h2>
+            <h2>Area Riservata</h2>
           </div>
           <dl class="hero-panel__facts tabular">
             <div>
@@ -106,21 +106,30 @@ const persianaSwatches = await Promise.all(
             decoding="async"
             data-persiana-img
           />
-          <div class="persiana-swatches" role="group" aria-label="Seleziona finitura Persiana Medisol">
-            {
-              persianaSwatches.map((swatch, index) => (
-                <button
-                  type="button"
-                  class={index === 0 ? 'swatch-btn is-active' : 'swatch-btn'}
-                  aria-pressed={index === 0 ? 'true' : 'false'}
-                  data-swatch-src={swatch.optimized.src}
-                  data-swatch-alt={swatch.alt}
-                >
-                  <span class="swatch-chip" style={`background: ${swatch.color};`} aria-hidden="true"></span>
-                  <span>{swatch.label}</span>
-                </button>
-              ))
-            }
+          <div class="persiana-finish">
+            <div class="persiana-swatches" role="group" aria-label="Seleziona finitura Persiana Medisol">
+              {
+                persianaSwatches.map((swatch, index) => (
+                  <button
+                    type="button"
+                    class={index === 0 ? 'swatch-btn is-active' : 'swatch-btn'}
+                    aria-pressed={index === 0 ? 'true' : 'false'}
+                    data-swatch-src={swatch.optimized.src}
+                    data-swatch-alt={swatch.alt}
+                  >
+                    <span class="swatch-chip" style={`background: ${swatch.color};`} aria-hidden="true"></span>
+                    <span>{swatch.label}</span>
+                  </button>
+                ))
+              }
+            </div>
+            <p class="persiana-finish-note">
+              Esempi di finitura. La gamma completa è nell’<a href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+                Area Riservata
+                <ExternalLink size={12} aria-hidden="true" />
+                <span class="sr-only"> (si apre in una nuova scheda)</span>
+              </a>.
+            </p>
           </div>
         </div>
 
@@ -444,11 +453,34 @@ const persianaSwatches = await Promise.all(
     transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  .persiana-finish {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+  }
+
   .persiana-swatches {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0.35rem;
-    margin-top: 0.75rem;
+  }
+
+  .persiana-finish-note {
+    margin: 0;
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .persiana-finish-note a {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .persiana-finish-note a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .swatch-btn {
