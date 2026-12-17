@@ -6,7 +6,7 @@ import { COMPANY } from '../data/medisol';
 ---
 
 <BaseLayout
-  title="Medisol - Contatti"
+  title="Medisol — Contatti"
   description="Sede e stabilimento Medisol a Sora (FR): orari, recapiti WhatsApp ed email e accesso all’Area Riservata."
 >
   <section class="page-banner">
@@ -25,86 +25,45 @@ import { COMPANY } from '../data/medisol';
 
   <section class="section">
     <div class="container contacts-grid">
-      <section class="company-data" aria-labelledby="dati-societari">
-        <h2 class="company-data__title" id="dati-societari">Dati societari</h2>
-        <div class="company-data__table">
-        <table class="spec-table">
-          <tbody>
-          <tr>
-            <th>Ragione sociale</th>
-            <td>{COMPANY.name}</td>
-          </tr>
-          <tr>
-            <th>Sede e stabilimento</th>
-            <td>{COMPANY.address}, {COMPANY.city}</td>
-          </tr>
-          <tr>
-            <th>Email</th>
-            <td>
-              <div class="email-cell">
-                <a class="inline-link" href={`mailto:${COMPANY.email}`}>
-                  <Mail size={15} aria-hidden="true" />
-                  <span>{COMPANY.email}</span>
-                </a>
-                <button type="button" class="copy-email-btn" data-copy-email={COMPANY.email}>
-                  <Copy size={14} aria-hidden="true" />
-                  <span data-copy-label>Copia indirizzo email</span>
-                </button>
-              </div>
-              <span class="copy-feedback" role="status" aria-live="polite" data-copy-feedback></span>
-            </td>
-          </tr>
-          <tr>
-            <th>Messaggi</th>
-            <td>
-              <div class="wa-cell">
-                <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
-                  <Icon name="whatsapp" size={15} />
-                  <span class="tabular">{COMPANY.whatsapp}</span>
-                  <ExternalLink size={13} aria-hidden="true" />
-                  <span class="sr-only"> (si apre in una nuova scheda)</span>
-                </a>
-                <span class="wa-note">{COMPANY.whatsappNote}</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <th>Area Riservata</th>
-            <td>
-              <a class="inline-link" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
-                <span>ecommerce.medisol.it</span>
-                <ExternalLink size={14} aria-hidden="true" />
+      <section class="contact-channels" aria-labelledby="contatti-diretti">
+        <h2 class="contact-channels__title" id="contatti-diretti">Contatti diretti</h2>
+        <ul class="contact-list">
+          <li class="contact-list__item" data-copy-scope>
+            <span class="contact-list__label">Email</span>
+            <div class="email-cell">
+              <a class="inline-link" href={`mailto:${COMPANY.email}`}>
+                <Mail size={16} aria-hidden="true" />
+                <span>{COMPANY.email}</span>
+              </a>
+              <button type="button" class="copy-email-btn" data-copy-email={COMPANY.email}>
+                <Copy size={14} aria-hidden="true" />
+                <span data-copy-label>Copia indirizzo email</span>
+              </button>
+            </div>
+            <span class="copy-feedback" role="status" aria-live="polite" data-copy-feedback></span>
+          </li>
+          <li class="contact-list__item">
+            <span class="contact-list__label">WhatsApp</span>
+            <div class="wa-cell">
+              <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
+                <Icon name="whatsapp" size={16} />
+                <span class="tabular">{COMPANY.whatsapp}</span>
+                <ExternalLink size={13} aria-hidden="true" />
                 <span class="sr-only"> (si apre in una nuova scheda)</span>
               </a>
-            </td>
-          </tr>
-          <tr>
-            <th>P. IVA</th>
-            <td class="tabular">{COMPANY.piva}</td>
-          </tr>
-          <tr>
-            <th>Codice fiscale</th>
-            <td class="tabular">{COMPANY.fiscalCode}</td>
-          </tr>
-          <tr>
-            <th>VAT europeo</th>
-            <td class="tabular">{COMPANY.vatEu}</td>
-          </tr>
-          <tr>
-            <th>REA</th>
-            <td class="tabular">{COMPANY.rea}</td>
-          </tr>
-          <tr>
-            <th>Camera di Commercio</th>
-            <td>{COMPANY.reaOffice}</td>
-          </tr>
-          <tr>
-            <th>Capitale sociale</th>
-            <td>{COMPANY.shareCapital}</td>
-          </tr>
-        </tbody>
-        </table>
-        </div>
+              <span class="wa-note">{COMPANY.whatsappNote}</span>
+            </div>
+          </li>
+          <li class="contact-list__item">
+            <span class="contact-list__label">Area Riservata</span>
+            <a class="inline-link" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+              <span>ecommerce.medisol.it</span>
+              <ExternalLink size={14} aria-hidden="true" />
+              <span class="sr-only"> (si apre in una nuova scheda)</span>
+            </a>
+            <span class="wa-note">Listini e ordini riservati ai clienti Medisol.</span>
+          </li>
+        </ul>
       </section>
 
       <div class="contacts-aside">
@@ -191,6 +150,42 @@ import { COMPANY } from '../data/medisol';
         </div>
       </div>
     </div>
+
+    <div class="container company-section">
+      <section class="company-data" aria-labelledby="dati-societari">
+        <h2 class="company-data__title" id="dati-societari">Dati societari</h2>
+        <div class="company-data__table">
+          <table class="spec-table">
+            <tbody>
+              <tr>
+                <th>Ragione sociale</th>
+                <td>{COMPANY.name}</td>
+              </tr>
+              <tr>
+                <th>Sede e stabilimento</th>
+                <td>{COMPANY.address}, {COMPANY.city}</td>
+              </tr>
+              <tr>
+                <th>P. IVA / Codice fiscale</th>
+                <td class="tabular">{COMPANY.piva} · VAT {COMPANY.vatEu}</td>
+              </tr>
+              <tr>
+                <th>REA</th>
+                <td class="tabular">{COMPANY.rea}</td>
+              </tr>
+              <tr>
+                <th>Camera di Commercio</th>
+                <td>{COMPANY.reaOffice}</td>
+              </tr>
+              <tr>
+                <th>Capitale sociale</th>
+                <td>{COMPANY.shareCapital}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </section>
 </BaseLayout>
 
@@ -199,8 +194,8 @@ import { COMPANY } from '../data/medisol';
     btn.addEventListener('click', async () => {
       const email = btn.getAttribute('data-copy-email');
       if (!email) return;
-      const cell = btn.closest('td');
-      const feedback = cell?.querySelector('[data-copy-feedback]');
+      const scope = btn.closest('[data-copy-scope]') || btn.closest('td');
+      const feedback = scope?.querySelector('[data-copy-feedback]');
       const label = btn.querySelector('[data-copy-label]');
       try {
         await navigator.clipboard.writeText(email);
@@ -247,10 +242,58 @@ import { COMPANY } from '../data/medisol';
     min-width: 0;
   }
 
+  .contact-channels {
+    border: 1px solid var(--line-strong);
+    border-top: 4px solid var(--blue);
+    background: var(--surface);
+    padding: 1.65rem;
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .contact-channels__title {
+    font-size: var(--text-xl);
+  }
+
+  .contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .contact-list__item {
+    display: grid;
+    gap: 0.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    min-width: 0;
+  }
+
+  .contact-list__item:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .contact-list__label {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .company-section {
+    margin-top: 2.5rem;
+  }
+
   .company-data {
     display: grid;
     gap: 0.85rem;
     min-width: 0;
+    max-width: 58rem;
   }
 
   .company-data__table {
