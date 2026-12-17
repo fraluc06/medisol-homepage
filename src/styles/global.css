@@ -337,7 +337,6 @@ p {
   color: #ffffff;
   letter-spacing: 0.005em;
   padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
-  border-bottom: 4px solid var(--yellow);
 }
 
 .page-banner h1 {
