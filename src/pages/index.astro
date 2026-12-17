@@ -131,7 +131,9 @@ const persianaSwatches = await Promise.all(
           </p>
           <p>
             Progettata da Medisol per garantire oscuramento superiore, privacy e durata nel tempo.
-            Scopri telai, lamelle fisse o orientabili e la rete dei produttori autorizzati sul sito dedicato.
+            I profili su cava da 25 mm si adattano a telai ad elle, a ala stretta o larga, lisci, scorniciati e arrotondati,
+            con ante dritte o arrotondate e lamelle fisse o orientabili.
+            La verniciatura segue lo standard QUALICOAT, in finiture RAL lucide o opache, tinto legno e gotiche; l’alluminio è riciclabile al 100%.
           </p>
           <div class="persiana-box__actions">
             <a
@@ -151,11 +153,11 @@ const persianaSwatches = await Promise.all(
       <div class="systems-index">
         <div class="systems-index__head">
           <h2>Sistemi in alluminio ALL.CO</h2>
-          <a href="/sistemi">Vedi tutti →</a>
+          <a href="/sistemi">Vedi tutti i {ALUMINUM_SYSTEMS.length} sistemi →</a>
         </div>
         <ol class="systems-list">
           {
-            ALUMINUM_SYSTEMS.map((sys) => (
+            ALUMINUM_SYSTEMS.slice(0, 4).map((sys) => (
               <li>
                 <a class="systems-row" href={`/sistemi/${sys.slug}`}>
                   <span class="systems-row__num tabular">{sys.code}</span>
