@@ -43,6 +43,12 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
         </a>
       </div>
 
+      <div class="systems-toolbar">
+        <label class="sr-only" for="systems-search">Cerca sistema per nome o categoria</label>
+        <input id="systems-search" type="search" placeholder="Cerca sistema, serie o categoria…" data-systems-search />
+        <p class="sr-only" role="status" aria-live="polite" data-systems-status></p>
+      </div>
+
       <div class="systems-grid">
         {
           ALUMINUM_SYSTEMS.map((sys) => (
@@ -70,9 +76,42 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
           ))
         }
       </div>
+      <p class="systems-empty" data-systems-empty hidden>Nessun sistema corrisponde alla ricerca.</p>
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  const systemsSearch = document.querySelector('[data-systems-search]');
+  const systemCards = document.querySelectorAll('.systems-grid .sys-card');
+  const systemsStatus = document.querySelector('[data-systems-status]');
+  const systemsEmpty = document.querySelector('[data-systems-empty]');
+
+  if (systemsSearch && systemCards.length) {
+    const applySystemsSearch = () => {
+      const query = (systemsSearch.value || '').trim().toLowerCase();
+      let visible = 0;
+
+      systemCards.forEach((card) => {
+        const matches = !query || card.textContent.toLowerCase().includes(query);
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      });
+
+      if (systemsStatus) {
+        systemsStatus.textContent = !query
+          ? ''
+          : visible === 1
+            ? '1 sistema trovato'
+            : `${visible} sistemi trovati`;
+      }
+
+      if (systemsEmpty) systemsEmpty.hidden = !(query && visible === 0);
+    };
+
+    systemsSearch.addEventListener('input', applySystemsSearch);
+  }
+</script>
 
 <style>
   .persiana-highlight {
@@ -90,6 +129,32 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
 
   .persiana-highlight p {
     margin-top: 0.5rem;
+    color: var(--muted);
+  }
+
+  .systems-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .systems-toolbar input {
+    width: min(100%, 340px);
+    min-height: 44px;
+    padding: 0.55rem 0.8rem;
+    font-family: var(--font);
+    font-size: var(--text-sm);
+    color: var(--blue-ink);
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    appearance: none;
+  }
+
+  .systems-empty {
+    margin-top: 1.5rem;
     color: var(--muted);
   }
 
