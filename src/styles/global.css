@@ -25,7 +25,6 @@
   --blue-ink: #082238;
   --blue-soft: #eaf3fb;
   --yellow: #f3e500;
-  --yellow-soft: #fef9c3;
   --ink: #102638;
   --muted: #4a5560;
   --line: #dce5ec;
@@ -251,17 +250,6 @@ p {
   border-color: var(--blue-dark);
 }
 
-.btn--yellow {
-  background: var(--yellow);
-  color: var(--blue-deep);
-  border-color: var(--yellow);
-}
-
-.btn--yellow:hover {
-  background: var(--yellow-soft);
-  border-color: var(--yellow);
-}
-
 .btn--outline {
   background: #ffffff;
   color: var(--blue-ink);
@@ -271,17 +259,6 @@ p {
 .btn--outline:hover {
   border-color: var(--blue);
   color: var(--blue);
-}
-
-.btn--outline-light {
-  background: transparent;
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.42);
-}
-
-.btn--outline-light:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: #ffffff;
 }
 
 .lucide,

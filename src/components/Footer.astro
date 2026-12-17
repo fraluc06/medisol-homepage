@@ -8,29 +8,6 @@ import logo from '../assets/images/medisol-logo.svg';
 
 <footer class="site-footer">
   <h2 class="sr-only">Informazioni e contatti Medisol</h2>
-  <div class="footer-portal-band">
-    <div class="container footer-portal__inner">
-      <div class="footer-portal__copy">
-        <p class="footer-portal__title">Area Riservata B2B</p>
-        <p class="footer-portal__desc">
-          Listini, giacenze e ordini per serramentisti e partner registrati.
-        </p>
-      </div>
-      <div class="footer-portal__actions">
-        <a
-          class="btn btn--yellow footer-portal__cta"
-          href={COMPANY.ecommerceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Accedi all’Area Riservata
-          <span class="sr-only"> (si apre in una nuova scheda)</span>
-          <ExternalLink size={16} aria-hidden="true" />
-        </a>
-        <a class="btn btn--outline-light" href="/contatti#abilitazione">Richiedi abilitazione</a>
-      </div>
-    </div>
-  </div>
 
   <div class="container footer-main">
     <div class="footer-grid">
@@ -113,6 +90,13 @@ import logo from '../assets/images/medisol-logo.svg';
           <li><a href="/azienda">Azienda</a></li>
           <li><a href="/cataloghi">Cataloghi e schede tecniche</a></li>
           <li><a href="/contatti">Sede, magazzino e contatti</a></li>
+          <li>
+            <a class="inline-link" href={COMPANY.ecommerceUrl} target="_blank" rel="noopener noreferrer">
+              Area Riservata B2B
+              <ExternalLink size={13} aria-hidden="true" />
+              <span class="sr-only"> (si apre in una nuova scheda)</span>
+            </a>
+          </li>
         </ul>
       </div>
 
@@ -154,54 +138,6 @@ import logo from '../assets/images/medisol-logo.svg';
     background: var(--surface);
     border-top: 1px solid var(--line);
     font-size: 0.9375rem;
-  }
-
-  .footer-portal-band {
-    background: var(--blue-deep);
-    color: #ffffff;
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
-  }
-
-  .footer-portal__inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem 2rem;
-  }
-
-  .footer-portal__copy {
-    display: grid;
-    gap: 0.25rem;
-  }
-
-  .footer-portal__title {
-    color: #ffffff;
-    font-size: var(--text-xl);
-    font-weight: 800;
-    line-height: 1.2;
-  }
-
-  .footer-portal__desc {
-    color: var(--blue-soft);
-    font-size: var(--text-sm);
-    line-height: 1.45;
-  }
-
-  .footer-portal__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    flex-shrink: 0;
-  }
-
-  .footer-portal__cta {
-    flex-shrink: 0;
-  }
-
-  .footer-portal-band :focus-visible {
-    outline-color: var(--yellow);
   }
 
   .footer-main {
@@ -257,10 +193,6 @@ import logo from '../assets/images/medisol-logo.svg';
     color: var(--muted);
     font-size: var(--text-sm);
     line-height: 1.5;
-  }
-
-  .footer-note + .footer-note {
-    margin-top: 0.45rem;
   }
 
   .footer-col h3 {
