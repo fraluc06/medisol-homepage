@@ -92,54 +92,66 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
       </div>
     </div>
   </section>
-</BaseLayout>
 
-<script is:inline>
-  const systemsSearch = document.querySelector('[data-systems-search]');
-  const systemCards = document.querySelectorAll('.systems-grid .sys-card');
-  const systemsStatus = document.querySelector('[data-systems-status]');
-  const systemsEmpty = document.querySelector('[data-systems-empty]');
-  const systemsReset = document.querySelector('[data-systems-reset]');
+  <script is:inline>
+    const systemsSearch = document.querySelector('[data-systems-search]');
+    const systemCards = document.querySelectorAll('.systems-grid .sys-card');
+    const systemsStatus = document.querySelector('[data-systems-status]');
+    const systemsEmpty = document.querySelector('[data-systems-empty]');
+    const systemsReset = document.querySelector('[data-systems-reset]');
 
-  const normalizeSearch = (value) =>
-    value
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]/g, '');
+    const normalizeSearch = (value) =>
+      value
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '');
 
-  if (systemsSearch && systemCards.length) {
-    const applySystemsSearch = () => {
-      const query = normalizeSearch(systemsSearch.value || '');
-      let visible = 0;
+    if (systemsSearch && systemCards.length) {
+      const applySystemsSearch = () => {
+        const query = normalizeSearch(systemsSearch.value || '');
+        let visible = 0;
 
-      systemCards.forEach((card) => {
-        const matches = !query || normalizeSearch(card.textContent).includes(query);
-        card.hidden = !matches;
-        if (matches) visible += 1;
+        systemCards.forEach((card) => {
+          const matches = !query || normalizeSearch(card.textContent).includes(query);
+          card.hidden = !matches;
+          if (matches) visible += 1;
+        });
+
+        if (systemsStatus) {
+          systemsStatus.textContent = !query
+            ? `${systemCards.length} sistemi ALL.CO`
+            : visible === 1
+              ? '1 sistema ALL.CO trovato'
+              : `${visible} sistemi ALL.CO trovati`;
+        }
+
+        if (systemsReset) systemsReset.hidden = !query;
+        if (systemsEmpty) systemsEmpty.hidden = !(query && visible === 0);
+      };
+
+      const resetSystemsSearch = () => {
+        systemsSearch.value = '';
+        applySystemsSearch();
+        systemsSearch.focus();
+      };
+
+      // Reset on pointerdown: blurring the focused input dismisses the mobile
+      // keyboard and reflows the page between touchstart and touchend, which
+      // cancels the synthetic click on the first tap. preventDefault keeps the
+      // input focused so the layout does not move.
+      systemsReset?.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        event.preventDefault();
+        resetSystemsSearch();
       });
 
-      if (systemsStatus) {
-        systemsStatus.textContent = !query
-          ? `${systemCards.length} sistemi ALL.CO`
-          : visible === 1
-            ? '1 sistema ALL.CO trovato'
-            : `${visible} sistemi ALL.CO trovati`;
-      }
-
-      if (systemsReset) systemsReset.hidden = !query;
-      if (systemsEmpty) systemsEmpty.hidden = !(query && visible === 0);
-    };
-
-    systemsReset?.addEventListener('click', () => {
-      systemsSearch.value = '';
-      applySystemsSearch();
-      systemsSearch.focus();
-    });
-
-    systemsSearch.addEventListener('input', applySystemsSearch);
-  }
-</script>
+      systemsReset?.addEventListener('click', resetSystemsSearch);
+      systemsSearch.addEventListener('input', applySystemsSearch);
+      systemsSearch.addEventListener('search', applySystemsSearch);
+    }
+  </script>
+</BaseLayout>
 
 <style>
   .persiana-highlight {

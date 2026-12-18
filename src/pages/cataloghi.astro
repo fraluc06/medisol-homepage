@@ -97,102 +97,114 @@ const scorrevoleCount = CATALOGS.filter((catalog) => catalog.type === 'scorrevol
       </p>
     </div>
   </section>
-</BaseLayout>
 
-<script is:inline>
-  const filterBtns = document.querySelectorAll('[data-catalog-filter]');
-  const catalogCards = document.querySelectorAll('[data-catalog-type]');
-  const catalogSearch = document.querySelector('[data-catalog-search]');
-  const catalogStatus = document.querySelector('[data-catalog-status]');
-  const catalogEmpty = document.querySelector('[data-catalog-empty]');
-  const catalogReset = document.querySelector('[data-catalog-reset]');
-  let selectedType = 'all';
+  <script is:inline>
+    const filterBtns = document.querySelectorAll('[data-catalog-filter]');
+    const catalogCards = document.querySelectorAll('[data-catalog-type]');
+    const catalogSearch = document.querySelector('[data-catalog-search]');
+    const catalogStatus = document.querySelector('[data-catalog-status]');
+    const catalogEmpty = document.querySelector('[data-catalog-empty]');
+    const catalogReset = document.querySelector('[data-catalog-reset]');
+    let selectedType = 'all';
 
-  const normalizeSearch = (value) =>
-    value
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]/g, '');
+    const normalizeSearch = (value) =>
+      value
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '');
 
-  if (filterBtns.length && catalogCards.length) {
-    const applyCatalogFilters = () => {
-      const query = normalizeSearch(catalogSearch?.value || '');
-      const counts = { all: 0 };
-      let visible = 0;
+    if (filterBtns.length && catalogCards.length) {
+      const applyCatalogFilters = () => {
+        const query = normalizeSearch(catalogSearch?.value || '');
+        const counts = { all: 0 };
+        let visible = 0;
 
-      catalogCards.forEach((card) => {
-        const type = card.getAttribute('data-catalog-type') || '';
-        const typeMatch = selectedType === 'all' || type === selectedType;
-        const textMatch = !query || normalizeSearch(card.textContent).includes(query);
-        if (textMatch) {
-          counts.all += 1;
-          counts[type] = (counts[type] || 0) + 1;
+        catalogCards.forEach((card) => {
+          const type = card.getAttribute('data-catalog-type') || '';
+          const typeMatch = selectedType === 'all' || type === selectedType;
+          const textMatch = !query || normalizeSearch(card.textContent).includes(query);
+          if (textMatch) {
+            counts.all += 1;
+            counts[type] = (counts[type] || 0) + 1;
+          }
+          const matches = typeMatch && textMatch;
+          card.hidden = !matches;
+          if (matches) visible += 1;
+        });
+
+        document.querySelectorAll('[data-filter-count]').forEach((el) => {
+          const key = el.getAttribute('data-filter-count');
+          el.textContent = counts[key] ?? 0;
+        });
+
+        filterBtns.forEach((btn) => {
+          const key = btn.getAttribute('data-catalog-filter');
+          const isActive = btn.getAttribute('aria-pressed') === 'true';
+          btn.disabled = (counts[key] ?? 0) === 0 && !isActive;
+        });
+
+        if (catalogReset) catalogReset.hidden = !(query || selectedType !== 'all');
+
+        if (catalogStatus) {
+          catalogStatus.textContent =
+            visible === catalogCards.length
+              ? ''
+              : visible === 1
+                ? '1 catalogo mostrato'
+                : `${visible} cataloghi mostrati`;
         }
-        const matches = typeMatch && textMatch;
-        card.hidden = !matches;
-        if (matches) visible += 1;
-      });
 
-      document.querySelectorAll('[data-filter-count]').forEach((el) => {
-        const key = el.getAttribute('data-filter-count');
-        el.textContent = counts[key] ?? 0;
-      });
+        if (catalogEmpty) {
+          catalogEmpty.hidden = visible !== 0;
+          if (visible === 0) {
+            catalogEmpty.textContent = query
+              ? 'Nessun catalogo corrisponde alla ricerca.'
+              : 'Nessun catalogo disponibile per questo filtro.';
+          }
+        }
+      };
 
       filterBtns.forEach((btn) => {
-        const key = btn.getAttribute('data-catalog-filter');
-        const isActive = btn.getAttribute('aria-pressed') === 'true';
-        btn.disabled = (counts[key] ?? 0) === 0 && !isActive;
+        btn.addEventListener('click', () => {
+          selectedType = btn.getAttribute('data-catalog-filter') || 'all';
+          filterBtns.forEach((b) => {
+            const isCurrent = b === btn;
+            b.classList.toggle('is-active', isCurrent);
+            b.setAttribute('aria-pressed', String(isCurrent));
+          });
+          applyCatalogFilters();
+        });
       });
 
-      if (catalogReset) catalogReset.hidden = !(query || selectedType !== 'all');
-
-      if (catalogStatus) {
-        catalogStatus.textContent =
-          visible === catalogCards.length
-            ? ''
-            : visible === 1
-              ? '1 catalogo mostrato'
-              : `${visible} cataloghi mostrati`;
-      }
-
-      if (catalogEmpty) {
-        catalogEmpty.hidden = visible !== 0;
-        if (visible === 0) {
-          catalogEmpty.textContent = query
-            ? 'Nessun catalogo corrisponde alla ricerca.'
-            : 'Nessun catalogo disponibile per questo filtro.';
-        }
-      }
-    };
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedType = btn.getAttribute('data-catalog-filter') || 'all';
+      const resetCatalogFilters = () => {
+        if (catalogSearch) catalogSearch.value = '';
+        selectedType = 'all';
         filterBtns.forEach((b) => {
-          const isCurrent = b === btn;
-          b.classList.toggle('is-active', isCurrent);
-          b.setAttribute('aria-pressed', String(isCurrent));
+          const isAll = b.getAttribute('data-catalog-filter') === 'all';
+          b.classList.toggle('is-active', isAll);
+          b.setAttribute('aria-pressed', String(isAll));
         });
         applyCatalogFilters();
-      });
-    });
+        catalogSearch?.focus();
+      };
 
-    catalogReset?.addEventListener('click', () => {
-      if (catalogSearch) catalogSearch.value = '';
-      selectedType = 'all';
-      filterBtns.forEach((b) => {
-        const isAll = b.getAttribute('data-catalog-filter') === 'all';
-        b.classList.toggle('is-active', isAll);
-        b.setAttribute('aria-pressed', String(isAll));
+      // Reset on pointerdown: blurring the focused input dismisses the mobile
+      // keyboard and reflows the page between touchstart and touchend, which
+      // cancels the synthetic click on the first tap. preventDefault keeps the
+      // input focused so the layout does not move.
+      catalogReset?.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        event.preventDefault();
+        resetCatalogFilters();
       });
-      applyCatalogFilters();
-      catalogSearch?.focus();
-    });
 
-    catalogSearch?.addEventListener('input', applyCatalogFilters);
-  }
-</script>
+      catalogReset?.addEventListener('click', resetCatalogFilters);
+      catalogSearch?.addEventListener('input', applyCatalogFilters);
+      catalogSearch?.addEventListener('search', applyCatalogFilters);
+    }
+  </script>
+</BaseLayout>
 
 <style>
   .catalog-toolbar {
