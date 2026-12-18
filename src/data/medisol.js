@@ -38,7 +38,7 @@ export const ALUMINUM_SYSTEMS = [
     code: '01',
     name: 'ALL.CO TEC 72',
     category: 'Sistema a battente a Taglio Termico',
-    shortSpec: 'Uf 1,66 W/m²K · Classe C5 · Vie di fuga',
+    shortSpec: 'Uf 1,66 W/m²K · Classe C5',
     summary:
       'Sistema per serramenti a battente a taglio termico a giunto aperto e camera europea. Perfetto equilibrio tra leggerezza e robustezza.',
     highlights: [
