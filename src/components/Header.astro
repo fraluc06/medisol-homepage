@@ -140,105 +140,110 @@ const isProductsActive =
 </header>
 
 <script is:inline>
-  const toggle = document.querySelector('[data-nav-toggle]');
-  const menu = document.querySelector('[data-nav-menu]');
-  const header = document.querySelector('.site-header');
-  const dropdown = document.querySelector('[data-dropdown]');
-  const dropdownTrigger = document.querySelector('[data-dropdown-trigger]');
+  (() => {
+    const toggle = document.querySelector('[data-nav-toggle]');
+    const menu = document.querySelector('[data-nav-menu]');
+    const header = document.querySelector('.site-header');
+    const dropdown = document.querySelector('[data-dropdown]');
+    const dropdownTrigger = document.querySelector('[data-dropdown-trigger]');
 
-  const closeMobileMenu = ({ restoreFocus = false } = {}) => {
-    if (!toggle || !menu) return;
-    const wasOpen = menu.classList.contains('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Apri menu di navigazione');
-    menu.classList.remove('is-open');
-    document.body.classList.remove('nav-open');
-    if (restoreFocus && wasOpen) toggle.focus();
-  };
+    const closeDropdown = () => {
+      if (!dropdown || !dropdownTrigger) return;
+      dropdown.classList.remove('is-open');
+      dropdownTrigger.setAttribute('aria-expanded', 'false');
+    };
 
-  const closeDropdown = () => {
-    if (!dropdown || !dropdownTrigger) return;
-    dropdown.classList.remove('is-open');
-    dropdownTrigger.setAttribute('aria-expanded', 'false');
-  };
+    const closeMobileMenu = ({ restoreFocus = false } = {}) => {
+      if (!toggle || !menu) return;
+      const wasOpen = menu.classList.contains('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Apri menu di navigazione');
+      menu.classList.remove('is-open');
+      document.body.classList.remove('nav-open');
+      closeDropdown();
+      if (restoreFocus && wasOpen) toggle.focus();
+    };
 
-  if (toggle && menu) {
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') === 'true';
-      const nextOpen = !open;
-      toggle.setAttribute('aria-expanded', String(nextOpen));
-      toggle.setAttribute('aria-label', nextOpen ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione');
-      menu.classList.toggle('is-open', nextOpen);
-      document.body.classList.toggle('nav-open', nextOpen);
-      if (nextOpen) {
-        const firstLink = menu.querySelector('a');
-        if (firstLink) firstLink.focus();
-      }
-    });
+    if (toggle && menu) {
+      toggle.addEventListener('click', (e) => {
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        const nextOpen = !open;
+        toggle.setAttribute('aria-expanded', String(nextOpen));
+        toggle.setAttribute('aria-label', nextOpen ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione');
+        menu.classList.toggle('is-open', nextOpen);
+        document.body.classList.toggle('nav-open', nextOpen);
+        if (!nextOpen) closeDropdown();
+        if (nextOpen && e.detail === 0) {
+          const firstLink = menu.querySelector('a');
+          if (firstLink) firstLink.focus();
+        }
+      });
 
-    header?.addEventListener('focusout', (e) => {
-      if (!menu.classList.contains('is-open')) return;
-      const next = e.relatedTarget;
-      if (next instanceof Node && header.contains(next)) return;
-      closeMobileMenu();
-    });
+      header?.addEventListener('focusout', (e) => {
+        if (!menu.classList.contains('is-open')) return;
+        const next = e.relatedTarget;
+        if (next instanceof Node && !header.contains(next)) {
+          closeMobileMenu();
+        }
+      });
 
-    menu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          closeDropdown();
+          closeMobileMenu();
+          if (dropdown) dropdown.classList.add('is-dismissed');
+        });
+      });
+
+      document.querySelectorAll('.nav-cta').forEach((link) => {
+        link.addEventListener('click', () => closeMobileMenu());
+      });
+    }
+
+    if (dropdown && dropdownTrigger) {
+      dropdownTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdown.classList.remove('is-dismissed');
+        const open = dropdownTrigger.getAttribute('aria-expanded') === 'true';
+        dropdownTrigger.setAttribute('aria-expanded', String(!open));
+        dropdown.classList.toggle('is-open', !open);
+      });
+
+      dropdown.addEventListener('mouseleave', () => {
+        dropdown.classList.remove('is-dismissed');
+      });
+
+      dropdown.addEventListener('focusout', (e) => {
+        const next = e.relatedTarget;
+        if (next instanceof Node && !dropdown.contains(next)) {
+          closeDropdown();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const menuOpen = menu?.classList.contains('is-open') ?? false;
+        const focusInMenu = (menu?.contains(document.activeElement) ?? false) || (menuOpen && toggle === document.activeElement);
+        const dropdownOpen = dropdownTrigger?.getAttribute('aria-expanded') === 'true';
+        const focusInDropdown = dropdown?.contains(document.activeElement) ?? false;
         closeDropdown();
         closeMobileMenu();
-        if (dropdown) dropdown.classList.add('is-dismissed');
-      });
-    });
-
-    document.querySelectorAll('.nav-cta').forEach((link) => {
-      link.addEventListener('click', closeMobileMenu);
-    });
-  }
-
-  if (dropdown && dropdownTrigger) {
-    dropdownTrigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      dropdown.classList.remove('is-dismissed');
-      const open = dropdownTrigger.getAttribute('aria-expanded') === 'true';
-      dropdownTrigger.setAttribute('aria-expanded', String(!open));
-      dropdown.classList.toggle('is-open', !open);
-    });
-
-    dropdown.addEventListener('mouseleave', () => {
-      dropdown.classList.remove('is-dismissed');
-    });
-
-    dropdown.addEventListener('focusout', (e) => {
-      const next = e.relatedTarget;
-      if (!(next instanceof Node) || !dropdown.contains(next)) {
-        closeDropdown();
+        if (menuOpen && focusInMenu) {
+          toggle?.focus();
+        } else if (dropdownOpen && focusInDropdown) {
+          dropdownTrigger?.focus();
+        }
       }
     });
-  }
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      const menuOpen = menu?.classList.contains('is-open') ?? false;
-      const focusInMenu = (menu?.contains(document.activeElement) ?? false) || (menuOpen && toggle === document.activeElement);
-      const dropdownOpen = dropdownTrigger?.getAttribute('aria-expanded') === 'true';
-      const focusInDropdown = dropdown?.contains(document.activeElement) ?? false;
-      closeDropdown();
-      closeMobileMenu();
-      if (menuOpen && focusInMenu) {
-        toggle?.focus();
-      } else if (dropdownOpen && focusInDropdown) {
-        dropdownTrigger?.focus();
-      }
-    }
-  });
-
-  document.addEventListener('click', (e) => {
-    const target = e.target;
-    if (!(target instanceof Node)) return;
-    if (dropdown && !dropdown.contains(target)) closeDropdown();
-    if (menu && toggle && !menu.contains(target) && !toggle.contains(target)) closeMobileMenu();
-  });
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Node)) return;
+      if (dropdown && !dropdown.contains(target)) closeDropdown();
+      if (menu && toggle && !menu.contains(target) && !toggle.contains(target)) closeMobileMenu();
+    });
+  })();
 </script>
 
 <style>
@@ -517,6 +522,10 @@ const isProductsActive =
       border-left: 2px solid var(--blue);
       padding: 0.25rem 0 0.25rem 0.75rem;
       background: var(--surface);
+    }
+
+    .nav-submenu::before {
+      display: none;
     }
 
     .nav-actions {
