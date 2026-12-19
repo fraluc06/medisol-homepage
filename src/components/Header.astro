@@ -7,13 +7,13 @@ import logo from '../assets/images/medisol-logo.svg';
 const currentPath = Astro.url.pathname;
 
 const productLinks = [
-  { label: 'Tutti i prodotti', href: '/prodotti', external: false },
   { label: 'Sistemi per serramenti', href: '/sistemi', external: false },
   { label: 'Persiana Medisol', href: COMPANY.persianaSiteUrl, external: true },
-  { label: 'Lamiere in alluminio', href: '/prodotti#lamiere', external: false },
-  { label: 'Fotovoltaico', href: '/prodotti#fotovoltaico', external: false },
-  { label: 'Policarbonato compatto', href: '/prodotti#policarbonato', external: false },
-  { label: 'Zanzariere', href: '/prodotti#zanzariere', external: false },
+  { label: 'Altri prodotti', href: '/prodotti', external: false, group: true },
+  { label: 'Lamiere in alluminio', href: '/prodotti#lamiere', external: false, child: true },
+  { label: 'Fotovoltaico', href: '/prodotti#fotovoltaico', external: false, child: true },
+  { label: 'Policarbonato compatto', href: '/prodotti#policarbonato', external: false, child: true },
+  { label: 'Zanzariere', href: '/prodotti#zanzariere', external: false, child: true },
 ];
 
 const isProductsActive =
@@ -70,7 +70,11 @@ const isProductsActive =
                       ? currentPath.startsWith('/prodotti')
                       : false;
                 return (
-                  <li>
+                  <li
+                    class={
+                      sub.group ? 'nav-submenu__group' : sub.child ? 'nav-submenu__child' : undefined
+                    }
+                  >
                     <a
                       href={sub.href}
                       aria-current={isSubCurrent ? 'page' : undefined}
@@ -426,6 +430,21 @@ const isProductsActive =
   .nav-submenu a:hover {
     background: var(--blue-soft);
     color: var(--blue);
+  }
+
+  .nav-submenu__group {
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .nav-submenu__group > a {
+    color: var(--blue-ink);
+    font-weight: 700;
+  }
+
+  .nav-submenu__child > a {
+    padding-left: 1.35rem;
   }
 
   .nav-end {
