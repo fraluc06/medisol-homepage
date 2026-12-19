@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ExternalLink, Mail } from '@lucide/astro';
+import { ExternalLink, Mail, Send } from '@lucide/astro';
 import { Image, getImage } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import { ALUMINUM_SYSTEMS, COMPANY, PRODUCT_LINES } from '../data/medisol';
@@ -47,40 +47,37 @@ const persianaSwatches = await Promise.all(
       <div class="hero-card">
         <h1>Sistemi in alluminio per l’involucro edilizio.</h1>
         <p class="hero-lead">
-          Dal 1980 al fianco di serramentisti e progettisti: profili in alluminio per serramenti e fotovoltaico, accessori, lamiere in alluminio e acciaio inox pressopiegate, policarbonato e zanzariere.
+          Dal 1980 al fianco di serramentisti e progettisti: profili in alluminio ed accessori per serramenti, fotovoltaico, lamiere in alluminio e acciaio inox lavorate, policarbonato e zanzariere.
         </p>
         <div class="hero-actions">
-          <a
-            class="btn btn--primary"
-            href={COMPANY.ecommerceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Accedi all’Area Riservata
-            <span class="sr-only"> (si apre in una nuova scheda)</span>
-            <ExternalLink size={16} aria-hidden="true" />
-          </a>
           <a class="btn btn--outline" href="/sistemi">Esplora i sistemi</a>
         </div>
 
-        <aside class="hero-panel" aria-label="Accesso B2B e informazioni rapide">
+        <aside class="hero-panel" aria-label="Contatti ed orari del magazzino">
           <div class="hero-panel__head">
-            <h2>Area Riservata</h2>
+            <h2>Contatti ed orari</h2>
           </div>
           <dl class="hero-panel__facts tabular">
             <div>
-              <dt>Nuovi clienti B2B</dt>
+              <dt>Magazzino Sora (FR)</dt>
               <dd>
-                <a href="/contatti#abilitazione">Richiedi abilitazione all’Area Riservata <span aria-hidden="true">→</span></a>
+                <span>{COMPANY.address} — {COMPANY.city}</span>
+                <span class="hero-panel__hours">{COMPANY.warehouseHoursShort}</span>
               </dd>
             </div>
             <div>
-              <dt>Magazzino Sora (FR) e orari</dt>
+              <dt>Contatti · solo messaggi</dt>
               <dd class="hero-panel__inline">
-                <span>{COMPANY.warehouseHoursShort} ·</span>
                 <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
                   <Icon name="whatsapp" size={14} />
-                  <span>WhatsApp</span>
+                  <span class="tabular">{COMPANY.whatsapp}</span>
+                  <ExternalLink size={13} aria-hidden="true" />
+                  <span class="sr-only"> (si apre in una nuova scheda)</span>
+                </a>
+                <span aria-hidden="true">·</span>
+                <a class="inline-link" href="https://t.me/+393392119790" target="_blank" rel="noopener noreferrer">
+                  <Send size={14} aria-hidden="true" />
+                  <span>Telegram</span>
                   <ExternalLink size={13} aria-hidden="true" />
                   <span class="sr-only"> (si apre in una nuova scheda)</span>
                 </a>
@@ -136,13 +133,12 @@ const persianaSwatches = await Promise.all(
         <div class="persiana-box__body">
           <h2>Persiana Medisol</h2>
           <p class="persiana-box__specs tabular">
-            Cava 25 mm · Resistenza al vento Classe 6 · Trattamento marino QUALICOAT
+            Persiana in alluminio su cava 25 mm per il massimo della privacy.
           </p>
           <p>
-            Progettata da Medisol per garantire oscuramento superiore, privacy e durata nel tempo.
-            I profili su cava da 25 mm si adattano a telai ad elle, a ala stretta o larga, lisci, scorniciati e arrotondati,
-            con ante dritte o arrotondate e lamelle fisse o orientabili.
-            La verniciatura segue lo standard QUALICOAT, in finiture RAL lucide o opache, tinto legno e gotiche; l’alluminio è riciclabile al 100%.
+            Progettata da Medisol per garantire un ottimo oscuramento, privacy e durata nel tempo.
+            I profili anta, sia dritti che arrotondati, su cava da 25 mm si possono abbinare a telai ad elle, ad ala stretta o larga, lisci, scorniciati e arrotondati, con supporto per lamelle fisse o orientabili per il massimo oscuramento.
+            La verniciatura a polvere è effettuata da impianti con certificazione QUALICOAT, nelle finiture RAL lucide ruvide o opache, gotiche e sublimate.
           </p>
           <div class="persiana-box__actions">
             <a
@@ -162,7 +158,7 @@ const persianaSwatches = await Promise.all(
       <div class="systems-index">
         <div class="systems-index__head">
           <h2>Sistemi in alluminio ALL.CO</h2>
-          <a href="/sistemi">Vedi tutti i {ALUMINUM_SYSTEMS.length} sistemi <span aria-hidden="true">→</span></a>
+          <a href="/sistemi">Tutti i sistemi <span aria-hidden="true">→</span></a>
         </div>
         <ol class="systems-list">
           {
@@ -436,6 +432,13 @@ const persianaSwatches = await Promise.all(
     font-size: 0.9375rem;
     font-weight: 600;
     color: var(--blue-ink);
+  }
+
+  .hero-panel__hours {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.875rem;
+    color: var(--muted);
   }
 
   .hero-panel__facts a {
