@@ -66,7 +66,7 @@ const persianaCount = CATALOGS.filter((catalog) => catalog.type === 'persiana').
           catalogs.map((cat) => (
             <article class="cat-card" data-catalog-type={cat.type}>
               <h2>{cat.title}</h2>
-              <span class="cat-card__type">{cat.category} · {cat.typeLabel}</span>
+              <span class="cat-card__type">{cat.typeLine || `${cat.category} · ${cat.typeLabel}`}</span>
               <p>{cat.detail}</p>
               <p class="cat-card__meta tabular">
                 {cat.hasPdf

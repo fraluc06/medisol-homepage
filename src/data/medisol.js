@@ -257,8 +257,8 @@ export const CATALOGS = [
     title: 'Persiana Medisol · Catalogo tecnico',
     category: 'Persiana Medisol',
     type: 'persiana',
-    typeLabel: 'Persiana · Cava 25 mm',
-    detail: 'Profilario, telai, ante, lamelle fisse o orientabili, finiture e configurazioni su cava da 25 mm.',
+    typeLine: 'Persiana Medisol - Fissa e orientabile su cava 25 mm',
+    detail: 'Profilario, accessori e guarnizioni.',
     url: '/pdf/PERSIANA_MEDISOL.pdf',
   },
   {
