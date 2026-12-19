@@ -25,13 +25,13 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
   <section class="section">
     <div class="container">
       <div class="systems-head">
-        <h2>Sistemi ALL.CO</h2>
-        <p class="systems-count tabular" role="status" aria-live="polite" data-systems-status>{ALUMINUM_SYSTEMS.length} sistemi ALL.CO</p>
+        <h2>Sistemi per serramenti</h2>
+        <p class="systems-count tabular" role="status" aria-live="polite" data-systems-status>{ALUMINUM_SYSTEMS.length} sistemi per serramenti</p>
       </div>
 
       <div class="systems-toolbar" role="search">
         <label class="systems-search__label" for="systems-search">Cerca</label>
-        <input id="systems-search" type="search" placeholder="Cerca tra i sistemi ALL.CO…" data-systems-search />
+        <input id="systems-search" type="search" placeholder="Cerca tra i sistemi per serramenti…" data-systems-search />
         <button type="button" class="search-reset" data-systems-reset hidden>Azzera</button>
       </div>
 
@@ -64,7 +64,7 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
         }
       </div>
       <p class="systems-empty" data-systems-empty hidden>
-        Nessun sistema ALL.CO corrisponde alla ricerca. La Persiana Medisol ha un sito dedicato:
+        Nessun sistema per serramenti corrisponde alla ricerca. La Persiana Medisol ha un sito dedicato:
         <a class="inline-link" href={COMPANY.persianaSiteUrl} target="_blank" rel="noopener noreferrer">
           persiana.medisol.it
           <ExternalLink size={13} aria-hidden="true" />
@@ -120,10 +120,10 @@ import { ALUMINUM_SYSTEMS, COMPANY } from '../../data/medisol';
 
         if (systemsStatus) {
           systemsStatus.textContent = !query
-            ? `${systemCards.length} sistemi ALL.CO`
+            ? `${systemCards.length} sistemi per serramenti`
             : visible === 1
-              ? '1 sistema ALL.CO trovato'
-              : `${visible} sistemi ALL.CO trovati`;
+              ? '1 sistema per serramenti trovato'
+              : `${visible} sistemi per serramenti trovati`;
         }
 
         if (systemsReset) systemsReset.hidden = !query;

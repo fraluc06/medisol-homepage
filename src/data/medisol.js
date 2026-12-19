@@ -206,7 +206,7 @@ export const PRODUCT_LINES = [
     cta: 'Vai a persiana.medisol.it',
   },
   {
-    title: 'Sistemi ALL.CO',
+    title: 'Sistemi per serramenti',
     subtitle: 'TEC 72 · HT80 · ALL.CO 5 · HT160S · HT SLIDE · EXPORT 60S',
     description:
       'Profili estrusi a taglio termico e giunto aperto per finestre, portefinestre e facciate, con accessori originali a magazzino.',
@@ -255,7 +255,7 @@ export const PRODUCT_LINES = [
 export const CATALOGS = [
   {
     title: 'ALL.CO TEC 72 · Catalogo tecnico',
-    category: 'Sistemi ALL.CO S.p.A.',
+    category: 'ALL.CO S.p.A.',
     type: 'battente',
     typeLabel: 'Battente · Taglio Termico',
     detail: 'Profilario, accessori, guarnizioni, profili 1:1, sezioni, liste di taglio e lavorazioni (V 6.6).',
@@ -263,7 +263,7 @@ export const CATALOGS = [
   },
   {
     title: 'ALL.CO HT80 · Catalogo tecnico',
-    category: 'Sistemi ALL.CO S.p.A.',
+    category: 'ALL.CO S.p.A.',
     type: 'battente',
     typeLabel: 'Battente · Taglio Termico',
     detail: 'Taglio termico a camera europea: profilario, accessori, guarnizioni, sezioni e liste di taglio (V 3.1).',
@@ -271,7 +271,7 @@ export const CATALOGS = [
   },
   {
     title: 'ALL.CO 5 · Catalogo tecnico',
-    category: 'Sistemi ALL.CO S.p.A.',
+    category: 'ALL.CO S.p.A.',
     type: 'battente',
     typeLabel: 'Battente · Giunto Aperto',
     detail: 'Sistema battente a camera dedicata: profilario, accessori, guarnizioni, sezioni e liste di taglio (V 3.0).',
@@ -279,7 +279,7 @@ export const CATALOGS = [
   },
   {
     title: 'ALL.CO HT160S · Catalogo tecnico',
-    category: 'Sistemi ALL.CO S.p.A.',
+    category: 'ALL.CO S.p.A.',
     type: 'scorrevole',
     typeLabel: 'Scorrevole · Alzante',
     detail: 'Alzante scorrevole a taglio termico: profilario, accessori, sezioni, liste di taglio e lavorazioni (V 2.6).',
@@ -287,7 +287,7 @@ export const CATALOGS = [
   },
   {
     title: 'ALL.CO HT SLIDE · Catalogo tecnico',
-    category: 'Sistemi ALL.CO S.p.A.',
+    category: 'ALL.CO S.p.A.',
     type: 'scorrevole',
     typeLabel: 'Scorrevole · Alzante',
     detail: 'Scorrevole ed alzante scorrevole a taglio termico: profilario, accessori, sezioni e lavorazioni (V 1.6).',
@@ -295,7 +295,7 @@ export const CATALOGS = [
   },
   {
     title: 'ALL.CO EXPORT 60S · Catalogo tecnico',
-    category: 'Sistemi ALL.CO S.p.A.',
+    category: 'ALL.CO S.p.A.',
     type: 'scorrevole',
     typeLabel: 'Scorrevole',
     detail: 'Serramenti scorrevoli in alluminio: profilario, accessori, guarnizioni, sezioni e liste di taglio (V 4.3).',
