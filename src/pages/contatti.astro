@@ -71,6 +71,21 @@ import { COMPANY } from '../data/medisol';
               <span class="sr-only"> (si apre in una nuova scheda)</span>
             </a>
             <span class="wa-note">Listini e ordini riservati ai clienti Medisol.</span>
+            <div class="access-note" id="abilitazione">
+              <span class="contact-list__label">Abilitazione Area Riservata</span>
+              <p>
+                Sei un serramentista o un nuovo partner B2B? Scrivi a{' '}
+                <a class="inline-link" href={`mailto:${COMPANY.email}?subject=Richiesta%20abilitazione%20Area%20Riservata`}>
+                  {COMPANY.email}
+                </a>{' '}
+                oppure su{' '}
+                <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                  <ExternalLink size={13} aria-hidden="true" />
+                  <span class="sr-only"> (si apre in una nuova scheda)</span>
+                </a>.
+              </p>
+            </div>
           </li>
         </ul>
       </section>
@@ -88,6 +103,13 @@ import { COMPANY } from '../data/medisol';
               ))
             }
           </dl>
+          <div class="hours-address">
+            <span class="contact-list__label">Magazzino</span>
+            <address>
+              {COMPANY.address}<br />
+              {COMPANY.city}
+            </address>
+          </div>
           <p>
             Eventuali chiusure straordinarie o festività sono aggiornate sulla nostra scheda ufficiale Google.
           </p>
@@ -102,26 +124,10 @@ import { COMPANY } from '../data/medisol';
             <span class="sr-only"> (si apre in una nuova scheda)</span>
           </a>
         </aside>
-
-        <aside class="hours-card" id="abilitazione" aria-label="Abilitazione Area Riservata">
-          <h2>Abilitazione Area Riservata</h2>
-          <p>
-            Sei un serramentista o un nuovo partner B2B? Scrivi a{' '}
-            <a class="inline-link" href={`mailto:${COMPANY.email}?subject=Richiesta%20abilitazione%20Area%20Riservata`}>
-              {COMPANY.email}
-            </a>{' '}
-            oppure su{' '}
-            <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
-              WhatsApp
-              <ExternalLink size={13} aria-hidden="true" />
-              <span class="sr-only"> (si apre in una nuova scheda)</span>
-            </a>.
-          </p>
-        </aside>
       </div>
     </div>
 
-    <div class="container map-section">
+    <div class="container location-grid">
       <div class="map-card">
         <div class="map-card__head">
           <h2>Dove siamo</h2>
@@ -132,15 +138,15 @@ import { COMPANY } from '../data/medisol';
               <strong>{COMPANY.name}</strong> — {COMPANY.address}, {COMPANY.city}
             </p>
             <p class="map-placeholder__notice">
-              La mappa interattiva è fornita da Google Maps: caricandola acconsenti alla trasmissione
-              dell’indirizzo IP e all’eventuale uso di cookie di terze parti (<a href="/privacy-policy#terze-parti">dettagli</a>).
+              Cliccando “Carica mappa interattiva” la mappa viene caricata da Google, che riceve il tuo indirizzo IP
+              e può usare cookie di terze parti. <a href="/privacy-policy#terze-parti">Dettagli</a>
             </p>
             <div class="map-placeholder__actions">
               <button
                 type="button"
                 class="btn btn--primary"
                 data-map-load
-                data-map-src="https://maps.google.com/maps?q=Medisol%20S.r.l.%20Via%20dell%27Industria%20Sora%20FR&t=&z=15&ie=UTF8&iwloc=B&output=embed"
+                data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2979.001525169385!2d13.564191476622655!3d41.69890277661424!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x133aab1dbc5476b1%3A0x2acf66da3d27a5ee!2sMedisol%20Srl!5e0!3m2!1sit!2sit!4v1797676510772!5m2!1sit!2sit"
               >
                 Carica mappa interattiva
               </button>
@@ -158,9 +164,7 @@ import { COMPANY } from '../data/medisol';
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="container company-section">
       <section class="company-data" aria-labelledby="dati-societari">
         <h2 class="company-data__title" id="dati-societari">Dati societari</h2>
         <div class="company-data__table">
@@ -220,23 +224,28 @@ import { COMPANY } from '../data/medisol';
     });
   });
 
-  const mapLoadBtn = document.querySelector('[data-map-load]');
-  const mapContainer = document.querySelector('[data-map-container]');
-  const mapPlaceholder = document.querySelector('[data-map-placeholder]');
+  document.querySelectorAll('[data-map-container]').forEach((mapContainer) => {
+    const mapCard = mapContainer.closest('.map-card') || mapContainer.parentElement;
+    const mapLoadBtn = mapCard?.querySelector('[data-map-load]');
+    const mapPlaceholder = mapContainer.querySelector('[data-map-placeholder]');
 
-  if (mapLoadBtn && mapContainer && mapPlaceholder) {
+    if (!mapLoadBtn || !mapPlaceholder) return;
+
     mapLoadBtn.addEventListener('click', () => {
       const src = mapLoadBtn.getAttribute('data-map-src');
       if (!src) return;
       const iframe = document.createElement('iframe');
       iframe.title = "Mappa sede Medisol — Via dell'Industria, Sora (FR)";
+      iframe.tabIndex = -1;
+      iframe.setAttribute('loading', 'lazy');
       iframe.src = src;
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       iframe.allowFullscreen = true;
       mapPlaceholder.remove();
       mapContainer.appendChild(iframe);
+      iframe.focus();
     });
-  }
+  });
 </script>
 
 <style>
@@ -294,15 +303,41 @@ import { COMPANY } from '../data/medisol';
     color: var(--muted);
   }
 
-  .company-section {
+  .access-note {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 0.35rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .access-note p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .access-note a {
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  .location-grid {
     margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2rem;
+    align-items: stretch;
+  }
+
+  .location-grid > * {
+    min-width: 0;
   }
 
   .company-data {
     display: grid;
     gap: 0.85rem;
     min-width: 0;
-    max-width: 58rem;
+    align-content: start;
   }
 
   .company-data__table {
@@ -395,13 +430,12 @@ import { COMPANY } from '../data/medisol';
     min-height: 1.1em;
   }
 
-  .map-section {
-    margin-top: 2.25rem;
-  }
-
   .map-card {
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--line);
     background: #ffffff;
+    min-width: 0;
   }
 
   .map-card__head {
@@ -410,9 +444,21 @@ import { COMPANY } from '../data/medisol';
     background: var(--surface);
   }
 
+  .map-card__head h2 {
+    font-size: var(--text-xl);
+  }
+
+  .map-frame {
+    flex: 1;
+    display: flex;
+    min-height: 380px;
+  }
+
   .map-placeholder {
+    flex: 1;
     padding: 2.25rem 1.75rem;
     display: grid;
+    align-content: start;
     gap: 0.9rem;
     background: var(--surface);
   }
@@ -422,8 +468,14 @@ import { COMPANY } from '../data/medisol';
   }
 
   .map-placeholder__notice {
-    color: var(--muted);
-    font-size: var(--text-sm);
+    max-width: 62ch;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-left: 3px solid var(--blue);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.5;
   }
 
   .map-placeholder__notice a {
@@ -441,7 +493,8 @@ import { COMPANY } from '../data/medisol';
   .map-frame :global(iframe) {
     display: block;
     width: 100%;
-    height: 380px;
+    height: 100%;
+    min-height: 380px;
     border: 0;
   }
 
@@ -457,6 +510,10 @@ import { COMPANY } from '../data/medisol';
     padding: 1.65rem;
     display: grid;
     gap: 1rem;
+  }
+
+  .hours-card h2 {
+    font-size: var(--text-xl);
   }
 
   .hours-card p {
@@ -492,8 +549,21 @@ import { COMPANY } from '../data/medisol';
     font-weight: 600;
   }
 
+  .hours-address {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .hours-address address {
+    font-style: normal;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--blue-ink);
+  }
+
   @media (max-width: 900px) {
-    .contacts-grid {
+    .contacts-grid,
+    .location-grid {
       grid-template-columns: 1fr;
     }
   }
