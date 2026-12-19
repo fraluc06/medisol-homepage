@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Copy, ExternalLink, Mail } from '@lucide/astro';
+import { Copy, ExternalLink, Mail, Send } from '@lucide/astro';
 import Icon from '../components/Icon.astro';
 import { COMPANY } from '../data/medisol';
 ---
@@ -43,15 +43,24 @@ import { COMPANY } from '../data/medisol';
             <span class="copy-feedback" role="status" aria-live="polite" data-copy-feedback></span>
           </li>
           <li class="contact-list__item">
-            <span class="contact-list__label">WhatsApp</span>
+            <span class="contact-list__label">WhatsApp e Telegram</span>
             <div class="wa-cell">
               <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
                 <Icon name="whatsapp" size={16} />
+                <span>WhatsApp</span>
                 <span class="tabular">{COMPANY.whatsapp}</span>
                 <ExternalLink size={13} aria-hidden="true" />
                 <span class="sr-only"> (si apre in una nuova scheda)</span>
               </a>
-              <span class="wa-note">{COMPANY.whatsappNote}</span>
+              <span aria-hidden="true">·</span>
+              <a class="inline-link" href="https://t.me/+393392119790" target="_blank" rel="noopener noreferrer">
+                <Send size={15} aria-hidden="true" />
+                <span>Telegram</span>
+                <span class="tabular">{COMPANY.whatsapp}</span>
+                <ExternalLink size={13} aria-hidden="true" />
+                <span class="sr-only"> (si apre in una nuova scheda)</span>
+              </a>
+              <span class="wa-note">solo messaggi</span>
             </div>
           </li>
           <li class="contact-list__item">
