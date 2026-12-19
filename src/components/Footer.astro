@@ -1,6 +1,6 @@
 ---
 import { COMPANY } from '../data/medisol';
-import { ArrowUp, Copy, ExternalLink, Mail } from '@lucide/astro';
+import { ArrowUp, Copy, ExternalLink, Mail, Send } from '@lucide/astro';
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import logo from '../assets/images/medisol-logo.svg';
@@ -36,7 +36,7 @@ import logo from '../assets/images/medisol-logo.svg';
         <h3>Recapiti diretti</h3>
         <div class="footer-contact-block">
           <div class="footer-contact-row">
-            <span class="footer-contact-label">WhatsApp</span>
+            <span class="footer-contact-label">WhatsApp · solo messaggi</span>
             <a
               class="footer-contact-value footer-contact-link"
               href={COMPANY.whatsappHref}
@@ -48,7 +48,21 @@ import logo from '../assets/images/medisol-logo.svg';
               <span class="tabular">{COMPANY.whatsapp}</span>
               <ExternalLink size={12} aria-hidden="true" />
             </a>
-            <span class="footer-contact-note">{COMPANY.whatsappNote}</span>
+          </div>
+
+          <div class="footer-contact-row">
+            <span class="footer-contact-label">Telegram · solo messaggi</span>
+            <a
+              class="footer-contact-value footer-contact-link"
+              href="https://t.me/+393392119790"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Telegram ${COMPANY.whatsapp} — si apre in una nuova scheda`}
+            >
+              <Send size={14} aria-hidden="true" />
+              <span class="tabular">{COMPANY.whatsapp}</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
           </div>
 
           <div class="footer-contact-row footer-email-row">
