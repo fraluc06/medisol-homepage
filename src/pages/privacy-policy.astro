@@ -7,7 +7,7 @@ const privacySections = [
   { id: 'titolare', label: '1. Titolare del trattamento' },
   { id: 'dati', label: '2. Dati trattati' },
   { id: 'finalita', label: '3. Finalità e basi giuridiche' },
-  { id: 'contatti', label: '4. Contatti via e-mail e WhatsApp' },
+  { id: 'contatti', label: '4. Contatti via e-mail e messaggistica' },
   { id: 'destinatari', label: '5. Destinatari e trasferimenti' },
   { id: 'terze-parti', label: '6. Servizi di terze parti' },
   { id: 'conservazione', label: '7. Conservazione' },
@@ -33,7 +33,7 @@ const privacySections = [
         Informativa resa ai sensi dell’articolo 13 del Regolamento (UE) 2016/679 (“GDPR”) agli utenti
         del sito medisol.it e a chi contatta Medisol.
       </p>
-      <p class="privacy-updated">Ultimo aggiornamento: 11 dicembre 2026</p>
+      <p class="privacy-updated">Ultimo aggiornamento: 19 dicembre 2026</p>
     </div>
   </section>
 
@@ -85,15 +85,15 @@ const privacySections = [
           <h3>Dati di navigazione e log tecnici</h3>
           <p>
             Medisol non raccoglie né conserva direttamente indirizzi IP, log di navigazione o
-            statistiche di visita. Tuttavia, il fornitore che ospita il sito può registrare
-            automaticamente nei propri sistemi — per finalità proprie di erogazione del servizio,
-            manutenzione tecnica e sicurezza informatica — dati quali indirizzo IP, data e ora della
-            richiesta, pagine visitate, browser e sistema operativo, secondo le proprie informative e
-            politiche di gestione.
+            statistiche di visita. Tuttavia, il fornitore che ospita il sito, Aruba S.p.A., può
+            registrare automaticamente nei propri sistemi — per finalità proprie di erogazione del
+            servizio, manutenzione tecnica e sicurezza informatica — dati quali indirizzo IP, data e
+            ora della richiesta, pagine visitate, browser e sistema operativo, secondo le proprie
+            informative e politiche di gestione.
           </p>
           <p>
-            Un trattamento da parte di terzi può inoltre verificarsi quando l’utente apre la pagina
-            Contatti, che incorpora una mappa Google: i dettagli sono riportati al punto 6.
+            Un trattamento da parte di terzi può inoltre verificarsi quando l’utente sceglie di
+            caricare la mappa Google nella pagina Contatti: i dettagli sono riportati al punto 6.
           </p>
         </section>
 
@@ -127,11 +127,13 @@ const privacySections = [
         </section>
 
         <section id="contatti">
-          <h2>4. Contatti via e-mail e WhatsApp</h2>
+          <h2>4. Contatti via e-mail e messaggistica</h2>
           <p>
             Il sito non contiene moduli di contatto e non raccoglie dati tramite form. I canali di
-            contatto sono l’indirizzo email <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> e il
-            numero WhatsApp <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">{COMPANY.whatsapp}<ExternalLink size={14} aria-hidden="true" /><span class="sr-only"> (si apre in una nuova scheda)</span></a>.
+            contatto sono l’indirizzo email <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>, il
+            numero WhatsApp <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">{COMPANY.whatsapp}<ExternalLink size={14} aria-hidden="true" /><span class="sr-only"> (si apre in una nuova scheda)</span></a>{' '}
+            e lo stesso numero su{' '}
+            <a class="inline-link" href="https://t.me/+393392119790" target="_blank" rel="noopener noreferrer">Telegram<ExternalLink size={14} aria-hidden="true" /><span class="sr-only"> (si apre in una nuova scheda)</span></a>.
           </p>
           <p>
             I dati vengono trasmessi solo quando l’utente invia volontariamente un messaggio dal proprio
@@ -142,7 +144,9 @@ const privacySections = [
           <p>
             L’invio di un messaggio tramite WhatsApp comporta anche il trattamento dei dati da parte di
             WhatsApp (Meta) come fornitore autonomo del servizio di messaggistica, secondo la relativa
-            informativa privacy. Il consenso al ricontatto può essere revocato in qualsiasi momento
+            informativa privacy. Lo stesso vale per Telegram, servizio gestito da società del gruppo
+            Telegram con sede operativa a Dubai (Emirati Arabi Uniti), secondo la propria informativa
+            privacy. Il consenso al ricontatto può essere revocato in qualsiasi momento
             scrivendo a <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>. La revoca non pregiudica
             la liceità dei trattamenti effettuati prima della revoca.
           </p>
@@ -152,16 +156,16 @@ const privacySections = [
           <h2>5. Destinatari e trasferimenti dei dati</h2>
           <p>
             I dati possono essere trattati da personale autorizzato e, per finalità strumentali a quelle
-            indicate, da fornitori di servizi di hosting, posta elettronica, assistenza informatica e
-            consulenza amministrativa o legale. Tali soggetti operano, secondo il caso, come responsabili
-            del trattamento o titolari autonomi. I dati possono inoltre essere comunicati alle autorità
-            quando ciò sia previsto dalla legge.
+            indicate, da fornitori di servizi di hosting (Aruba S.p.A.), posta elettronica, assistenza
+            informatica e consulenza amministrativa o legale. Tali soggetti operano, secondo il caso, come
+            responsabili del trattamento o titolari autonomi. I dati possono inoltre essere comunicati
+            alle autorità quando ciò sia previsto dalla legge.
           </p>
           <p>
             I dati non sono oggetto di diffusione al pubblico. Alcuni fornitori tecnologici (ad esempio
-            per i servizi di posta elettronica e per la mappa Google) possono trattare dati anche al di
-            fuori dello Spazio Economico Europeo, nel rispetto delle garanzie e dei meccanismi previsti
-            dal Capo V del GDPR.
+            per i servizi di posta elettronica, la mappa Google, WhatsApp e Telegram) possono trattare
+            dati anche al di fuori dello Spazio Economico Europeo, nel rispetto delle garanzie e dei
+            meccanismi previsti dal Capo V del GDPR.
           </p>
         </section>
 
@@ -172,14 +176,22 @@ const privacySections = [
             Nella pagina Contatti è disponibile una mappa del servizio Google Maps, caricata dai server di
             Google solo quando l’utente seleziona «Carica mappa interattiva». Il caricamento comporta la
             trasmissione a Google dell’indirizzo IP e di dati tecnici relativi al browser, al dispositivo e
-            alla pagina visitata, oltre all’eventuale installazione di cookie o identificatori da parte di
-            Google. Il
-            trattamento è disciplinato dall’informativa privacy di Google, disponibile all’indirizzo{' '}
+            alla pagina visitata, oltre all’eventuale installazione o lettura di cookie o identificatori da
+            parte di Google. Google può utilizzare tali dati per proprie finalità; maggiori informazioni
+            sui cookie utilizzati sono disponibili all’indirizzo{' '}
+            <a class="inline-link" href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener noreferrer">
+              <span>policies.google.com/technologies/cookies</span>
+              <ExternalLink size={14} aria-hidden="true" />
+              <span class="sr-only"> (si apre in una nuova scheda)</span>
+            </a>. Il trattamento è disciplinato dall’informativa privacy di Google, disponibile
+            all’indirizzo{' '}
             <a class="inline-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
               <span>policies.google.com/privacy</span>
               <ExternalLink size={14} aria-hidden="true" />
               <span class="sr-only"> (si apre in una nuova scheda)</span>
-            </a>. Medisol non ha accesso ai dati raccolti autonomamente da Google tramite la mappa.
+            </a>. Per gli utenti nello Spazio Economico Europeo il fornitore è Google Ireland Limited,
+            con possibili trasferimenti a Google LLC negli Stati Uniti. Medisol non ha accesso ai dati
+            raccolti autonomamente da Google tramite la mappa.
           </p>
           <p>
             Il collegamento “Vedi chiusure straordinarie su Google” rimanda invece alla scheda esterna di
@@ -203,7 +215,7 @@ const privacySections = [
             Il sito non installa cookie propri (né tecnici né di profilazione) e non salva preferenze o
             dati nell’archiviazione locale del browser (<code>localStorage</code> o
             <code>sessionStorage</code>). Restano possibili i cookie o identificatori di terze parti
-            impostati da Google tramite la mappa incorporata nella pagina Contatti.
+            impostati o letti da Google tramite la mappa caricata su richiesta nella pagina Contatti.
           </p>
         </section>
 
@@ -216,10 +228,10 @@ const privacySections = [
           </p>
           <p>
             Medisol non conserva log tecnici di navigazione. Eventuali log registrati automaticamente dal
-            fornitore di hosting sono gestiti e conservati direttamente da quest’ultimo per il tempo
-            strettamente necessario alle proprie finalità di funzionamento, sicurezza e diagnosi. I dati
-            trattati da Google tramite la mappa sono conservati secondo le tempistiche indicate
-            nell’informativa di Google.
+            fornitore di hosting (Aruba S.p.A.) sono gestiti e conservati direttamente da quest’ultimo
+            per il tempo strettamente necessario alle proprie finalità di funzionamento, sicurezza e
+            diagnosi. I dati trattati da Google tramite la mappa sono conservati secondo le tempistiche
+            indicate nell’informativa di Google.
           </p>
         </section>
 
