@@ -10,12 +10,14 @@ const catalogs = CATALOGS.map((catalog) => {
   const revision = revMatch ? revMatch[1] : '';
   const detail = revision ? catalog.detail.replace(/\s*\(V [\d.]+\)/, '') : catalog.detail;
   const filePath = path.join(process.cwd(), 'public', catalog.url);
-  const sizeMB = Math.max(1, Math.round(fs.statSync(filePath).size / (1024 * 1024)));
-  return { ...catalog, revision, detail, sizeMB };
+  const hasPdf = fs.existsSync(filePath);
+  const sizeMB = hasPdf ? Math.max(1, Math.round(fs.statSync(filePath).size / (1024 * 1024))) : null;
+  return { ...catalog, revision, detail, sizeMB, hasPdf };
 });
 
 const battenteCount = CATALOGS.filter((catalog) => catalog.type === 'battente').length;
 const scorrevoleCount = CATALOGS.filter((catalog) => catalog.type === 'scorrevole').length;
+const persianaCount = CATALOGS.filter((catalog) => catalog.type === 'persiana').length;
 ---
 
 <BaseLayout
@@ -47,6 +49,9 @@ const scorrevoleCount = CATALOGS.filter((catalog) => catalog.type === 'scorrevol
           <button type="button" class="filter-btn" data-catalog-filter="scorrevole" aria-pressed="false">
             Scorrevole (<span data-filter-count="scorrevole">{scorrevoleCount}</span>)
           </button>
+          <button type="button" class="filter-btn" data-catalog-filter="persiana" aria-pressed="false">
+            Persiana (<span data-filter-count="persiana">{persianaCount}</span>)
+          </button>
         </div>
         <div class="catalog-search" role="search">
           <label class="catalog-search__label" for="catalog-search">Cerca</label>
@@ -64,23 +69,40 @@ const scorrevoleCount = CATALOGS.filter((catalog) => catalog.type === 'scorrevol
               <span class="cat-card__type">{cat.category} · {cat.typeLabel}</span>
               <p>{cat.detail}</p>
               <p class="cat-card__meta tabular">
-                PDF · {cat.sizeMB} MB{cat.revision && ` · Rev. V ${cat.revision}`}
+                {cat.hasPdf
+                  ? `PDF · ${cat.sizeMB} MB${cat.revision ? ` · Rev. V ${cat.revision}` : ''}`
+                  : 'PDF in arrivo'}
               </p>
               <div class="cat-card__actions">
-                <a
-                  class="btn btn--outline"
-                  href={cat.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FileText size={15} aria-hidden="true" />
-                  <span>Anteprima PDF</span>
-                  <span class="sr-only"> (si apre in una nuova scheda)</span>
-                </a>
-                <a class="btn btn--outline" href={cat.url} download>
-                  <Download size={15} aria-hidden="true" />
-                  <span>Scarica PDF</span>
-                </a>
+                {cat.hasPdf ? (
+                  <>
+                    <a
+                      class="btn btn--outline"
+                      href={cat.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <FileText size={15} aria-hidden="true" />
+                      <span>Anteprima PDF</span>
+                      <span class="sr-only"> (si apre in una nuova scheda)</span>
+                    </a>
+                    <a class="btn btn--outline" href={cat.url} download>
+                      <Download size={15} aria-hidden="true" />
+                      <span>Scarica PDF</span>
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    <span class="btn btn--outline is-disabled" aria-disabled="true">
+                      <FileText size={15} aria-hidden="true" />
+                      <span>Anteprima PDF</span>
+                    </span>
+                    <span class="btn btn--outline is-disabled" aria-disabled="true">
+                      <Download size={15} aria-hidden="true" />
+                      <span>Scarica PDF</span>
+                    </span>
+                  </>
+                )}
               </div>
             </article>
           ))
@@ -332,6 +354,12 @@ const scorrevoleCount = CATALOGS.filter((catalog) => catalog.type === 'scorrevol
 
   .cat-card .btn {
     width: fit-content;
+  }
+
+  .cat-card .btn.is-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
   }
 
   .catalog-note {

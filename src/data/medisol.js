@@ -254,6 +254,14 @@ export const PRODUCT_LINES = [
 
 export const CATALOGS = [
   {
+    title: 'Persiana Medisol · Catalogo tecnico',
+    category: 'Persiana Medisol',
+    type: 'persiana',
+    typeLabel: 'Persiana · Cava 25 mm',
+    detail: 'Profilario, telai, ante, lamelle fisse o orientabili, finiture e configurazioni su cava da 25 mm.',
+    url: '/pdf/PERSIANA_MEDISOL.pdf',
+  },
+  {
     title: 'ALL.CO TEC 72 · Catalogo tecnico',
     category: 'ALL.CO S.p.A.',
     type: 'battente',
