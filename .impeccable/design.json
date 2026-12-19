@@ -332,7 +332,7 @@
       "**Don't** introduce `box-shadow` or rounded pill shapes (`border-radius > 0px`) anywhere in the interface.",
       "**Don't** use Signal Yellow (`#f3ea5d`) as a large background fill or on white backgrounds where contrast fails.",
       "**Don't** build on-site login forms or e-commerce checkout flows; the showcase site strictly routes authenticated B2B tasks to `ecommerce.medisol.it`.",
-      "**Don't** invent placeholder prices, testimonials, or unverified certifications not present in `src/data/medisol.ts`."
+      "**Don't** invent placeholder prices, testimonials, or unverified certifications not present in `src/data/medisol.js`."
     ]
   }
 }
