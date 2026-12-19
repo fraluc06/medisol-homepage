@@ -36,33 +36,33 @@ import logo from '../assets/images/medisol-logo.svg';
         <h3>Recapiti diretti</h3>
         <div class="footer-contact-block">
           <div class="footer-contact-row">
-            <span class="footer-contact-label">WhatsApp · solo messaggi</span>
-            <a
-              class="footer-contact-value footer-contact-link"
-              href={COMPANY.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`WhatsApp ${COMPANY.whatsapp} — si apre in una nuova scheda`}
-            >
-              <Icon name="whatsapp" size={14} aria-hidden="true" />
-              <span class="tabular">{COMPANY.whatsapp}</span>
-              <ExternalLink size={12} aria-hidden="true" />
-            </a>
-          </div>
-
-          <div class="footer-contact-row">
-            <span class="footer-contact-label">Telegram · solo messaggi</span>
-            <a
-              class="footer-contact-value footer-contact-link"
-              href="https://t.me/+393392119790"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Telegram ${COMPANY.whatsapp} — si apre in una nuova scheda`}
-            >
-              <Send size={14} aria-hidden="true" />
-              <span class="tabular">{COMPANY.whatsapp}</span>
-              <ExternalLink size={12} aria-hidden="true" />
-            </a>
+            <span class="footer-contact-label">Solo messaggi</span>
+            <span class="footer-contact-number tabular">{COMPANY.whatsapp}</span>
+            <span class="footer-contact-channels">
+              <a
+                class="footer-contact-value footer-contact-link"
+                href={COMPANY.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`WhatsApp ${COMPANY.whatsapp} — si apre in una nuova scheda`}
+              >
+                <Icon name="whatsapp" size={14} aria-hidden="true" />
+                <span>WhatsApp</span>
+                <ExternalLink size={12} aria-hidden="true" />
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                class="footer-contact-value footer-contact-link"
+                href="https://t.me/+393392119790"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Telegram ${COMPANY.whatsapp} — si apre in una nuova scheda`}
+              >
+                <Send size={14} aria-hidden="true" />
+                <span>Telegram</span>
+                <ExternalLink size={12} aria-hidden="true" />
+              </a>
+            </span>
           </div>
 
           <div class="footer-contact-row footer-email-row">
@@ -279,15 +279,19 @@ import logo from '../assets/images/medisol-logo.svg';
     color: var(--blue);
   }
 
-  .footer-contact-link .tabular {
+  .footer-contact-number {
+    color: var(--blue-ink);
+    font-size: 0.9375rem;
     font-weight: 700;
+    line-height: 1.35;
     white-space: nowrap;
   }
 
-  .footer-contact-note {
-    color: var(--muted);
-    font-size: var(--text-xs);
-    line-height: 1.4;
+  .footer-contact-channels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 0.55rem;
   }
 
   .footer-copy-btn {

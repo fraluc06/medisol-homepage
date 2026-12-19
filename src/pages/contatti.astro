@@ -43,23 +43,24 @@ import { COMPANY } from '../data/medisol';
             <span class="copy-feedback" role="status" aria-live="polite" data-copy-feedback></span>
           </li>
           <li class="contact-list__item">
-            <span class="contact-list__label">WhatsApp e Telegram · solo messaggi</span>
+            <span class="contact-list__label">Solo messaggi</span>
             <div class="wa-cell">
-              <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
-                <Icon name="whatsapp" size={16} />
-                <span>WhatsApp</span>
-                <span class="tabular">{COMPANY.whatsapp}</span>
-                <ExternalLink size={13} aria-hidden="true" />
-                <span class="sr-only"> (si apre in una nuova scheda)</span>
-              </a>
-              <span aria-hidden="true">·</span>
-              <a class="inline-link" href="https://t.me/+393392119790" target="_blank" rel="noopener noreferrer">
-                <Send size={15} aria-hidden="true" />
-                <span>Telegram</span>
-                <span class="tabular">{COMPANY.whatsapp}</span>
-                <ExternalLink size={13} aria-hidden="true" />
-                <span class="sr-only"> (si apre in una nuova scheda)</span>
-              </a>
+              <span class="wa-number tabular">{COMPANY.whatsapp}</span>
+              <span class="wa-channels">
+                <a class="inline-link" href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer">
+                  <Icon name="whatsapp" size={16} />
+                  <span>WhatsApp</span>
+                  <ExternalLink size={13} aria-hidden="true" />
+                  <span class="sr-only"> (si apre in una nuova scheda)</span>
+                </a>
+                <span aria-hidden="true">·</span>
+                <a class="inline-link" href="https://t.me/+393392119790" target="_blank" rel="noopener noreferrer">
+                  <Send size={15} aria-hidden="true" />
+                  <span>Telegram</span>
+                  <ExternalLink size={13} aria-hidden="true" />
+                  <span class="sr-only"> (si apre in una nuova scheda)</span>
+                </a>
+              </span>
             </div>
           </li>
           <li class="contact-list__item">
@@ -344,6 +345,19 @@ import { COMPANY } from '../data/medisol';
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.35rem 0.65rem;
+  }
+
+  .wa-number {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--blue-ink);
+  }
+
+  .wa-channels {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
   }
 
   .wa-note {
